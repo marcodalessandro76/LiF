@@ -381,11 +381,11 @@ red, dashed). Dotted: RT spectrum with independent particles.}
 \end{figure}
 
 The third order susceptibilities are shown in Fig.~\ref{fig:chi3_hsex}. Im~$\chiz$ has a minimum at the exciton,
-12.8~eV, and a maximum just above it, at 13.4~eV. Instead Im~$\chim$ is largest around the energy $E_x+2\wP = 16.0$~eV 
-at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$. In the transient
-response the term $\chiz$ follows the envelope of the pump intensity, while the terms
-$\chi^{(3)}_\pm$ oscillate with the delay as $e^{\mp2i\wP\tau}$, with the period $\pi/\wP = 1.33$~fs: they are seen
-only with a probe shorter than the pump cycle. Their analysis is the subject of Sec.~\ref{sec:analysis}.
+12.8~eV, and a maximum just above it, at 13.4~eV. Instead Im~$\chip$ is largest around the energy $E_x+2\wP = 16.0$~eV 
+at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$.
+% Removed (user): in the transient response chi_0 follows the envelope of the pump intensity, chi_+- oscillate with the
+% delay as e^{-+2i wP tau} (period pi/wP = 1.33 fs), seen only with a probe shorter than the pump cycle: comment for
+% Sec. IV (DC and AC parts).
 
 \begin{figure*}[t]
 \centering
@@ -402,14 +402,15 @@ $E_x+2\wP$ for $\chip$ (dashed).}
 
 Fig.~\ref{fig:dchi_cuts} compares the third order RT response with the one from the susceptibilities, with the two
 approximations for the pump envelope of Sec.~\ref{sec:theory_envelope}, at three delays: before the pump maximum, at
-the maximum and after it. We measure the difference with the relative difference, the norm of the difference divided
-by the norm of the RT response in 11-17~eV, and with the ratio of the maxima of the two responses. With the envelope at
-the probe time the ratio of the maxima is 0.59, 1.42 and 3.56 at $\tau = -2.91$, $+0.09$ and $+3.09$~fs (relative
-difference 0.40, 0.31 and 1.58): as discussed in Sec.~\ref{sec:theory_probetime}, the effect of the pump is
-underestimated before the maximum and overestimated after it, by a large amount, since $1/\eta$ is not much shorter
-than $\sigma$. With the accumulated envelope the ratio is 1.01 and 1.03 at the first two delays (relative difference
-0.03), and the RT response is reproduced within a few per cent; after the maximum the susceptibilities overestimate it
-by 21\% (relative difference 0.16).
+the maximum and after it. At the three delays the two approaches give spectra with the same shape, the bleach at the
+exciton, the induced absorption above it and the structures at 15-16~eV, and they differ in the amplitude, i.e.\ in
+the way the pump envelope enters. With the envelope at the probe time the response is about half of the RT one before
+the pump maximum, it is already too large at the maximum, and after it it is overestimated by a factor of about three:
+as discussed in Sec.~\ref{sec:theory_probetime}, the pump is taken at the probe time only, while the polarization
+created by the probe lives for a time $1/\eta$ not much shorter than $\sigma$. With the accumulated envelope the RT
+response is reproduced before and at the pump maximum, and it is only moderately overestimated, by about 20\%, in the
+tail of the pump. The pump must therefore be accounted for during the whole life of the polarization, as in the
+accumulated envelope, which we use in the following.
 
 \begin{figure}[t]
 \centering
@@ -420,19 +421,21 @@ order RT response (even part, black) and $4\pi\dchi$ from the susceptibilities w
 \label{fig:dchi_cuts}
 \end{figure}
 
-Fig.~\ref{fig:maps} shows $\Delta$Im~$\varepsilon$ as a function of the probe energy and of the delay. The map from
-the susceptibilities with the accumulated envelope reproduces the RT one: the bleach at the exciton and the induced
-absorption above it, which follow the pump envelope, and the fringes at $2\wP$, with the same tilt. Over all the delays
-the relative difference is 0.04 and the ratio of the maxima 1.00, with no shift in energy (0.003~eV); the relative
-difference is 0.02-0.07 at each delay up to $\tau = 1.3$~fs, and it grows in the tail of the pump, where the
-susceptibilities overestimate the response by 10\% (ratio of the maxima 1.10 for $\tau > 1.5$~fs). With the envelope
-at the probe time the relative difference is 0.42 (ratio of the maxima 0.87 before the pump maximum, $\tau < -1.5$~fs,
-and 2.2 after it, $\tau > 1.5$~fs). The oscillating part of the maps, obtained with a high-pass filter in the delay,
-tests the extension of the accumulated envelope to the terms at $\pm2\wP$: its relative difference is 0.19 with the
-accumulated envelope and 0.34 with the envelope at the probe time. The phase of the oscillations agrees within 0.08~rad
-and their amplitude within 8\% in 12.0-16.3~eV, and their weight in the delay is centered at $-0.89$~fs in the RT map,
-$-0.84$~fs with the accumulated envelope and 0 with the envelope at the probe time.
-% TODO: define the high-pass filter (Gaussian smoothing over 0.55 fs) and the centroid, here or in Sec. IV
+Fig.~\ref{fig:maps} shows $\Delta$Im~$\varepsilon$ as a function of the delay and of the probe energy, over the whole
+duration of the pump. The map from the susceptibilities reproduces the RT one: the bleach at the exciton and the
+induced absorption above it, which follow the pump envelope, the structures at 15-16~eV, and the fringes with the
+period of half a pump cycle, with the same tilt in the delay-energy plane. The two maps can hardly be distinguished,
+and the spectra at the pump maximum (right panel) coincide: over all the delays the difference between the two maps is
+about 4\% of the RT response, with no shift in energy. The agreement is only slightly worse in the tail of the pump,
+where the susceptibilities overestimate the response by about 10\%, as in Fig.~\ref{fig:dchi_cuts}. The fringes, which
+come from the terms at $\pm2\wP$, are reproduced in phase and amplitude and in their dependence on the delay, which
+supports the extension of the accumulated envelope to these terms (Sec.~\ref{sec:theory_accumulated}).
+% Numbers removed from the text (user, 2026-11-29), for Sec. IV or an appendix (11-17 eV, chi with the accumulated
+% envelope): relative difference (norm of the difference / norm of the RT map) 0.04, ratio of the maxima chi/RT 1.00,
+% shift 0.003 eV; per delay 0.02-0.07 up to tau = 1.3 fs, 1.10 for tau > 1.5 fs. Envelope at the probe time: 0.42
+% (ratio of the maxima 0.87 before and 2.2 after the maximum). Oscillating part (high-pass in the delay, Gaussian
+% smoothing over 0.55 fs): relative difference 0.19 (accumulated) vs 0.34 (probe time); phase within 0.08 rad and
+% amplitude within 8% in 12.0-16.3 eV; centroid of the AC power -0.89 fs (RT), -0.84 fs (accumulated), 0 (probe time).
 
 \begin{figure*}[t]
 \centering
