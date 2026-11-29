@@ -123,8 +123,7 @@ $\chi^{(1)}$, and the pump-induced change of Eq.~\eqref{eq:chineq_split} is $\dc
 &\quad\times\chi^{(3)}(\omega;\omega-\Omega,\omega_1,\Omega-\omega_1) ,
 \label{eq:dchi3}
 \end{align}
-and in general $\dchi^{(n+1)}$ contains $(n+1)\,\chi^{(n+1)}$ and $n$ pump fields. The term $\dchi^{(n+1)}$ describes a
-probe photon at $\omega-\Omega$ that leaves the system at $\omega$ after the exchange of $n$ pump photons of total
+and, in general, the term $\dchi^{(n+1)}$ describes a probe photon at $\omega-\Omega$ that leaves the system at $\omega$ after the exchange of $n$ pump photons of total
 frequency $\Omega$. 
 
 \subsection{Pulsed pump}
@@ -288,36 +287,35 @@ Appendix~\ref{app:envelope}.
 
 % Plan: Outline.md, Sec. 3 (HSEX level only; computational details of the two approaches).
 
-We apply the two approaches to bulk LiF, a wide gap insulator whose absorption edge is dominated by a strongly bound
-exciton. The pump is in the near infrared, far below the gap, and the probe is a delta pulse at the energies of the
-exciton. The transient response of RT simulations is compared with the one obtained from the equilibrium
-susceptibilities, Eq.~\eqref{eq:dchi_accumulated}, with the same Hamiltonian, $k$ grid and bands in the two approaches.
+We compute the transient response of bulk LiF, a wide gap insulator whose absorption edge is dominated by a strongly
+bound exciton. The pump is in the near infrared, far below the gap, and the probe is a delta pulse at the energies of
+the exciton. The transient response computed from the non-linear susceptibilities, Eq.~\eqref{eq:dchi_accumulated},
+is compared with the results of the RT approach, used as a benchmark, with the same computational setup: the same
+computational scheme, $k$ grid and bands in the two approaches.
 
-\subsection{Model and computational details}
+\subsection{Computational details}
 \label{sec:lif_methods}
 
 The ground state is computed with density functional theory in the PBE approximation, with the Quantum ESPRESSO
-code (version 7.0), with a cutoff of 80~Ry and the lattice parameter $a = 7.70$~bohr.
-% TODO: reference for Quantum ESPRESSO; pseudopotentials (the PBE ones of the SAVE are not in the pwscf folder of
-% D. Sangalli: ask him)
-The quasiparticle energies are obtained from the DFT ones with a scissor of 6.0~eV and a stretching of 5\% of the
+code~\cite{Giannozzi2009,Giannozzi2017,Giannozzi2020}, scalar relativistic norm-conserving
+pseudopotentials~\cite{Hamann2013} (with the Li $1s$ states in valence), a cutoff of 80~Ry and the lattice parameter
+$a = 7.70$~bohr. The quasiparticle energies are obtained from the DFT ones with a scissor of 6.0~eV and a stretching of 5\% of the
 conduction and valence bands. The Brillouin zone is sampled with a $\Gamma$-centered $16\times16\times16$ grid, reduced
 to 648 points with the 8 symmetries that do not involve inversion or time reversal, and the dynamics includes the bands
 3-6: the three F 2$p$ valence bands and the lowest conduction band. The electron-hole interaction is included at the
 level of the Hartree plus statically screened exchange (HSEX) kernel, the real-time counterpart of the Bethe-Salpeter
 equation~\cite{Attaccalite2011}, restricted to the valence-conduction transitions: the static screening is computed
-with 59 reciprocal lattice vectors and 50 bands, the Hartree term with 339 reciprocal lattice vectors.
+with a cutoff of 8~Ry and 50 bands, the Hartree term with a cutoff of 32~Ry.
 % Convergence in k and bands at the HSEX level: pending (user's decision, Outline.md).
 
-All the simulations are done with the Lumen code (version 2.1.0), a development of Yambo~\cite{Sangalli2019}: the
-equations of motion for the periodic part of the Bloch states are integrated in time, and the coupling with a
+All the simulations are done with the Lumen code, a fork of Yambo~\cite{Marini2009,Sangalli2019}: the equations of
+motion for the periodic part of the Bloch states are integrated in time, and the coupling with a
 homogeneous electric field, as well as the polarization $P(t)$, are written in terms of the Berry phase of the occupied
 states~\cite{Souza2004,Attaccalite2013}.
 % TODO: reference for Lumen
 
 \paragraph*{RT simulations.} The equations of motion are integrated with the Crank-Nicolson scheme, with a time step
-of 3~as, for 40~fs and without damping. The pump is the Gaussian pulse of Eq.~\eqref{eq:pump_pulse}, up to its sign,
-irrelevant at third order, and a small term proportional to the derivative of the envelope, which we neglect:
+of 3~as, for 40~fs and without damping. The pump is the Gaussian pulse of Eq.~\eqref{eq:pump_pulse}:
 $\wP = 1.56$~eV, $\sigma = 3.22$~fs, maximum at $\tP = 15.91$~fs and intensity $6\cdot10^7$~kW/cm$^2$
 ($\EOP = 9.25\cdot10^{-4}$~au), along $x$. The probe is a delta pulse along $x$ at 41 probe times, from 11.00 to
 21.00~fs with a step of 0.25~fs, i.e.\ delays $\tau$ from $-4.91$ to $+5.09$~fs. For each probe time a simulation with
@@ -329,66 +327,63 @@ gives the width $\eta$ of Sec.~\ref{sec:theory_envelope}: the polarization creat
 $1/\eta\simeq1.1$~fs, shorter but not much shorter than $\sigma$.
 
 \paragraph*{Non-linear susceptibilities.} The susceptibilities are extracted from simulations with monochromatic
-fields (Appendix~\ref{app:extraction}), with the same Hamiltonian. Simulations with a sine probe of frequency $\omega$
+fields (Appendix~\ref{app:extraction}), using the same computational scheme of the RT calculations. Simulations with a sine probe of frequency $\omega$
 give $\chi^{(1)}(\omega)$; simulations with the same probe and a sine pump at $\wP = 1.55$~eV
 ($10^6$~kW/cm$^2$) give the components of the polarization at $\omega$ and $\omega\pm2\wP$, from which $\chiz(\omega)$
 (the change of the component at $\omega$, divided by $\EOP^2/4$) and $\chi^{(3)}_\pm(\omega\pm2\wP)$. The probe
 frequencies are 128, from 7.85 to 20.15~eV with a step of $\wP/16$, so that the shift $2\wP$ is an integer number of
 steps and the transient response is obtained in 10.95-17.05~eV. The width is introduced in the dynamics as a damping of
 0.6~eV, equivalent to the smoothing of the RT spectra. The simulations last 40~fs and are integrated with the
-Crank-Nicolson scheme with a time step of 0.01~fs (the default integrator of the code adds a spurious broadening to the
-exciton with the SEX kernel). At this time step the integrator maps a transition energy $E$ to
-$E_{\mathrm{eff}} = (2/dt)\arctan(E\,dt/2)$, a red shift of 0.04~eV at the exciton, which we remove by evaluating the
-susceptibilities at $\omega_{\mathrm{eff}}$. The pump of $10^6$~kW/cm$^2$ is in the third order regime: with
-$4\cdot10^6$~kW/cm$^2$ $\chiz$ changes by 0.1\% and $\chi^{(3)}_\pm$ by 0.3-0.4\%. The transient response is
-computed from Eqs.~\eqref{eq:R0}-\eqref{eq:dchi_accumulated} with the pump of the RT simulations (in the phases of the
-terms at $\pm2\wP$ we use its frequency, 1.56~eV).
+Crank-Nicolson scheme with a time step of 0.01~fs. We checked that the pump intensity of $10^6$~kW/cm$^2$ is in the
+third order regime: terms of higher order in the pump field would make the extracted susceptibilities depend on the
+pump intensity, while repeating the pump-probe simulations with a pump four times more intense,
+$4\cdot10^6$~kW/cm$^2$, changes $\chiz$ by 0.1\% and $\chi^{(3)}_\pm$ by 0.3-0.4\%.
 % TODO: reference for the MPPI package (harmonic analysis and transient response)
-
-The pump intensity of the RT simulations is in the third order regime as well. At $6\cdot10^9$~kW/cm$^2$ the even part
-of the RT response (see below) is 26-36\% smaller than the one at $6\cdot10^7$~kW/cm$^2$ multiplied by 100, up to the
-pump maximum: the terms of fifth order are a sizeable fraction of the third order ones. Their ratio grows with the pump
-intensity, and at $6\cdot10^7$~kW/cm$^2$ it is below 1\%.
+% Removed from here (user): the transient response is computed from Eqs. R0-dchi_accumulated with the pump of the RT
+% simulations, using its frequency (1.56 eV) in the phases of the +-2wP terms (the chi runs use 1.55 eV): to be said
+% where the transient response is computed (Sec. III D).
 
 \subsection{Spurious second order terms}
 \label{sec:lif_odd}
 
-When the pump is reversed, $\EP\to-\EP$, the term of order $n$ in the pump field is multiplied by $(-1)^n$. LiF is
-centrosymmetric: $\chi^{(2)} = 0$, and the transient response is even in the pump field and starts at third order. In
-the simulations, however, the second order susceptibilities $\chi^{(2)}_\pm$ extracted from the pump-probe simulations
+LiF is centrosymmetric, and no terms odd in the pump field are expected in its transient response: $\chi^{(2)} = 0$,
+and the response starts at third order. When the pump is reversed, $\EP\to-\EP$, the term of order $n$ in the pump
+field is multiplied by $(-1)^n$, so that the odd and even terms can be separated by reversing the pump. In the
+simulations, however, the second order susceptibilities $\chi^{(2)}_\pm$ extracted from the pump-probe simulations
 are not zero, and the RT response has a part odd in the pump field, as large as the even one at
 $6\cdot10^7$~kW/cm$^2$. The $k$ grid contains $-\bm{k}$ for each $\bm{k}$, with the same energies and dipoles, and it
-does not break the inversion symmetry. The coupling with the field, however, contains derivatives with respect to
-$\bm{k}$ of the Bloch states, evaluated as finite differences on the grid, and this discretization breaks the
-symmetry. The spurious terms decrease with the density of the $k$ grid, but slowly, and they are not negligible on the
-grids we can afford. We remove them in both approaches: the second order terms are not included in the transient
+does not break the inversion symmetry. The coupling with the field, however, is written in terms of the Berry phase of
+the occupied states, which is evaluated on the discrete $k$ grid, and this discretization of the Berry phase breaks the
+symmetry. The spurious terms converge to zero very slowly with the density of the $k$ grid, and they are not negligible
+on the grids we can afford. We remove them in both approaches: the second order terms are not included in the transient
 response from the susceptibilities, and each RT simulation is repeated with the pump reversed, so that the even part
-$[\deps(\EP)+\deps(-\EP)]/2$ gives the third order response (the higher even orders being negligible at this
-intensity).
+$[\deps(\EP)+\deps(-\EP)]/2$ gives the third order response.
 
 \subsection{Equilibrium response and third order susceptibilities}
 \label{sec:lif_eq}
 
-Fig.~\ref{fig:eq_hsex} shows the imaginary part of the equilibrium dielectric function. The electron-hole interaction moves the absorption to
-an exciton at 12.9~eV (first maximum of Im~$\varepsilon$), while the independent particle spectrum starts at 15.9~eV.
-With the correction of the energy map, $1+4\pi\chi^{(1)}$ coincides with the RT spectrum with the probe only within
-0.5\% in 10-20~eV (4\% and a shift of 0.04~eV without it), and the damping of 0.6~eV is equivalent to the smoothing of
-the RT spectra (the smoothing that best reproduces $1+4\pi\chi^{(1)}$ is 0.598~eV).
+Fig.~\ref{fig:eq_hsex} shows the imaginary part of the equilibrium dielectric function. The electron-hole interaction 
+red-shifts the absorption to
+an exciton at 12.9~eV (first maximum of Im~$\varepsilon$).
+$1+4\pi\chi^{(1)}$ coincides with the RT spectrum with the probe only within 0.5\% in 10-20~eV, and the damping of
+0.6~eV is equivalent to the smoothing of the RT spectra.
+% The energy map of the Crank-Nicolson integrator (E_eff = (2/dt) arctan(E dt/2), red shift of 0.04 eV at the exciton
+% with dt = 0.01 fs; without its correction 4% and a shift of 0.04 eV) was removed from Sec. III: to be described in
+% Appendix B.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{Figures/eq_hsex.jpeg}
 \caption{Imaginary part of the equilibrium dielectric function of LiF with the HSEX kernel: RT simulation with the
 probe only (smoothing 0.6~eV, black) and $1+4\pi\chi^{(1)}$ from the simulations with a sine probe (damping 0.6~eV,
-energy map removed, red, dashed). Dotted: RT spectrum with independent particles.}
+red, dashed). Dotted: RT spectrum with independent particles.}
 \label{fig:eq_hsex}
 \end{figure}
 
 The third order susceptibilities are shown in Fig.~\ref{fig:chi3_hsex}. Im~$\chiz$ has a minimum at the exciton,
-12.8~eV ($-1.8\cdot10^3$~au), and a maximum just above it, at 13.4~eV ($1.3\cdot10^3$~au); the extrema of
-$\chi^{(3)}_\pm$ are about $\pm2\cdot10^2$~au. Im~$\chim$ is largest around the exciton, Im~$\chip$ in 15.4-16.3~eV,
-around the energy $E_x+2\wP = 16.0$~eV at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$. In the transient
-response~\eqref{eq:dchi_accumulated} the term $\chiz$ follows the envelope of the pump intensity, while the terms
+12.8~eV, and a maximum just above it, at 13.4~eV. Instead Im~$\chim$ is largest around the energy $E_x+2\wP = 16.0$~eV 
+at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$. In the transient
+response the term $\chiz$ follows the envelope of the pump intensity, while the terms
 $\chi^{(3)}_\pm$ oscillate with the delay as $e^{\mp2i\wP\tau}$, with the period $\pi/\wP = 1.33$~fs: they are seen
 only with a probe shorter than the pump cycle. Their analysis is the subject of Sec.~\ref{sec:analysis}.
 
@@ -396,7 +391,7 @@ only with a probe shorter than the pump cycle. Their analysis is the subject of 
 \centering
 \includegraphics[width=\textwidth]{Figures/chi3_hsex.jpeg}
 \caption{Imaginary part of the third order susceptibilities $\chiz$, $\chip$ and $\chim$ of LiF with the HSEX kernel
-(pump $10^6$~kW/cm$^2$, damping 0.6~eV, energy map removed), as functions of the frequency $\omega$ of the transient
+(pump $10^6$~kW/cm$^2$, damping 0.6~eV), as functions of the frequency $\omega$ of the transient
 response. Vertical lines: the exciton, $E_x = 12.89$~eV (dashed for $\chiz$, dotted for $\chi^{(3)}_\pm$), and
 $E_x+2\wP$ for $\chip$ (dashed).}
 \label{fig:chi3_hsex}

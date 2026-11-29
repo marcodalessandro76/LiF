@@ -97,6 +97,14 @@ Figures made 2026-11-27 on ismhpc (scripts copied to ~/tmp_claude/paper_work, ou
 `eq_hsex` (Im eps only, column), `chi3_hsex` (page), `dchi_cuts` (Im Delta eps only at tau = -2.91, +0.09, +3.09 fs,
 column), `maps` (page, RT even vs chi accumulated + cut at +0.09 fs); data of the map from `hsex_dense_data` of
 `Notes/make_figures.py` (numbers identical to the notebook; printed in the article convention).
+2026-11-29 (user's comments in the text): intro says that we compute the transient response of LiF and compare it
+with the RT approach as a benchmark with the same setup; DFT with PseudoDojo scalar relativistic norm-conserving
+pseudopotentials (ONCVPSP, Li 1s in valence), QE refs (2009, 2017, 2020), Lumen as a fork of Yambo (Marini 2009,
+Sangalli 2019); screening cutoff 8 Ry (59 RL) and Hartree 32 Ry (339 RL); energy map of the CN integrator removed
+from Sec. III by the user (to be described in Appendix B); short opening of III B on centrosymmetry.
+Then (user): III A retitled "Computational details" ("model" not suited to an ab initio analysis); only the
+ONCVPSP reference for the pseudopotentials (PseudoDojo dropped); paragraph on the third order regime of the RT pump
+(6e9 vs 6e7 x 100) removed.
 Ratios of the maxima in the article: chi/RT everywhere (the map numbers of CLAUDE.md are RT/chi: converted).
 - Equilibrium: the exciton, 1 + 4 pi chi1 vs the RT probe-only run (as Fig. 9 of the notes, `fig:eq_hsex`).
 - Meaning of the DC part (chi_0: follows the envelope, cycle average) and of the AC part (chi_+-: oscillations at 2wP,
