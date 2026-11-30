@@ -142,6 +142,19 @@ broadening compensate, correlated in the fit): dE 0.6 meV, dGamma 2.3 meV, dS/S 
 a''=a -> K dchi1/dw (Re K Stark shift, Im K broadening from transitions to states at E_x +- wP), a''!=a mixing ->
 dS, double pole <-> accumulated phase (K <-> c_eps of App. A), width eta of the intermediate coherences in Im K.
 Hypothesis NOT written: 1s->2p intra-excitonic transition near wP. IV B AC part: to be written.
+2026-11-30, poles paragraph rewritten as simple prose (user): Eq. poles = simple + double pole; double pole = first
+order change of a pole displaced by dE - i dGamma; sum over states: double pole from exciton -> a' -> same exciton
+(weight ~ sum |mu_xa'|^2/(E_a' - E_x -+ wP - i eta), Re = optical Stark shift, Im = broadening + eta), simple pole
+from processes with one resonant denominator (strength). NOT written for now (user): link double pole <->
+accumulated phase; the remark that only the double pole accumulates (possible origin of the residual in the tail).
+2026-11-30, after the discussion: S ~ |mu_gx|^2; the probe creates the g-x coherence (polarization at E_x damped
+with Gamma); a resonant denominator each time the system is in this coherence: double pole = coherence before and
+after the two pump photons (exciton component x -> a' -> x, or ground state component), weight for one a'
+|mu_xa'|^2/(E_a' - E_x -+ wP - i eta), the a' add up in the same displacement; simple pole = coherence only once,
+the pump mixes g and x with other states (dressed states) and changes the transition dipole (strength), not
+described as a sequence of transitions. Fig. processes (TikZ): double pole only (E_g, E_x, dashed E_a').
+The simple pole is NOT small (dS/S 0.2% vs dGamma/Gamma 0.4%): text says the separation from the broadening
+term is not sharp.
 - Literature: "model + delta pump" (to be clarified by the user).
 - Proposals of Claude (to be discussed):
   - DC part first (98% of the map; it survives with a probe longer than the pump cycle), then the AC part (it needs a

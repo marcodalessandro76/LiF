@@ -248,10 +248,6 @@ def fig_line_fit(out, pump_int=6e7, erange=(11.5, 14.5)):
     ax = axes[1]
     ax.plot(w[e], 4e3 * np.pi * r['dchi'].imag[e], 'k', lw=1.2, label=r'$4\pi|E_\mathrm{P}|^2\,\chi^{(3)}_0$')
     ax.plot(w[e], 4e3 * np.pi * r['fit'].imag[e], 'r--', lw=1, label='change of the line')
-    ax.plot(w[e], 4e3 * np.pi * r['terms']['broadening'].imag[e], color='b', ls=':', lw=1.1, label='broadening term')
-    ax.plot(w[e], 4e3 * np.pi * r['terms']['shift'].imag[e], color='g', ls='-.', lw=0.9, label='shift term')
-    ax.plot(w[e], 4e3 * np.pi * r['terms']['strength'].imag[e], color='orange', ls='--', lw=0.8, dashes=(2, 1.5),
-            label='strength term')
     ax.axhline(0, color='gray', lw=0.5)
     ax.set_ylabel(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)')
     ax.legend(frameon=False, loc='lower right', fontsize=6.5)
