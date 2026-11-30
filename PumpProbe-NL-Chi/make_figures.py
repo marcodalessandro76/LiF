@@ -45,6 +45,42 @@ plt.rcParams.update({'font.size': 8, 'axes.labelsize': 8, 'legend.fontsize': 7, 
 MODELS = {'probe time': ('r', '--', 'envelope at the probe time'), 'accumulated': ('b', '-', 'accumulated envelope')}
 
 
+def fig_rt_setup(out, t_probes=(11.0, 13.0, 16.0, 19.0, 21.0)):
+    """
+    Fig. rt_setup: pump field of the RT simulations (HSEX, 6e7 kW/cm^2, along +x), its envelope, its maximum t_P and
+    some probe times: the first and the last of the 41 (window of the delays, shaded) and three in between (the delays
+    of Fig. dchi_cuts); as Fig. 1 of the notes.
+    """
+    FsToAu = notes.Const.FsToAu
+    run = notes.load_nl(notes.rt_id('3-6', 6e7, level='hsex'))                # pump-only run
+    t = np.array(run.IO_TIME_points) / FsToAu
+    t_P, sigma = notes.pump_center(run)
+    E0P = run.Efield2[0]['amplitude']
+    f = np.exp(-(t - t_P)**2 / (2 * sigma**2))
+    t_p = [notes.load_nl(notes.rt_id('3-6', 6e7, tp, level='hsex')).Efield[0]['initial_time'] / FsToAu
+           for tp in t_probes]
+    fig, ax = plt.subplots(figsize=(COLUMN, 2.0))
+    ax.axvspan(t_p[0], t_p[-1], color='r', alpha=0.08, lw=0)
+    ax.plot(t, np.array(run.E_ext[0])[0].real / E0P, 'k', lw=0.7, label=r'$E_{\mathrm{P}}(t)/E_{0\mathrm{P}}$')
+    ax.plot(t, f, 'b--', lw=0.9, label=r'$\pm f(t-t_{\mathrm{P}})$')
+    ax.plot(t, -f, 'b--', lw=0.9)
+    for tp in t_p:
+        ax.axvline(tp, color='r', lw=0.9)
+    ax.axvline(t_P, color='gray', ls=':', lw=0.9)
+    ax.plot([], [], 'r', lw=0.9, label=r'probe times $t_{\mathrm{p}}$')
+    ax.set_xlim(4, 28)
+    ax.set_ylim(-1.15, 1.15)
+    ax.set_xlabel('time (fs)')
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=3, frameon=False, fontsize=6.5, handlelength=1.5)
+    top = ax.twiny()                                                  # delays tau = t_p - t_P on the top axis
+    top.set_xlim(ax.get_xlim())
+    top.set_xticks(t_p)
+    top.set_xticklabels(['%.1f' % (tp - t_P) for tp in t_p], color='r', fontsize=6.5)   # delays (see the caption)
+    fig.savefig(os.path.join(out, 'rt_setup.jpeg'))
+    plt.close(fig)
+    print('rt_setup: t_P = %.3f fs, sigma = %.3f fs, tau =' % (t_P, sigma), np.round(np.array(t_p) - t_P, 2))
+
+
 def fig_eq_hsex(out, erange=(8, 20)):
     """
     Fig. eq_hsex: Im eps at equilibrium with HSEX (kx16, bands 3-6): RT probe-only run (smoothing 0.6 eV), 1 + 4 pi chi1
@@ -166,8 +202,73 @@ def fig_maps(out, tau_cut=0.):
     plt.close(fig)
 
 
+def fig_dcac_maps(out):
+    """
+    Fig. dcac_maps: DC part (chi_0 term) and AC part (chi_+- terms) of Delta Im eps vs the delay and the probe energy,
+    from the chi with the accumulated envelope (HSEX, bands 3-6, pump 6e7 kW/cm^2, 41 delays), each with its own color
+    scale.
+    """
+    d = notes.hsex_dense_data()
+    taus, Em = d['taus'], d['Em']
+    fig = plt.figure(figsize=(PAGE, 2.7))
+    gs = fig.add_gridspec(1, 5, width_ratios=[2, 0.08, 0.5, 2, 0.08], wspace=0.08)
+    ax_dc = fig.add_subplot(gs[0])
+    ax_ac = fig.add_subplot(gs[3], sharey=ax_dc)
+    for ax, cax, y, t in [(ax_dc, gs[1], d['dim_dc'], r'DC part ($\chi^{(3)}_0$ term)'),
+                          (ax_ac, gs[4], d['dim_ac'], r'AC part ($\chi^{(3)}_\pm$ terms)')]:
+        y = 1e3 * y
+        v = np.abs(y).max()
+        pc = ax.pcolormesh(taus, Em, y.T, cmap='bwr', norm=TwoSlopeNorm(0, -v, v), shading='gouraud', rasterized=True)
+        ax.set_xlabel(r'delay $\tau$ (fs)')
+        ax.set_title(t, fontsize=8)
+        fig.colorbar(pc, cax=fig.add_subplot(cax)).set_label(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)', fontsize=7)
+    ax_dc.set_ylabel('probe energy (eV)')
+    ax_ac.tick_params(labelleft=False)
+    ax_dc.set_ylim(Em[0], Em[-1])
+    fig.savefig(os.path.join(out, 'dcac_maps.jpeg'))
+    plt.close(fig)
+
+
+def fig_line_fit(out, pump_int=6e7, erange=(11.5, 14.5)):
+    """
+    Fig. line_fit: line shape of the exciton. Left: Im eps = 1 + 4 pi Im chi1 and its fit with a line plus a linear
+    background. Right: the DC change for a monochromatic pump of intensity pump_int (6e7 kW/cm^2, the peak intensity of
+    the pump of Sec. III), 4 pi |E_P|^2 Im chi_0, its fit with the change of the line (strength, shift, broadening) and
+    the shift and broadening terms (as Fig. 17 of the notes).
+    """
+    r = notes.line_fit_data(pump_int=pump_int)
+    w, Ex = r['w'], r['Ex']
+    e = (w >= erange[0]) & (w <= erange[1])
+    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 2.4))
+    ax = axes[0]
+    ax.plot(w[e], 4 * np.pi * r['chi1'].imag[e], 'k', lw=1.2, label=r'$1+4\pi\chi^{(1)}$')
+    ax.plot(w[e], 4 * np.pi * r['fit_eq'].imag[e], 'r--', lw=1, label='line + background')
+    ax.set_ylabel(r'Im $\varepsilon$')
+    ax.legend(frameon=False, loc='upper right')
+    ax = axes[1]
+    ax.plot(w[e], 4e3 * np.pi * r['dchi'].imag[e], 'k', lw=1.2, label=r'$4\pi|E_\mathrm{P}|^2\,\chi^{(3)}_0$')
+    ax.plot(w[e], 4e3 * np.pi * r['fit'].imag[e], 'r--', lw=1, label='change of the line')
+    ax.plot(w[e], 4e3 * np.pi * r['terms']['broadening'].imag[e], color='b', ls=':', lw=1.1, label='broadening term')
+    ax.plot(w[e], 4e3 * np.pi * r['terms']['shift'].imag[e], color='g', ls='-.', lw=0.9, label='shift term')
+    ax.plot(w[e], 4e3 * np.pi * r['terms']['strength'].imag[e], color='orange', ls='--', lw=0.8, dashes=(2, 1.5),
+            label='strength term')
+    ax.axhline(0, color='gray', lw=0.5)
+    ax.set_ylabel(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)')
+    ax.legend(frameon=False, loc='lower right', fontsize=6.5)
+    for ax in axes:
+        ax.axvline(Ex, color='gray', lw=0.6, ls='--')
+        ax.set_xlabel('energy (eV)')
+        ax.set_xlim(*erange)
+    fig.tight_layout(w_pad=1.5)
+    fig.savefig(os.path.join(out, 'line_fit.jpeg'))
+    plt.close(fig)
+    print('line_fit: pump %.0e kW/cm^2: E_x %.3f eV, Gamma %.3f eV, dS/S %+.5f, dE %+.5f eV, dGamma %+.5f eV' % (
+          pump_int, Ex, r['Gamma'], r['dS'], r['dE'], r['dGamma']))
+
+
 # name: function(out), filled as the figures of the article are defined (Outline.md, "Figures")
-FIGURES = {'eq_hsex': fig_eq_hsex, 'chi3_hsex': fig_chi3_hsex, 'dchi_cuts': fig_dchi_cuts, 'maps': fig_maps}
+FIGURES = {'rt_setup': fig_rt_setup, 'eq_hsex': fig_eq_hsex, 'chi3_hsex': fig_chi3_hsex, 'dchi_cuts': fig_dchi_cuts, 'maps': fig_maps,
+           'dcac_maps': fig_dcac_maps, 'line_fit': fig_line_fit}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Figures of the article on LiF')

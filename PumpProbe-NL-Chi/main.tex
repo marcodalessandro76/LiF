@@ -7,9 +7,28 @@
 \usepackage{bm}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \input{macros.tex}
+
+% Float placement (draft): relaxed parameters, so that the figures can stay close to the text that cites them; only
+% one \FloatBarrier, before the appendices. Barriers inside the text leave empty columns (a page-wide figure can only go
+% at the top of a later page).
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{3}
+\makeatletter
+\setlength{\@fptop}{0pt}        % pages of floats filled from the top
+\setlength{\@dblfptop}{0pt}
+\makeatother
 
 \begin{document}
 
@@ -297,7 +316,7 @@ computational scheme, $k$ grid and bands in the two approaches.
 \label{sec:lif_methods}
 
 The ground state is computed with density functional theory in the PBE approximation, with the Quantum ESPRESSO
-code~\cite{Giannozzi2009,Giannozzi2017,Giannozzi2020}, scalar relativistic norm-conserving
+code~\cite{Giannozzi2009,Giannozzi2020}, scalar relativistic norm-conserving
 pseudopotentials~\cite{Hamann2013} (with the Li $1s$ states in valence), a cutoff of 80~Ry and the lattice parameter
 $a = 7.70$~bohr. The quasiparticle energies are obtained from the DFT ones with a scissor of 6.0~eV and a stretching of 5\% of the
 conduction and valence bands. The Brillouin zone is sampled with a $\Gamma$-centered $16\times16\times16$ grid, reduced
@@ -318,13 +337,24 @@ states~\cite{Souza2004,Attaccalite2013}.
 of 3~as, for 40~fs and without damping. The pump is the Gaussian pulse of Eq.~\eqref{eq:pump_pulse}:
 $\wP = 1.56$~eV, $\sigma = 3.22$~fs, maximum at $\tP = 15.91$~fs and intensity $6\cdot10^7$~kW/cm$^2$
 ($\EOP = 9.25\cdot10^{-4}$~au), along $x$. The probe is a delta pulse along $x$ at 41 probe times, from 11.00 to
-21.00~fs with a step of 0.25~fs, i.e.\ delays $\tau$ from $-4.91$ to $+5.09$~fs. For each probe time a simulation with
+21.00~fs with a step of 0.25~fs, i.e.\ delays $\tau$ from $-4.91$ to $+5.09$~fs (Fig.~\ref{fig:rt_setup}). For each
+probe time a simulation with
 pump and probe gives $\PPp(t)$; one simulation with the pump only gives $\PPo(t)$ and one with the probe only the
 equilibrium response. The transient spectrum $\deps(\omega,\tau)$ is obtained from Eq.~\eqref{eq:chineq} with the
 Fourier transforms of the polarizations from $\tp$, with a Lorentzian smoothing that multiplies them by
 $e^{-\eta(t-\tp)}$, $\eta = 0.6$~eV, minus the equilibrium spectrum. Since the dynamics has no damping, the smoothing
 gives the width $\eta$ of Sec.~\ref{sec:theory_envelope}: the polarization created by the probe lives
 $1/\eta\simeq1.1$~fs, shorter but not much shorter than $\sigma$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{Figures/rt_setup.jpeg}
+\caption{Pump field of the RT simulations, $\EP(t)/\EOP$ (black), its envelope $\pm\fenv(t-\tP)$ (blue, dashed) and its
+maximum $\tP$ (dotted). Red lines: the first and the last probe times $\tp$, which delimit the window of the 41 delays
+(shaded), and three probe times in between (those of Fig.~\ref{fig:dchi_cuts}); top axis: the delays
+$\tau = \tp-\tP$.}
+\label{fig:rt_setup}
+\end{figure}
 
 \paragraph*{Non-linear susceptibilities.} The susceptibilities are extracted from simulations with monochromatic
 fields (Appendix~\ref{app:extraction}), using the same computational scheme of the RT calculations. Simulations with a sine probe of frequency $\omega$
@@ -371,7 +401,7 @@ $1+4\pi\chi^{(1)}$ coincides with the RT spectrum with the probe only within 0.5
 % with dt = 0.01 fs; without its correction 4% and a shift of 0.04 eV) was removed from Sec. III: to be described in
 % Appendix B.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{Figures/eq_hsex.jpeg}
 \caption{Imaginary part of the equilibrium dielectric function of LiF with the HSEX kernel: RT simulation with the
@@ -387,7 +417,7 @@ at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$.
 % delay as e^{-+2i wP tau} (period pi/wP = 1.33 fs), seen only with a probe shorter than the pump cycle: comment for
 % Sec. IV (DC and AC parts).
 
-\begin{figure*}[t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\textwidth]{Figures/chi3_hsex.jpeg}
 \caption{Imaginary part of the third order susceptibilities $\chiz$, $\chip$ and $\chim$ of LiF with the HSEX kernel
@@ -412,7 +442,7 @@ response is reproduced before and at the pump maximum, and it is only moderately
 tail of the pump. The pump must therefore be accounted for during the whole life of the polarization, as in the
 accumulated envelope, which we use in the following.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{Figures/dchi_cuts.jpeg}
 \caption{Imaginary part of the transient spectrum $\deps$ at three delays, before, at and after the pump maximum: third
@@ -437,7 +467,7 @@ supports the extension of the accumulated envelope to these terms (Sec.~\ref{sec
 % smoothing over 0.55 fs): relative difference 0.19 (accumulated) vs 0.34 (probe time); phase within 0.08 rad and
 % amplitude within 8% in 12.0-16.3 eV; centroid of the AC power -0.89 fs (RT), -0.84 fs (accumulated), 0 (probe time).
 
-\begin{figure*}[t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\textwidth]{Figures/maps.jpeg}
 \caption{$\Delta$Im~$\varepsilon$ as a function of the delay and of the probe energy, pump $6\cdot10^7$~kW/cm$^2$:
@@ -450,7 +480,89 @@ same color scale. Right: the two spectra at the delay of the dashed lines.}
 \section{Analysis and discussion of the non-equilibrium signal}
 \label{sec:analysis}
 
-% Plan: Outline.md, Sec. 4 (DC and AC parts, poles of chi3).
+% Plan: Outline.md, Sec. 4 (DC and AC parts, poles of chi3). From here on no comparison with the RT results (user,
+% 2026-11-30): they served to validate the method.
+
+From now on we discuss the transient response obtained from the susceptibilities with the accumulated envelope.
+Eq.~\eqref{eq:dchi_accumulated} separates it in two parts with a different dependence on the delay. The term with
+$\chiz$ depends on the delay only through the envelope of the pump intensity: it is the response averaged over a cycle
+of the pump, and we call it the DC part. The terms with $\chi^{(3)}_\pm$ oscillate with the delay as
+$e^{\mp2i\wP\tau}$, with the period $\pi/\wP = 1.33$~fs, half of the pump period since the third order response is
+even in the pump field: they form the AC part, which can be seen only with a probe shorter than the pump cycle.
+Fig.~\ref{fig:dcac_maps} shows the two parts of the map of Fig.~\ref{fig:maps}. The DC part gives the horizontal bands:
+the bleach at the exciton, the induced absorption above it and the weaker structures at 15 and 16~eV. The AC part
+gives the fringes, largest around the exciton and near 16~eV. The DC part is the main part of the signal: the maxima
+of the AC part are about five times smaller.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Figures/dcac_maps.jpeg}
+\caption{DC part ($\chiz$ term, left) and AC part ($\chi^{(3)}_\pm$ terms, right) of the transient response of
+Fig.~\ref{fig:maps}, $\Delta$Im~$\varepsilon$ from the susceptibilities with the accumulated envelope, as a function of
+the delay and of the probe energy (pump $6\cdot10^7$~kW/cm$^2$). Note the different color scales.}
+\label{fig:dcac_maps}
+\end{figure*}
+
+\subsection{DC part: change of the exciton line}
+\label{sec:analysis_dc}
+
+Around the exciton the DC part has the shape of Im~$\chiz$ (Fig.~\ref{fig:chi3_hsex}): positive below the exciton,
+negative at it and positive above it. Since the pump creates no real excitations, this is not the bleaching of a
+population: it is a change of the exciton line induced by the pump while it is on. We describe the line by
+\begin{equation}
+\chi^{(1)}(\omega) \simeq \frac{S}{E_x-i\Gamma-\omega} ,
+\label{eq:line}
+\end{equation}
+with strength $S$, energy $E_x$ and width $\Gamma$. A change of the three parameters changes it by
+\begin{equation}
+\dchi(\omega) = \frac{\delta S}{S}\,\chi^{(1)}(\omega) + (-\delta E+i\,\delta\Gamma)\,\frac{d\chi^{(1)}}{d\omega} ,
+\label{eq:line_change}
+\end{equation}
+in which, around $E_x$, the imaginary part of the shift term is antisymmetric and that of the broadening term
+symmetric: a dip at $E_x$ with positive wings, which does not change the integrated absorption. Fig.~\ref{fig:line_fit}
+shows the fit of the equilibrium spectrum with Eq.~\eqref{eq:line} plus a linear background ($E_x = 12.86$~eV,
+$\Gamma = 0.57$~eV), and the fit of the DC change for a monochromatic pump with the peak intensity of the pump of
+Sec.~\ref{sec:lif}, $(\EOP^2/4)\,\chiz$, with Eq.~\eqref{eq:line_change} on the fitted line. The three parameters
+reproduce the shape of the DC change (relative residual 30\%) with $\delta E = 0.6$~meV, $\delta\Gamma = 2.3$~meV and
+$\delta S/S = 0.2\%$: the pump broadens the exciton line and shifts it slightly to higher energies. The broadening and
+strength terms partly compensate each other, and their sizes are correlated in the fit, while their sum, which gives
+the bleach at the exciton, is well defined.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{Figures/line_fit.jpeg}
+\caption{Line shape of the exciton. Left: Im~$\varepsilon$ at equilibrium and its fit with the line of
+Eq.~\eqref{eq:line} plus a linear background. Right: DC change for a monochromatic pump of $6\cdot10^7$~kW/cm$^2$,
+$4\pi|E_\mathrm{P}|^2\,\mathrm{Im}\,\chiz$ with $|E_\mathrm{P}|^2 = \EOP^2/4$, its fit with the change of the line,
+Eq.~\eqref{eq:line_change}, and the three terms of the fit. Dashed vertical line: $E_x$.}
+\label{fig:line_fit}
+\end{figure*}
+
+\paragraph*{Origin in the poles of $\chi^{(3)}$.}
+% Schematic (user, 2026-11-30): to be developed once the physics is clarified.
+The susceptibilities give the origin of the parameters of the line. In a sum over states, $\chi^{(3)}(\omega;\omega,
+\wP,-\wP)$ contains the pathways in which the probe creates an exciton $a$, a pump photon takes it to a state $a'$ at
+$\omega\pm\wP$ and the second pump photon brings it back to an exciton $a''$, which emits at $\omega$:
+\begin{itemize}
+\item $a'' = a$: the denominator of the exciton appears twice, a double pole at $E_x$ with the shape of
+$d\chi^{(1)}/d\omega$, $\chiz\simeq K\,d\chi^{(1)}/d\omega$, with $K\propto\sum_{a'}|\mu_{aa'}|^2[(E_{a'}-E_x-\wP-i\eta)^{-1}
++(E_{a'}-E_x+\wP-i\eta)^{-1}]$ (plus the shift of the ground state); hence $\delta E = -(\EOP^2/4)\,\mathrm{Re}\,K$, the
+optical Stark shift, and $\delta\Gamma = (\EOP^2/4)\,\mathrm{Im}\,K$, from transitions of the exciton to states at
+$E_x\pm\wP$;
+\item $a''\neq a$: two single poles, the mixing of different excitons, which changes the strength, $\delta S$;
+\item in time, the double pole is the phase accumulated by the exciton coherence in the model of
+Sec.~\ref{sec:theory_accumulated}, and $K$ corresponds to the constants $c_\varepsilon$ of Appendix~\ref{app:envelope};
+\item the intermediate coherences have the width $\eta = 0.6$~eV of the simulations, which contributes to
+$\mathrm{Im}\,K$, i.e.\ to $\delta\Gamma$.
+\end{itemize}
+The parameters $\delta E$ and $\delta\Gamma$ are thus properties of the system per unit pump intensity, determined by
+the states reached from the exciton with one pump photon and by the intra-excitonic dipoles, and they depend on $\wP$.
+
+\subsection{AC part: oscillations at $2\wP$}
+\label{sec:analysis_ac}
+
+% To be written: origin of the fringes (interference with the path probe at w -+ 2wP + two pump photons), poles of
+% chi_+- (replica of the exciton at E_x + 2wP), amplitude and phase a(w), tilt of the fringes.
 
 % ====================================================================================================
 \section{Conclusions}
@@ -459,6 +571,7 @@ same color scale. Right: the two spectra at the delay of the dashed lines.}
 % Plan: Outline.md, Sec. 5.
 
 
+\FloatBarrier
 \appendix
 % ====================================================================================================
 \section{Accumulated envelope}

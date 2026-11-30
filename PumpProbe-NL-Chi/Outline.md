@@ -97,6 +97,9 @@ Figures made 2026-11-27 on ismhpc (scripts copied to ~/tmp_claude/paper_work, ou
 `eq_hsex` (Im eps only, column), `chi3_hsex` (page), `dchi_cuts` (Im Delta eps only at tau = -2.91, +0.09, +3.09 fs,
 column), `maps` (page, RT even vs chi accumulated + cut at +0.09 fs); data of the map from `hsex_dense_data` of
 `Notes/make_figures.py` (numbers identical to the notebook; printed in the article convention).
+2026-11-30: Fig. rt_setup (pump field, envelope, t_P, probe times 11/13/16/19/21 fs with the window of the 41
+delays shaded) in the RT paragraph of III A; floats placed near the text (float parameters, \FloatBarrier only
+before the main sections and III B: inside the sections they force page-wide figures onto empty pages).
 2026-11-29 (user's comments in the text): intro says that we compute the transient response of LiF and compare it
 with the RT approach as a benchmark with the same setup; DFT with PseudoDojo scalar relativistic norm-conserving
 pseudopotentials (ONCVPSP, Li 1s in valence), QE refs (2009, 2017, 2020), Lumen as a fork of Yambo (Marini 2009,
@@ -130,6 +133,15 @@ Ratios of the maxima in the article: chi/RT everywhere (the map numbers of CLAUD
 
 ### 4. Analysis and discussion of the non-equilibrium signal
 Once the chi signal is known, its terms are analysed to understand their physical origin.
+DRAFTED (first part) 2026-11-30, user's decisions: no comparison with the RT from here on (it served to validate
+the method); intro with the DC/AC separation and the two maps side by side from the chi (Fig. dcac_maps, own
+color scales; DC/full norm 0.975, max|AC|/max|DC| 0.18: one quick sentence only); IV A DC part: line shape
+(Eqs. line, line_change), fit of (E0P^2/4) chi_0 at 6e7 (Fig. line_fit, with the three terms: strength and
+broadening compensate, correlated in the fit): dE 0.6 meV, dGamma 2.3 meV, dS/S 0.2%, residual 30%; paragraph
+'Origin in the poles of chi3' kept SCHEMATIC (itemize) until the physics is discussed with the user: double pole
+a''=a -> K dchi1/dw (Re K Stark shift, Im K broadening from transitions to states at E_x +- wP), a''!=a mixing ->
+dS, double pole <-> accumulated phase (K <-> c_eps of App. A), width eta of the intermediate coherences in Im K.
+Hypothesis NOT written: 1s->2p intra-excitonic transition near wP. IV B AC part: to be written.
 - Literature: "model + delta pump" (to be clarified by the user).
 - Proposals of Claude (to be discussed):
   - DC part first (98% of the map; it survives with a probe longer than the pump cycle), then the AC part (it needs a

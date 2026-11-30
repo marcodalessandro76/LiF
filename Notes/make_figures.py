@@ -713,10 +713,16 @@ def hsex_dense_data():
                                  tr.E0P, tr.wP, verbose=False)        # chi_0 = 0: only the chi_+- terms (AC part)
     ac = {m: (4 * np.pi * cranknic_correction(w, tr_ac.dchi(taus, E0P, pump=m, sigma=sigma, wP=wP)[1])).imag
           for m in models}
+    zero = np.zeros_like(tr.chi1)
+    tr_dc = O.Transient_Response(tr.freqs, tr.chi1, {(1, 0): tr.keys[(1, 0)], (1, 2): zero, (1, -2): zero}, tr.E0P,
+                                 tr.wP, verbose=False)                # chi_0 term only (DC part)
+    dc = {m: (4 * np.pi * cranknic_correction(w, tr_dc.dchi(taus, E0P, pump=m, sigma=sigma, wP=wP)[1])).imag
+          for m in models}
     Em = np.arange(11, 17 + 1e-9, 0.02)
-    d = dict(taus=taus, w=w, rt=rt, chi=chi, ac=ac, Em=Em, E=E, even=even, t_P=t_P, sigma=sigma, wP=wP, E0P=E0P,
+    d = dict(taus=taus, w=w, rt=rt, chi=chi, ac=ac, dc=dc, Em=Em, E=E, even=even, t_P=t_P, sigma=sigma, wP=wP, E0P=E0P,
              dim_rt=np.array([np.interp(Em, E, y.imag) for y in even]),
-             dim_chi={m: CubicSpline(w, chi[m].imag, axis=1)(Em) for m in models})
+             dim_chi={m: CubicSpline(w, chi[m].imag, axis=1)(Em) for m in models},
+             dim_dc=CubicSpline(w, dc['accumulated'], axis=1)(Em), dim_ac=CubicSpline(w, ac['accumulated'], axis=1)(Em))
 
     # printed numbers (11-17 eV on the output grid w)
     s = (w >= 11) & (w <= 17)
@@ -749,6 +755,11 @@ def hsex_dense_data():
                                                   / np.linalg.norm(hp_rt[mm][:, s])) for k, mm in wins.items()))
     print('AC power vs the delay, centroid: RT %+.2f fs, ' % cent(hp_rt) + ', '.join('chi %s %+.2f fs' % (m, cent(hp_ac[m]))
                                                                               for m in models))
+    full = chi['accumulated'].imag[:, s]
+    print('DC and AC parts of the chi map (accumulated, Delta Im eps, 11-17 eV): norm DC/full %.3f, AC/full %.3f, '
+          'max|AC|/max|DC| %.3f' % (np.linalg.norm(dc['accumulated'][:, s]) / np.linalg.norm(full),
+                                    np.linalg.norm(ac['accumulated'][:, s]) / np.linalg.norm(full),
+                                    np.abs(ac['accumulated'][:, s]).max() / np.abs(dc['accumulated'][:, s]).max()))
     print('2wP component where |a_chi| > max/2 (%.2f-%.2f eV): |a| chi/RT (same filter) %.2f-%.2f (median %.2f), '
           'max |arg a RT - arg a chi| %.3f rad' % (w[big].min(), w[big].max(), np.abs(a_hp['accumulated'] / a_rt)[big].min(),
           np.abs(a_hp['accumulated'] / a_rt)[big].max(), np.median(np.abs(a_hp['accumulated'] / a_rt)[big]),
@@ -884,12 +895,12 @@ def fig_dc_hsex(out):
     plt.close(fig)
 
 
-def fig_line_fit_hsex(out, win_eq=(12.0, 13.8), win_neq=(12.2, 13.8), pump_int=6e9, erange=(11.5, 14.5)):
+def line_fit_data(win_eq=(12.0, 13.8), win_neq=(12.2, 13.8), pump_int=6e9):
     """
-    Line shape of the exciton (HSEX). Left: Im eps = 4 pi Im chi1 (CRANKNIC correction) and the fit of a line
-    S/(E_x - i Gamma - w) plus a linear complex background in win_eq. Right: the DC part of the transient response for a
-    monochromatic pump of intensity pump_int, Delta Im eps = 4 pi Im (|E_P|^2 chi_0), and its fit with Eq. line_shape on
-    the fitted line, (dS/S) chi1 + (-dE + i dGamma) dchi1/dw (three real parameters).
+    Line shape of the exciton (HSEX): fit of chi1 (CRANKNIC correction) with a line S/(E_x - i Gamma - w) plus a linear
+    complex background in win_eq, and fit of the DC change for a monochromatic pump of intensity pump_int, |E_P|^2 chi_0,
+    with (dS/S) chi1 + (-dE + i dGamma) dchi1/dw on the fitted line in win_neq (three real parameters). Returns the
+    output grid w, chi1, the equilibrium fit, |E_P|^2 chi_0, its fit and its three terms, and the parameters.
     """
     from scipy.optimize import least_squares
     tr = chi_hsex()
@@ -921,7 +932,19 @@ def fig_line_fit_hsex(out, win_eq=(12.0, 13.8), win_neq=(12.2, 13.8), pump_int=6
     print('line_fit_hsex: DC change at %.0e kW/cm^2 in %.1f-%.1f eV: dS/S %+.4f, dE %+.4f eV, dGamma %+.4f eV; rel. '
           'residual %.2f (at 6e7 kW/cm^2: dS/S %+.5f, dE %+.4f eV, dGamma %+.4f eV)' % ((pump_int,) + win_neq + tuple(c) + (
           np.linalg.norm((fit - dchi)[m]) / np.linalg.norm(dchi[m]),) + tuple(c * 6e7 / pump_int)))
+    return dict(w=w, chi1=chi1, fit_eq=fit_eq, dchi=dchi, fit=fit, terms={k: ci * t for ci, (k, t) in
+                zip(c, terms.items())}, S=S, Ex=Ex, Gamma=G, dS=c[0], dE=c[1], dGamma=c[2])
 
+
+def fig_line_fit_hsex(out, win_eq=(12.0, 13.8), win_neq=(12.2, 13.8), pump_int=6e9, erange=(11.5, 14.5)):
+    """
+    Line shape of the exciton (HSEX). Left: Im eps = 4 pi Im chi1 (CRANKNIC correction) and the fit of a line
+    S/(E_x - i Gamma - w) plus a linear complex background in win_eq. Right: the DC part of the transient response for a
+    monochromatic pump of intensity pump_int, Delta Im eps = 4 pi Im (|E_P|^2 chi_0), and its fit with Eq. line_shape on
+    the fitted line, (dS/S) chi1 + (-dE + i dGamma) dchi1/dw (three real parameters).
+    """
+    r = line_fit_data(win_eq, win_neq, pump_int)
+    w, chi1, fit_eq, dchi, fit, Ex = r['w'], r['chi1'], r['fit_eq'], r['dchi'], r['fit'], r['Ex']
     e = (w >= erange[0]) & (w <= erange[1])
     fig, axes = plt.subplots(1, 2, figsize=(7, 2.8))
     ax = axes[0]
