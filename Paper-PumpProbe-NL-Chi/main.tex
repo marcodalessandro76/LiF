@@ -545,21 +545,35 @@ The two terms can be interpreted with the sum over states representation of $\ch
 which the transitions induced by the probe and by the two pump photons appear explicitly. Each process is a sequence
 of transitions, and after each of them the system is in an intermediate configuration that contributes a denominator.
 The resonant denominator of the exciton, $1/(E_x-i\Gamma-\omega)$, comes from the configurations in which the system is
-in a coherent superposition of the ground state and the exciton oscillating at the probe frequency $\omega$. The double
-pole emerges from the processes in which this superposition is there both before and after the two pump photons: the
+in a coherent superposition of the ground state and the exciton oscillating at the probe frequency $\omega$. 
+
+The double pole emerges from the processes in which this superposition is there both before and after the two pump photons: the
 pump acts on it while it oscillates, taking its exciton component to another state $a'$ and back
 (Fig.~\ref{fig:processes}; virtual transitions, since the pump is far from the resonances), or similarly its ground
-state component, and the superposition then radiates at $\omega$. These processes contain the resonant denominator twice,
-multiplied, for one intermediate state, by a factor proportional to
-$|\mu_{xa'}|^2/(E_{a'}-E_x\mp\wP-i\eta)$, with the dipole $\mu_{xa'}$ between the exciton and $a'$. This factor is not
-resonant at $E_x$ and gives the displacement of the pole, and the contributions of the different states $a'$ reached
-from the exciton with one pump photon add up in the same displacement.
+state component, and the superposition then radiates at $\omega$. These processes contain the resonant denominator twice: for one intermediate state $a'$ their
+contribution is proportional to
+\begin{equation*}
+\frac{|\mu_{gx}|^2}{(E_x-i\Gamma-\omega)^2}\,\sum_\pm\frac{|\mu_{xa'}|^2}{E_{a'}-E_x\mp\wP-i\eta} ,
+\end{equation*}
+where $\mu_{xa'}$ is the dipole between the exciton and $a'$ and the sum is over the absorption or the emission of the
+first pump photon. The second factor is not resonant at $E_x$: it is the displacement of the pole in
+Eq.~\eqref{eq:poles}, $-\delta E+i\,\delta\Gamma$, and the contributions of the different states $a'$ reached from the
+exciton with one pump photon add up in it.
 % Removed (user, 2026-11-30: here the discussion is on the simple and the double pole): the real part of the weight
 % gives the shift (optical Stark shift), the imaginary part the broadening, from transitions to states at E_x +- wP
 % (and, in the simulations, from the width eta of the intermediate states).
-The simple pole comes from the processes in which this superposition appears only
-once: the pump mixes the ground state and the exciton with other states reached with two pump photons, and changes
-the transition dipole between them, i.e.\ the strength of the line, but not its energy. The
+
+Instead, the simple pole comes from the processes in which the pump couples virtually the exciton $x$ to other excitons 
+$x'$ through the states $a'$ (Fig.~\ref{fig:processes}b): for one pair of states $a'$ and $x'$ the contribution is proportional to
+\begin{equation*}
+\frac{\mu_{xg}}{E_x-i\Gamma-\omega}\,\frac{\mu_{gx'}}{E_{x'}-E_x-i\eta}\,
+\sum_\pm\frac{\mu_{x'a'}\,\mu_{a'x}}{E_{a'}-E_x\mp\wP-i\eta} ,
+\end{equation*}
+with only one resonant denominator. The probe reaches the exciton in resonance, but the superposition radiates in
+part through the dipole $\mu_{gx'}$ of the exciton mixed with it by the pump: the product of the last two factors is
+the change of the dipole of the line, $\delta\mu_{gx}$, which gives the change of its strength, $\delta S\propto\mu_{xg}\,\delta\mu_{gx}$
+(the processes in the reverse order, with $x'$ reached first, give the same). Similar processes mix the ground state
+with other states. The effective dipole of the line changes, i.e.\ its strength, but not its energy. The
 susceptibilities thus give a microscopic meaning to the parameters of the line, which in the transient signal alone
 are only phenomenological.
 
@@ -567,20 +581,47 @@ are only phenomenological.
 % transitions and is described in the text only).
 \begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[>=stealth, every node/.style={font=\footnotesize}]
-  % g -> x (probe), x -> a' -> x (pump, virtual: dashed level), x -> g (radiation of the coherence)
-  \draw[thick] (0,0) -- (3.2,0) node[right] {$E_g$};
-  \draw[thick] (0,2.0) -- (3.2,2.0) node[right] {$E_x$};
-  \draw[dashed] (0,3.1) -- (3.2,3.1) node[right] {$E_{a'}$};
-  \draw[->, blue, thick] (0.35,0) -- node[right] {$\omega$} (0.35,2.0);
-  \draw[->, red, thick] (1.15,2.0) -- node[right] {$\wP$} (1.15,3.1);
-  \draw[->, red, thick] (1.95,3.1) -- node[right] {$\wP$} (1.95,2.0);
-  \draw[->, blue, thick, dashed] (2.75,2.0) -- node[right] {$\omega$} (2.75,0);
+\begin{tikzpicture}[>=stealth, x=0.88cm, every node/.style={font=\footnotesize}]
+  % Representation of Boyd (Fig. 3.2.3 of the 4th edition): arrows = photons in order of time; each intermediate level
+  % is drawn at the energy reached by the photons and labelled by the state, solid if it coincides with the energy of
+  % the state (resonance), dashed if not (virtual level).
+  % (a) double pole: g -> x (probe, resonant), -> a' (pump, virtual), -> x (pump, resonant), -> g (radiation)
+  \begin{scope}
+    \draw[thick] (0,0) -- (3.0,0) node[right] {$g$};
+    \draw[thick] (0.1,2.0) -- (3.0,2.0) node[right] {$x$};
+    \draw[dashed] (0.9,3.1) -- (2.3,3.1) node[right] {$a'$};
+    \draw[->, blue, thick] (0.35,0) -- node[right] {$\omega$} (0.35,2.0);
+    \draw[->, red, thick] (1.15,2.0) -- node[right] {$\wP$} (1.15,3.1);
+    \draw[->, red, thick] (1.95,3.1) -- node[right] {$\wP$} (1.95,2.0);
+    \draw[->, blue, thick, dashed] (2.75,2.0) -- node[right] {$\omega$} (2.75,0);
+    \node at (1.5,-0.45) {(a) double pole};
+  \end{scope}
+  % (b) simple pole: g -> x (probe, resonant), -> a' (pump, virtual), -> x' (pump, virtual: the energy reached is
+  % again ~E_x, but the state is another exciton), -> g (radiation)
+  \begin{scope}[xshift=4.2cm]
+    \draw[thick] (0,0) -- (3.0,0) node[right] {$g$};
+    \draw[thick] (0.1,2.0) -- (1.45,2.0);
+    \node[left] at (0.1,2.0) {$x$};
+    \draw[dashed] (0.9,3.1) -- (2.3,3.1) node[right] {$a'$};
+    \draw[thick] (1.7,2.55) -- (3.0,2.55) node[right] {$x'$};
+    \draw[dashed] (1.7,2.0) -- (3.0,2.0) node[right] {\scriptsize non-resonant};
+    \draw[->, blue, thick] (0.35,0) -- node[right] {$\omega$} (0.35,2.0);
+    \draw[->, red, thick] (1.15,2.0) -- node[left] {$\wP$} (1.15,3.1);
+    \draw[->, red, thick] (1.95,3.1) -- node[pos=0.25, right] {$\wP$} (1.95,2.0);
+    \draw[->, blue, thick, dashed] (2.75,2.0) -- node[right] {$\omega$} (2.75,0);
+    \node at (1.5,-0.45) {(b) simple pole};
+  \end{scope}
 \end{tikzpicture}
-\caption{Processes that give the double pole of the DC change of the exciton line, in order of time from left to
-right: the probe (blue) creates a coherent superposition of the ground state and the exciton, the two pump photons
-(red) take its exciton component virtually to a state $a'$ (dashed) and back, and the superposition radiates at $\omega$
-(dashed): the resonant denominator of the exciton appears twice.}
+\caption{Processes that give the DC change of the exciton line, in the representation of Ref.~\cite{Boyd}: the arrows
+are the photons in order of time (probe, blue; pump, red; radiation at $\omega$, dashed), and each intermediate level
+is drawn at the energy reached by the photons and labelled by the state of the system, solid when it coincides with
+the energy of the state (a resonance) and dashed otherwise (a virtual level, reached with a small amplitude; the pump
+is far from the resonances, and the state $a'$ is virtual in both panels). (a) The probe reaches the exciton $x$ in
+resonance, the pump takes it virtually to $a'$ and back to the same exciton: two resonances, a double pole at $E_x$
+(shift and broadening of the line). (b) The pump takes the exciton through $a'$ to a different exciton $x'$ (solid
+line: its energy): the energy reached by the photons is again $\simeq E_x$ (dashed), not the energy of $x'$, so that
+$x'$ is reached off resonance and there is only one resonance, a simple pole at $E_x$. The pump mixes $x$ with $x'$
+and changes the effective dipole of the line (its strength).}
 \label{fig:processes}
 \end{figure}
 
