@@ -45,7 +45,7 @@ chi_(1,0) - chi1 already contains |E_P|^2 (chi1 from a probe-only run). To be ch
 - Laptop: `D:\RICERCA\DFT AND MANY BODY\SIMULATIONS\LiF` (path with spaces: quote it). Cluster: `~/work/LiF` on ismhpc.
   Same git repo (GitHub `marcodalessandro76/LiF`, branch `main`), synced only through git (commit/push on one
   machine, pull on the other). In git there are only README, this file, `Attivita nuova.txt`, the notebooks, `References/`, the
-  technical notes `Notes/` (LaTeX sources and figures) and the article `PumpProbe-NL-Chi/` (same, see "Article" below):
+  technical notes `Notes/` (LaTeX sources and figures) and the article `Paper-PumpProbe-NL-Chi/` (same, see "Article" below):
   the data (~11 GB on the cluster) are NOT in git and live only on the cluster (the yambo runs) or on the laptop
   (Davide's reports and tarballs in `NL_Chi/Davide_Google_drive`, ~320 MB).
   Never `git add` data folders, `.ipynb_checkpoints` or tarballs (see `.gitignore`).
@@ -275,7 +275,7 @@ done (theory, implementation, computations) and of the notation and conventions.
   end of main.tex keeps notes for later (comparison of the envelope weights; relation between the keys chi_(1,m) and
   the chi of Sec. 1, shifted grids, chi0 from the difference of two runs).
 
-### Reminder for the article (2026-10-20, NOT for the technical notes; since 2026-11-23 see `PumpProbe-NL-Chi/Outline.md`)
+### Reminder for the article (2026-10-20, NOT for the technical notes; since 2026-11-23 see `Paper-PumpProbe-NL-Chi/Outline.md`)
 The technical notes are for the discussion with the colleagues; the user does not want these elements there. To be
 included in the document that prepares the article:
 1. Introduction (goal, the two approaches, LiF, IR pump and XUV probe).
@@ -548,10 +548,10 @@ relative; chi_+ and chi_- median relative): 4e6 0.05/0.19%, 0.25%, 0.55%; 1.6e7 
 max at 2.56e8); chi_- changes about twice as much as chi_0 and chi_+. The linear scale of the right panel is still
 readable (the 4e6 curve is flat at zero).
 
-## Article (`PumpProbe-NL-Chi/`, started 2026-11-23)
+## Article (`Paper-PumpProbe-NL-Chi/`, started 2026-11-23; folder renamed from `PumpProbe-NL-Chi` on 2026-11-30)
 Provisional title: "Understanding pump and probe signal from excitonic non linear response functions". Target Phys.
 Rev. B (revtex4-2 reprint, can be changed later). The plan (structure, figures, decisions, open points) is in
-`PumpProbe-NL-Chi/Outline.md`, which also keeps the original draft of the user verbatim: read it before working on the
+`Paper-PumpProbe-NL-Chi/Outline.md`, which also keeps the original draft of the user verbatim: read it before working on the
 article and update it when a decision is taken.
 - Files: `main.tex` (revtex4-2, `\input{macros.tex}`; ALL the text of the article is in `main.tex`, no separate files
   for the sections: user's request, 2026-11-24), `macros.tex` (the notation macros of `Notes/header.tex`: keep the two
@@ -561,11 +561,11 @@ article and update it when a decision is taken.
   article is independent (selected and rewritten). Unlike the notes, the article names the codes and gives the
   computational details ("Reminder for the article" above). Authors: M. D'Alessandro, C. Attaccalite, M. Grüning, D. Sangalli;
   D. Sangalli writes the introduction.
-- Figures: `PumpProbe-NL-Chi/make_figures.py` loads `Notes/make_figures.py` as the module `notes` (with importlib: the
+- Figures: `Paper-PumpProbe-NL-Chi/make_figures.py` loads `Notes/make_figures.py` as the module `notes` (with importlib: the
   two files have the same name) and only redoes the plotting in the style of the article (column 3.375 in, page 7.0
   in). New calculations go in `Notes/make_figures.py` as data functions, so that the two documents show the same
-  numbers. Run on ismhpc from `~/work/LiF/PumpProbe-NL-Chi` with `LIF_NL_CHI=$HOME/work/LiF/NL_Chi` and
-  `--out ~/tmp_claude/paper_figures`, then scp to `PumpProbe-NL-Chi/Figures` on the laptop and commit there.
+  numbers. Run on ismhpc from `~/work/LiF/Paper-PumpProbe-NL-Chi` with `LIF_NL_CHI=$HOME/work/LiF/NL_Chi` and
+  `--out ~/tmp_claude/paper_figures`, then scp to `Paper-PumpProbe-NL-Chi/Figures` on the laptop and commit there.
 - Workflow as for the notes: written on the laptop, compiled in place with `latexmk -pdf main.tex` (check the log; PDF
   and auxiliary files not tracked); data, notebooks and figures on the cluster.
 - Agreed with the user (2026-11-23): Sec. 2 general (no LiF, no codes), everything specific in Sec. 3; Sec. 1.4 of the
@@ -618,10 +618,10 @@ apart) cannot resolve (caveat of Sec. 3.5.2 of the notes).
      odd part has them (spurious second order: carrier phase at wP). Delay average of the RT even part vs the DC (chi_0)
      term, as in `fig_dc_hsex` of `Notes/make_figures.py`.
    - Markdown "Outcome" cell with the numbers; report them to the user (who brings them to the laptop session).
-5. Figure: NOT now. Once the numbers are agreed, the laptop session asks for it in `PumpProbe-NL-Chi/make_figures.py`
+5. Figure: NOT now. Once the numbers are agreed, the laptop session asks for it in `Paper-PumpProbe-NL-Chi/make_figures.py`
    (style of the article), with its data function in `Notes/make_figures.py`.
 6. Commit and push the two notebooks from the cluster only with the user's go; in the meantime the laptop session does
-   not edit them (it works on `PumpProbe-NL-Chi/` and `Notes/`).
+   not edit them (it works on `Paper-PumpProbe-NL-Chi/` and `Notes/`).
 
 Outcome (2026-11-24, CLI session on the cluster): 72 runs done (jobs 62383-62472, 48-66 min each, all complete, no
 anomaly vs the delay; the launcher's final `PP.yambo_parse_data` raised a harmless `TypeError`). Section added at the

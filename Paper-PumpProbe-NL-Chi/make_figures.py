@@ -1,17 +1,17 @@
 """
-Figures of the article (PumpProbe-NL-Chi/main.tex), made from the runs in NL_Chi, which are on the cluster only.
+Figures of the article (Paper-PumpProbe-NL-Chi/main.tex), made from the runs in NL_Chi, which are on the cluster only.
 
 The data and the calculations are NOT duplicated here: they come from the figure script of the technical notes
 (Notes/make_figures.py, loaded as the module `notes`), so that the article and the notes show the same numbers. This
 script only sets the style of the article (column width, fonts) and the layout of the panels. A new calculation goes in
 Notes/make_figures.py (as a data function, e.g. `hsex_ac_data`, `ip_maps_data`) and is plotted here.
 
-Usage, on ismhpc from ~/work/LiF/PumpProbe-NL-Chi:
+Usage, on ismhpc from ~/work/LiF/Paper-PumpProbe-NL-Chi:
 
     LIF_NL_CHI=$HOME/work/LiF/NL_Chi ~/miniconda3/bin/python make_figures.py [figure ...] [--out DIR]
 
 Without figure names all the figures are made. As for the notes, write the jpeg files outside the cluster copy of the
-repository (e.g. --out ~/tmp_claude/paper_figures) and copy them to PumpProbe-NL-Chi/Figures on the laptop, where they
+repository (e.g. --out ~/tmp_claude/paper_figures) and copy them to Paper-PumpProbe-NL-Chi/Figures on the laptop, where they
 are committed.
 """
 import os
