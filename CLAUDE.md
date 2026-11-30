@@ -561,11 +561,17 @@ article and update it when a decision is taken.
   article is independent (selected and rewritten). Unlike the notes, the article names the codes and gives the
   computational details ("Reminder for the article" above). Authors: M. D'Alessandro, C. Attaccalite, M. Grüning, D. Sangalli;
   D. Sangalli writes the introduction.
-- Figures: `Paper-PumpProbe-NL-Chi/make_figures.py` loads `Notes/make_figures.py` as the module `notes` (with importlib: the
-  two files have the same name) and only redoes the plotting in the style of the article (column 3.375 in, page 7.0
-  in). New calculations go in `Notes/make_figures.py` as data functions, so that the two documents show the same
-  numbers. Run on ismhpc from `~/work/LiF/Paper-PumpProbe-NL-Chi` with `LIF_NL_CHI=$HOME/work/LiF/NL_Chi` and
-  `--out ~/tmp_claude/paper_figures`, then scp to `Paper-PumpProbe-NL-Chi/Figures` on the laptop and commit there.
+- Figures (since 2026-11-30, two steps): (1) `Paper-PumpProbe-NL-Chi/export_data.py`, on ismhpc, loads
+  `Notes/make_figures.py` as the module `notes` (importlib: same file name) and writes one npz file per figure
+  (`rt_setup`, `eq_hsex`, `chi3_hsex`, `dchi_cuts`, `maps`, `line_fit`; ~1.3 MB in all). New calculations go in
+  `Notes/make_figures.py` as data functions, so that the two documents show the same numbers. Run it from a copy of
+  the two scripts with the repo layout (`~/tmp_claude/paper_work/{Notes,Paper-PumpProbe-NL-Chi}`) with
+  `LIF_NL_CHI=$HOME/work/LiF/NL_Chi` and `--out ~/tmp_claude/paper_data`, then scp the npz files to
+  `Paper-PumpProbe-NL-Chi/Data` on the laptop. The npz files ARE tracked in git (user's choice, 2026-11-30, although the
+  repo is public). (2) `Paper-PumpProbe-NL-Chi/make_figures.py` reads only the npz files (numpy + matplotlib, no MPPI)
+  and runs on the laptop (`C:/Users/Marco/miniconda3/python.exe make_figures.py [names]`): vector PDF files in
+  `Figures/` (color maps rasterized inside), Computer Modern fonts as revtex, column 3.375 in / page 7.0 in; the
+  figure PDFs are tracked (exception `!Paper-PumpProbe-NL-Chi/Figures/*.pdf` in `.gitignore`).
 - Workflow as for the notes: written on the laptop, compiled in place with `latexmk -pdf main.tex` (check the log; PDF
   and auxiliary files not tracked); data, notebooks and figures on the cluster.
 - Agreed with the user (2026-11-23): Sec. 2 general (no LiF, no codes), everything specific in Sec. 3; Sec. 1.4 of the

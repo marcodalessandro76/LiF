@@ -1,22 +1,16 @@
 """
-Figures of the article (Paper-PumpProbe-NL-Chi/main.tex), made from the runs in NL_Chi, which are on the cluster only.
+Figures of the article (Paper-PumpProbe-NL-Chi/main.tex), made from the data files Data/<name>.npz written on the
+cluster by export_data.py. This script needs only numpy and matplotlib, so that the figures can be made and checked on
+the laptop:
 
-The data and the calculations are NOT duplicated here: they come from the figure script of the technical notes
-(Notes/make_figures.py, loaded as the module `notes`), so that the article and the notes show the same numbers. This
-script only sets the style of the article (column width, fonts) and the layout of the panels. A new calculation goes in
-Notes/make_figures.py (as a data function, e.g. `hsex_ac_data`, `ip_maps_data`) and is plotted here.
+    python make_figures.py [figure ...] [--data DIR] [--out DIR]
 
-Usage, on ismhpc from ~/work/LiF/Paper-PumpProbe-NL-Chi:
-
-    LIF_NL_CHI=$HOME/work/LiF/NL_Chi ~/miniconda3/bin/python make_figures.py [figure ...] [--out DIR]
-
-Without figure names all the figures are made. As for the notes, write the jpeg files outside the cluster copy of the
-repository (e.g. --out ~/tmp_claude/paper_figures) and copy them to Paper-PumpProbe-NL-Chi/Figures on the laptop, where they
-are committed.
+Without figure names all the figures are made, as vector PDF files in Figures/ (the color maps are rasterized inside
+the PDF). The numbers and the calculations are in Notes/make_figures.py (data functions) and export_data.py; here only
+the style of the article and the layout of the panels.
 """
 import os
 import argparse
-import importlib.util
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -25,253 +19,242 @@ from matplotlib.colors import TwoSlopeNorm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-
-def load_notes():
-    # the figure script of the notes as the module `notes` (not with `import make_figures`: this file has the same name)
-    spec = importlib.util.spec_from_file_location('notes', os.path.join(HERE, '..', 'Notes', 'make_figures.py'))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-notes = load_notes()
-
-# Style of the article (Phys. Rev. B, revtex4-2 reprint: column width 3.375 in, page width 7.0 in), set after loading
-# the notes, which set their own rcParams
+# Style of the article (Phys. Rev. B, revtex4-2 reprint: column width 3.375 in, page width 7.0 in; Computer Modern
+# fonts as in the text)
 COLUMN, PAGE = 3.375, 7.0
-plt.rcParams.update({'font.size': 8, 'axes.labelsize': 8, 'legend.fontsize': 7, 'xtick.labelsize': 7,
-                     'ytick.labelsize': 7, 'savefig.dpi': 300, 'savefig.bbox': 'tight'})
+plt.rcParams.update({
+    'font.family': 'serif', 'font.serif': ['cmr10', 'Computer Modern Roman', 'DejaVu Serif'],
+    'mathtext.fontset': 'cm', 'axes.formatter.use_mathtext': True, 'axes.unicode_minus': False,
+    'font.size': 8, 'axes.labelsize': 8, 'axes.titlesize': 8, 'legend.fontsize': 7, 'xtick.labelsize': 7,
+    'ytick.labelsize': 7, 'axes.linewidth': 0.6, 'lines.linewidth': 1.0,
+    'xtick.direction': 'in', 'ytick.direction': 'in', 'xtick.top': True, 'ytick.right': True,
+    'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'xtick.minor.width': 0.4, 'ytick.minor.width': 0.4,
+    'xtick.major.size': 3, 'ytick.major.size': 3, 'xtick.minor.size': 1.5, 'ytick.minor.size': 1.5,
+    'legend.frameon': False, 'legend.handlelength': 1.8,
+    'savefig.dpi': 400, 'savefig.bbox': 'tight', 'savefig.pad_inches': 0.02, 'pdf.fonttype': 42})
 
-MODELS = {'probe time': ('r', '--', 'envelope at the probe time'), 'accumulated': ('b', '-', 'accumulated envelope')}
+# colors: RT (reference) black, chi with the accumulated envelope blue, chi with the envelope at the probe time red
+C_RT, C_ACC, C_PT, C_PROBE, C_PUMP = 'k', '#1f5fbf', '#d62728', '#1f5fbf', '#d62728'
+CMAP = 'RdBu_r'
+LAB_DIM = r'$\Delta\mathrm{Im}\,\varepsilon$ ($10^{-3}$)'
 
 
-def fig_rt_setup(out, t_probes=(11.0, 13.0, 16.0, 19.0, 21.0)):
+def load(data, name):
+    return np.load(os.path.join(data, name + '.npz'))
+
+
+def fig_rt_setup(data, out):
     """
-    Fig. rt_setup: pump field of the RT simulations (HSEX, 6e7 kW/cm^2, along +x), its envelope, its maximum t_P and
-    some probe times: the first and the last of the 41 (window of the delays, shaded) and three in between (the delays
-    of Fig. dchi_cuts); as Fig. 1 of the notes.
+    Pump field of the RT simulations, its envelope and maximum t_P, and five probe times (the first and the last of the
+    41, window shaded, and three in between, the delays of Fig. dchi_cuts); top axis: the delays.
     """
-    FsToAu = notes.Const.FsToAu
-    run = notes.load_nl(notes.rt_id('3-6', 6e7, level='hsex'))                # pump-only run
-    t = np.array(run.IO_TIME_points) / FsToAu
-    t_P, sigma = notes.pump_center(run)
-    E0P = run.Efield2[0]['amplitude']
+    d = load(data, 'rt_setup')
+    t, t_P, sigma, t_p = d['t'], float(d['t_P']), float(d['sigma']), d['t_probes']
     f = np.exp(-(t - t_P)**2 / (2 * sigma**2))
-    t_p = [notes.load_nl(notes.rt_id('3-6', 6e7, tp, level='hsex')).Efield[0]['initial_time'] / FsToAu
-           for tp in t_probes]
-    fig, ax = plt.subplots(figsize=(COLUMN, 2.0))
-    ax.axvspan(t_p[0], t_p[-1], color='r', alpha=0.08, lw=0)
-    ax.plot(t, np.array(run.E_ext[0])[0].real / E0P, 'k', lw=0.7, label=r'$E_{\mathrm{P}}(t)/E_{0\mathrm{P}}$')
-    ax.plot(t, f, 'b--', lw=0.9, label=r'$\pm f(t-t_{\mathrm{P}})$')
-    ax.plot(t, -f, 'b--', lw=0.9)
+    fig, ax = plt.subplots(figsize=(COLUMN, 1.9))
+    ax.axvspan(t_p[0], t_p[-1], color=C_PUMP, alpha=0.03, lw=0)
+    ax.plot(t, d['field'], 'k', lw=0.7, label=r'$E_{\mathrm{P}}(t)/E_{0\mathrm{P}}$')
+    ax.plot(t, f, color=C_PROBE, ls='--', lw=0.8, label=r'$\pm f(t-t_{\mathrm{P}})$')
+    ax.plot(t, -f, color=C_PROBE, ls='--', lw=0.8)
     for tp in t_p:
-        ax.axvline(tp, color='r', lw=0.9)
-    ax.axvline(t_P, color='gray', ls=':', lw=0.9)
-    ax.plot([], [], 'r', lw=0.9, label=r'probe times $t_{\mathrm{p}}$')
+        ax.axvline(tp, color=C_PUMP, lw=0.8)
+    ax.axvline(t_P, color='gray', ls=':', lw=0.8)
+    ax.plot([], [], color=C_PUMP, lw=0.8, label=r'probe times $t_{\mathrm{p}}$')
     ax.set_xlim(4, 28)
     ax.set_ylim(-1.15, 1.15)
     ax.set_xlabel('time (fs)')
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=3, frameon=False, fontsize=6.5, handlelength=1.5)
+    ax.tick_params(top=False)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.27), ncol=3, fontsize=6.5, handlelength=1.5)
     top = ax.twiny()                                                  # delays tau = t_p - t_P on the top axis
     top.set_xlim(ax.get_xlim())
     top.set_xticks(t_p)
-    top.set_xticklabels(['%.1f' % (tp - t_P) for tp in t_p], color='r', fontsize=6.5)   # delays (see the caption)
-    fig.savefig(os.path.join(out, 'rt_setup.jpeg'))
+    top.set_xticklabels(['$%.1f$' % (tp - t_P) for tp in t_p], color=C_PUMP, fontsize=6.5)
+    top.tick_params(direction='in', length=2)
+    fig.savefig(os.path.join(out, 'rt_setup.pdf'))
     plt.close(fig)
-    print('rt_setup: t_P = %.3f fs, sigma = %.3f fs, tau =' % (t_P, sigma), np.round(np.array(t_p) - t_P, 2))
 
 
-def fig_eq_hsex(out, erange=(8, 20)):
+def fig_eq_hsex(data, out, erange=(8, 20)):
     """
-    Fig. eq_hsex: Im eps at equilibrium with HSEX (kx16, bands 3-6): RT probe-only run (smoothing 0.6 eV), 1 + 4 pi chi1
-    of the chi runs (damping 0.6 eV, CRANKNIC correction) and the IP RT probe-only run for reference (as Fig. 9 of the
-    notes, imaginary part only).
+    Im eps at equilibrium with HSEX: RT probe-only simulation, 1 + 4 pi chi1 of the chi runs, IP RT for reference.
     """
-    tr = notes.chi_hsex()
-    f = tr.freqs
-    E, eq = notes.rt_eps(notes.load_nl(notes.rt_id('3-6', None, 10.0, level='hsex')))
-    E_ip, eq_ip = notes.rt_eps(notes.load_nl(notes.rt_id('3-6', None, 10.0)))
-    eps = 1 + 4 * np.pi * notes.cranknic_correction(f, tr.chi1)
+    d = load(data, 'eq_hsex')
+    E, E_ip, f = d['E'], d['E_ip'], d['freqs']
     s, s_ip = (E >= erange[0]) & (E <= erange[1]), (E_ip >= erange[0]) & (E_ip <= erange[1])
-    fig, ax = plt.subplots(figsize=(COLUMN, 2.3))
-    ax.plot(E_ip[s_ip], eq_ip[s_ip].imag, color='gray', ls=':', lw=1, label='RT, independent particles')
-    ax.plot(E[s], eq[s].imag, 'k', lw=1.2, label='RT, HSEX')
-    ax.plot(f, eps.imag, 'r--', lw=1, label=r'$1+4\pi\chi^{(1)}$, HSEX')
+    fig, ax = plt.subplots(figsize=(COLUMN, 2.1))
+    ax.plot(E_ip[s_ip], d['eps_rt_ip'][s_ip].imag, color='gray', ls=':', lw=1, label='RT, independent particles')
+    ax.plot(E[s], d['eps_rt'][s].imag, color=C_RT, lw=1.2, label='RT, HSEX')
+    ax.plot(f, d['eps_chi'].imag, color=C_PT, ls='--', lw=1, label=r'$1+4\pi\chi^{(1)}$, HSEX')
     ax.set_xlabel('energy (eV)')
-    ax.set_ylabel(r'Im $\varepsilon$')
+    ax.set_ylabel(r'$\mathrm{Im}\,\varepsilon$')
     ax.set_xlim(*erange)
-    ax.set_ylim(0, 1.45 * eq[s].imag.max())                           # room for the legend above the curves
-    ax.legend(frameon=False, loc='upper right')
-    fig.savefig(os.path.join(out, 'eq_hsex.jpeg'))
+    ax.set_ylim(0, 1.45 * d['eps_rt'][s].imag.max())                # room for the legend above the curves
+    ax.minorticks_on()
+    ax.legend(loc='upper right')
+    fig.savefig(os.path.join(out, 'eq_hsex.pdf'))
     plt.close(fig)
 
 
-def fig_chi3_hsex(out):
+def fig_chi3_hsex(data, out):
     """
-    Fig. chi3_hsex: Im chi_0, chi_+, chi_- with HSEX (CRANKNIC correction) on the output grid of the transient response,
-    vs the frequency of the spectrum, with the exciton E_x (maximum of Im chi1) and E_x + 2wP (as Fig. 10 of the notes).
+    Im chi_0, chi_+, chi_- with HSEX vs the frequency of the spectrum, with the exciton E_x and E_x + 2wP.
     """
-    tr = notes.chi_hsex()
-    w, comp = tr.w, tr.components()
-    chi1 = notes.cranknic_correction(w, np.interp(w, tr.freqs, tr.chi1.real) + 1j * np.interp(w, tr.freqs, tr.chi1.imag))
-    Ex = w[np.argmax(chi1.imag)]
-    labels = {'chi_0': r'$\chi^{(3)}_0$', 'chi_+': r'$\chi^{(3)}_+$', 'chi_-': r'$\chi^{(3)}_-$'}
-    lines = {'chi_0': [(Ex, '--')], 'chi_+': [(Ex, ':'), (Ex + 2 * tr.wP, '--')], 'chi_-': [(Ex, ':')]}
-    fig, axes = plt.subplots(1, 3, figsize=(PAGE, 2.0), sharex=True)
-    for ax, key in zip(axes, labels):
-        for x, ls in lines[key]:
-            ax.axvline(x, color='k', lw=0.6, ls=ls)
-        ax.plot(w, notes.cranknic_correction(w, comp[key]).imag / 1e2, 'r', lw=1)
-        ax.axhline(0, color='gray', lw=0.5)
-        ax.text(0.04, 0.93, labels[key], transform=ax.transAxes, va='top', fontsize=9)
+    d = load(data, 'chi3_hsex')
+    w, Ex, wP = d['w'], float(d['Ex']), float(d['wP'])
+    keys = [('chi_0', r'$\chi^{(3)}_0$', [(Ex, '--')]), ('chi_p', r'$\chi^{(3)}_+$', [(Ex, ':'), (Ex + 2 * wP, '--')]),
+            ('chi_m', r'$\chi^{(3)}_-$', [(Ex, ':')])]
+    fig, axes = plt.subplots(1, 3, figsize=(PAGE, 1.9), sharex=True)
+    for ax, (key, lab, lines) in zip(axes, keys):
+        for x, ls in lines:
+            ax.axvline(x, color='gray', lw=0.6, ls=ls)
+        ax.plot(w, d[key].imag / 1e2, color=C_PT, lw=1)
+        ax.axhline(0, color='gray', lw=0.4)
+        ax.text(0.05, 0.92, lab, transform=ax.transAxes, va='top', fontsize=9)
         ax.set_xlabel('energy (eV)')
         ax.set_xlim(w[0], w[-1])
-    axes[0].set_ylabel(r'Im $\chi$ ($10^2$ au)')
+        ax.minorticks_on()
+    axes[0].set_ylabel(r'$\mathrm{Im}\,\chi$ ($10^2$ au)')
     fig.tight_layout(w_pad=0.8)
-    fig.savefig(os.path.join(out, 'chi3_hsex.jpeg'))
+    fig.savefig(os.path.join(out, 'chi3_hsex.pdf'))
     plt.close(fig)
-    print('chi3_hsex: exciton %.2f eV, E_x + 2wP %.2f eV' % (Ex, Ex + 2 * tr.wP))
 
 
-def fig_dchi_cuts(out, t_probes=(13.0, 16.0, 19.0), erange=(11, 17)):
+def fig_dchi_cuts(data, out, erange=(11, 17)):
     """
-    Fig. dchi_cuts: Im Delta eps at three delays (before, at and after the pump maximum), HSEX, pump 6e7 kW/cm^2: RT even
-    part vs 4 pi dchi from the chi with the envelope at the probe time and with the accumulated envelope (extract of
-    Fig. 11 of the notes, imaginary part only).
+    Im Delta eps at three delays: RT even part vs 4 pi dchi with the envelope at the probe time and accumulated.
     """
-    E, eps_eq, even, taus, t_P, sigma, E0P, wP = notes.rt_even(6e7, 'hsex', list(t_probes))
-    tr = notes.chi_hsex()
-    deps = {}
-    for m in MODELS:
-        w, d = tr.dchi(taus, E0P, pump=m, sigma=sigma, wP=wP)
-        deps[m] = 4 * np.pi * notes.cranknic_correction(w, d)
+    d = load(data, 'dchi_cuts')
+    E, w, taus = d['E'], d['w'], d['taus']
     s = (E >= erange[0]) & (E <= erange[1])
-    fig, axes = plt.subplots(len(taus), 1, figsize=(COLUMN, 1.45 * len(taus) + 0.6), sharex=True)
-    for ax, k in zip(axes, range(len(taus))):
-        ax.plot(E[s], 1e3 * even[k][s].imag, 'k', lw=1.2, label='RT, third order (even part)')
-        for m, (c, ls, lab) in MODELS.items():
-            ax.plot(w, 1e3 * deps[m][k].imag, color=c, ls=ls, lw=1, label=r'from the $\chi$, ' + lab)
-        ax.axhline(0, color='gray', lw=0.5)
-        ax.set_ylabel(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)')
-        ax.text(0.03, 0.92, r'$\tau$ = %+.2f fs' % taus[k], transform=ax.transAxes, va='top', fontsize=8)
-        rt = np.interp(w, E, even[k].real) + 1j * np.interp(w, E, even[k].imag)
-        print('dchi_cuts: tau %+.2f fs | ' % taus[k] + ' | '.join('%s %.2f / %.2f / %+.2f' % ((m,) + notes.compare(
-              w, deps[m][k], rt, erange)) for m in MODELS))
+    fig, axes = plt.subplots(len(taus), 1, figsize=(COLUMN, 1.35 * len(taus) + 0.55), sharex=True)
+    for k, ax in enumerate(axes):
+        ax.plot(E[s], 1e3 * d['rt_even'][k][s].imag, color=C_RT, lw=1.3, label='RT, third order (even part)')
+        ax.plot(w, 1e3 * d['chi_probe_time'][k].imag, color=C_PT, ls='--', lw=1,
+                label=r'from the $\chi$, envelope at the probe time')
+        ax.plot(w, 1e3 * d['chi_accumulated'][k].imag, color=C_ACC, lw=1, label=r'from the $\chi$, accumulated envelope')
+        ax.axhline(0, color='gray', lw=0.4)
+        ax.set_ylabel(LAB_DIM)
+        ax.text(0.03, 0.9, r'$\tau = %+.2f$ fs' % taus[k], transform=ax.transAxes, va='top', fontsize=7.5)
+        ax.minorticks_on()
     axes[-1].set_xlabel('probe energy (eV)')
     axes[-1].set_xlim(*erange)
-    fig.tight_layout(h_pad=0.3, rect=(0, 0.11, 1, 1))
-    fig.legend(*axes[0].get_legend_handles_labels(), loc='lower center', bbox_to_anchor=(0.55, 0.0), ncol=1,
-               frameon=False)
-    fig.savefig(os.path.join(out, 'dchi_cuts.jpeg'))
+    fig.tight_layout(h_pad=0.2, rect=(0, 0.1, 1, 1))
+    fig.legend(*axes[0].get_legend_handles_labels(), loc='lower center', bbox_to_anchor=(0.55, 0.0), ncol=1)
+    fig.savefig(os.path.join(out, 'dchi_cuts.pdf'))
     plt.close(fig)
 
 
-def fig_maps(out, tau_cut=0.):
+def map_panel(ax, taus, Em, y, v):
+    # color map of y (delays, energies) with the symmetric color scale [-v, v]
+    return ax.pcolormesh(taus, Em, y.T, cmap=CMAP, norm=TwoSlopeNorm(0, -v, v), shading='gouraud', rasterized=True)
+
+
+def fig_maps(data, out, tau_cut=0.):
     """
-    Fig. maps: Delta Im eps vs the delay and the probe energy (HSEX, bands 3-6, pump 6e7 kW/cm^2, 41 delays): RT even part
-    and the chi with the accumulated envelope, same color scale, and the spectra at the delay nearest to tau_cut (as
-    Fig. 13 of the notes, with the same approximations in the RT and in the chi).
+    Delta Im eps vs the delay and the probe energy: RT even part and chi with the accumulated envelope (same color
+    scale), and the two spectra at the delay nearest to tau_cut.
     """
-    d = notes.hsex_dense_data()
+    d = load(data, 'maps')
     taus, Em = d['taus'], d['Em']
-    rt, chi = 1e3 * d['dim_rt'], 1e3 * d['dim_chi']['accumulated']
+    rt, chi = 1e3 * d['rt'], 1e3 * d['chi_accumulated']
     i = np.argmin(np.abs(taus - tau_cut))
     v = max(np.abs(rt).max(), np.abs(chi).max())
-    fig = plt.figure(figsize=(PAGE, 2.7))
-    gs = fig.add_gridspec(1, 5, width_ratios=[2, 2, 0.09, 0.42, 1.2], wspace=0.08)
+    fig = plt.figure(figsize=(PAGE, 2.6))
+    gs = fig.add_gridspec(1, 5, width_ratios=[2, 2, 0.08, 0.45, 1.2], wspace=0.08)
     axes = [fig.add_subplot(gs[0])]
     axes += [fig.add_subplot(gs[k], sharey=axes[0]) for k in [1, 4]]
     for ax, y, t in zip(axes[:2], [rt, chi], ['RT (even part)', r'$\chi$, accumulated envelope']):
-        pc = ax.pcolormesh(taus, Em, y.T, cmap='bwr', norm=TwoSlopeNorm(0, -v, v), shading='gouraud', rasterized=True)
-        ax.axvline(taus[i], color='k', lw=0.7, ls='--')
+        pc = map_panel(ax, taus, Em, y, v)
+        ax.axvline(taus[i], color='k', lw=0.6, ls='--')
         ax.set_xlabel(r'delay $\tau$ (fs)')
-        ax.set_title(t, fontsize=8)
+        ax.set_title(t)
     cb = fig.colorbar(pc, cax=fig.add_subplot(gs[2]))
-    cb.set_label(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)', fontsize=7)
+    cb.set_label(LAB_DIM)
+    cb.ax.tick_params(direction='in')
     axes[0].set_ylabel('probe energy (eV)')
-    axes[2].plot(rt[i], Em, 'k', lw=1.2, label='RT')
-    axes[2].plot(chi[i], Em, 'b--', lw=1, label=r'$\chi$')
-    axes[2].axvline(0, color='gray', lw=0.5)
-    axes[2].set_xlabel(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)')
-    axes[2].set_title(r'$\tau$ = %+.2f fs' % taus[i], fontsize=8)
-    axes[2].legend(frameon=False, loc='lower right')
+    axes[2].plot(rt[i], Em, color=C_RT, lw=1.3, label='RT')
+    axes[2].plot(chi[i], Em, color=C_ACC, ls='--', lw=1, label=r'$\chi$')
+    axes[2].axvline(0, color='gray', lw=0.4)
+    axes[2].set_xlabel(LAB_DIM)
+    axes[2].set_title(r'$\tau = %+.2f$ fs' % taus[i])
+    axes[2].legend(loc='lower right')
+    axes[2].minorticks_on()
     for ax in axes[1:]:
         ax.tick_params(labelleft=False)
     axes[0].set_ylim(Em[0], Em[-1])
-    fig.savefig(os.path.join(out, 'maps.jpeg'))
+    fig.savefig(os.path.join(out, 'maps.pdf'))
     plt.close(fig)
 
 
-def fig_dcac_maps(out):
+def fig_dcac_maps(data, out):
     """
-    Fig. dcac_maps: DC part (chi_0 term) and AC part (chi_+- terms) of Delta Im eps vs the delay and the probe energy,
-    from the chi with the accumulated envelope (HSEX, bands 3-6, pump 6e7 kW/cm^2, 41 delays), each with its own color
-    scale.
+    DC part (chi_0 term) and AC part (chi_+- terms) of the map of the chi with the accumulated envelope, each with its
+    own color scale.
     """
-    d = notes.hsex_dense_data()
+    d = load(data, 'maps')
     taus, Em = d['taus'], d['Em']
-    fig = plt.figure(figsize=(PAGE, 2.7))
+    fig = plt.figure(figsize=(PAGE, 2.6))
     gs = fig.add_gridspec(1, 5, width_ratios=[2, 0.08, 0.5, 2, 0.08], wspace=0.08)
     ax_dc = fig.add_subplot(gs[0])
     ax_ac = fig.add_subplot(gs[3], sharey=ax_dc)
-    for ax, cax, y, t in [(ax_dc, gs[1], d['dim_dc'], r'DC part ($\chi^{(3)}_0$ term)'),
-                          (ax_ac, gs[4], d['dim_ac'], r'AC part ($\chi^{(3)}_\pm$ terms)')]:
+    for ax, cax, y, t in [(ax_dc, gs[1], d['dc'], r'DC part ($\chi^{(3)}_0$ term)'),
+                          (ax_ac, gs[4], d['ac'], r'AC part ($\chi^{(3)}_\pm$ terms)')]:
         y = 1e3 * y
-        v = np.abs(y).max()
-        pc = ax.pcolormesh(taus, Em, y.T, cmap='bwr', norm=TwoSlopeNorm(0, -v, v), shading='gouraud', rasterized=True)
+        pc = map_panel(ax, taus, Em, y, np.abs(y).max())
         ax.set_xlabel(r'delay $\tau$ (fs)')
-        ax.set_title(t, fontsize=8)
-        fig.colorbar(pc, cax=fig.add_subplot(cax)).set_label(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)', fontsize=7)
+        ax.set_title(t)
+        cb = fig.colorbar(pc, cax=fig.add_subplot(cax))
+        cb.set_label(LAB_DIM)
+        cb.ax.tick_params(direction='in')
     ax_dc.set_ylabel('probe energy (eV)')
     ax_ac.tick_params(labelleft=False)
     ax_dc.set_ylim(Em[0], Em[-1])
-    fig.savefig(os.path.join(out, 'dcac_maps.jpeg'))
+    fig.savefig(os.path.join(out, 'dcac_maps.pdf'))
     plt.close(fig)
 
 
-def fig_line_fit(out, pump_int=6e7, erange=(11.5, 14.5)):
+def fig_line_fit(data, out, erange=(11.5, 14.5)):
     """
-    Fig. line_fit: line shape of the exciton. Left: Im eps = 1 + 4 pi Im chi1 and its fit with a line plus a linear
-    background. Right: the DC change for a monochromatic pump of intensity pump_int (6e7 kW/cm^2, the peak intensity of
-    the pump of Sec. III), 4 pi |E_P|^2 Im chi_0, its fit with the change of the line (strength, shift, broadening) and
-    the shift and broadening terms (as Fig. 17 of the notes).
+    Line shape of the exciton: Im eps at equilibrium and its fit with a line plus background; the DC change
+    4 pi |E_P|^2 Im chi_0 and its fit with the change of the line.
     """
-    r = notes.line_fit_data(pump_int=pump_int)
-    w, Ex = r['w'], r['Ex']
+    d = load(data, 'line_fit')
+    w, Ex = d['w'], float(d['Ex'])
     e = (w >= erange[0]) & (w <= erange[1])
-    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 2.4))
+    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 2.2))
     ax = axes[0]
-    ax.plot(w[e], 4 * np.pi * r['chi1'].imag[e], 'k', lw=1.2, label=r'$1+4\pi\chi^{(1)}$')
-    ax.plot(w[e], 4 * np.pi * r['fit_eq'].imag[e], 'r--', lw=1, label='line + background')
-    ax.set_ylabel(r'Im $\varepsilon$')
-    ax.legend(frameon=False, loc='upper right')
+    ax.plot(w[e], 4 * np.pi * d['chi1'].imag[e], color=C_RT, lw=1.3, label=r'$1+4\pi\chi^{(1)}$')
+    ax.plot(w[e], 4 * np.pi * d['fit_eq'].imag[e], color=C_PT, ls='--', lw=1, label='line + background')
+    ax.set_ylabel(r'$\mathrm{Im}\,\varepsilon$')
+    ax.legend(loc='upper right')
     ax = axes[1]
-    ax.plot(w[e], 4e3 * np.pi * r['dchi'].imag[e], 'k', lw=1.2, label=r'$4\pi|E_\mathrm{P}|^2\,\chi^{(3)}_0$')
-    ax.plot(w[e], 4e3 * np.pi * r['fit'].imag[e], 'r--', lw=1, label='change of the line')
-    ax.axhline(0, color='gray', lw=0.5)
-    ax.set_ylabel(r'$\Delta$Im $\varepsilon$ ($10^{-3}$)')
-    ax.legend(frameon=False, loc='lower right', fontsize=6.5)
+    ax.plot(w[e], 4e3 * np.pi * d['dchi'].imag[e], color=C_RT, lw=1.3,
+            label=r'$4\pi|E_\mathrm{P}|^2\,\mathrm{Im}\,\chi^{(3)}_0$')
+    ax.plot(w[e], 4e3 * np.pi * d['fit'].imag[e], color=C_PT, ls='--', lw=1, label='change of the line')
+    ax.axhline(0, color='gray', lw=0.4)
+    ax.set_ylabel(LAB_DIM)
+    ax.legend(loc='lower right')
     for ax in axes:
         ax.axvline(Ex, color='gray', lw=0.6, ls='--')
         ax.set_xlabel('energy (eV)')
         ax.set_xlim(*erange)
+        ax.minorticks_on()
     fig.tight_layout(w_pad=1.5)
-    fig.savefig(os.path.join(out, 'line_fit.jpeg'))
+    fig.savefig(os.path.join(out, 'line_fit.pdf'))
     plt.close(fig)
-    print('line_fit: pump %.0e kW/cm^2: E_x %.3f eV, Gamma %.3f eV, dS/S %+.5f, dE %+.5f eV, dGamma %+.5f eV' % (
-          pump_int, Ex, r['Gamma'], r['dS'], r['dE'], r['dGamma']))
 
 
-# name: function(out), filled as the figures of the article are defined (Outline.md, "Figures")
-FIGURES = {'rt_setup': fig_rt_setup, 'eq_hsex': fig_eq_hsex, 'chi3_hsex': fig_chi3_hsex, 'dchi_cuts': fig_dchi_cuts, 'maps': fig_maps,
-           'dcac_maps': fig_dcac_maps, 'line_fit': fig_line_fit}
+FIGURES = {'rt_setup': fig_rt_setup, 'eq_hsex': fig_eq_hsex, 'chi3_hsex': fig_chi3_hsex, 'dchi_cuts': fig_dchi_cuts,
+           'maps': fig_maps, 'dcac_maps': fig_dcac_maps, 'line_fit': fig_line_fit}
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Figures of the article on LiF')
+    parser = argparse.ArgumentParser(description='Figures of the article on LiF (from the data files)')
     parser.add_argument('figures', nargs='*', help='names of the figures (default: all): %s' % ', '.join(FIGURES))
-    parser.add_argument('--out', default=os.path.join(HERE, 'Figures'), help='output folder of the jpeg files')
+    parser.add_argument('--data', default=os.path.join(HERE, 'Data'), help='folder of the npz data files')
+    parser.add_argument('--out', default=os.path.join(HERE, 'Figures'), help='output folder of the PDF files')
     args = parser.parse_args()
     out = os.path.expanduser(args.out)
     os.makedirs(out, exist_ok=True)
     for name in args.figures or FIGURES:
-        FIGURES[name](out)
+        FIGURES[name](args.data, out)
+        print('%s.pdf' % name)

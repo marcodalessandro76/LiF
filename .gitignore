@@ -30,4 +30,6 @@ Paper-PumpProbe-NL-Chi/*.fls
 Paper-PumpProbe-NL-Chi/*.fdb_latexmk
 Paper-PumpProbe-NL-Chi/*.synctex.gz
 Paper-PumpProbe-NL-Chi/*Notes.bib
+# the figures of the article are vector PDF files (tracked, unlike the other PDFs)
+!Paper-PumpProbe-NL-Chi/Figures/*.pdf
 __pycache__/
