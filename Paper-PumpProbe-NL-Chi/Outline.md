@@ -183,9 +183,11 @@ With the outlook: Delta R/R (the experimental observable), intensities beyond th
 - A. Envelope of the pump: derivation of the envelope at the probe time and of the accumulated envelope.
 - B. Non-linear susceptibilities from the real-time polarization (Sec. 2 of the notes). DRAFTED 2026-12-01, short
   (user: conventions and method, no long explanations): monochromatic fields and damping (`eq:sine_field`), one field
-  (fit `eq:fit`, chi1), two fields (keys `eq:chi_nm`, their relation with chi2/chi3 and the degeneracy factors
-  `eq:keys`), third order susceptibilities (`eq:chi_from_keys`, Eq. 41 of the notes), time integration (energy map of
-  Crank-Nicolson, moved here from Sec. III), convergence with the k grid: PENDING, HSEX chi runs on kx8 and kx12
+  (fit unnumbered, chi^(n)(nw) = P(nw)/E(w)^n in terms of the fit coefficients, `eq:chi_n`), two fields (fit
+  `eq:fit_mixing`, Eq. 39 of the notes, with the resolution of the frequencies of a non periodic signal; keys
+  `eq:chi_nm`, their relation with chi2/chi3 and the degeneracy factors `eq:keys`), third order susceptibilities
+  (`eq:chi_from_keys`, Eq. 41 of the notes); the paragraph on the energy map of Crank-Nicolson was removed by the user
+  (kept as a LaTeX comment); convergence with the k grid: PENDING, HSEX chi runs on kx8 and kx12
   (handoff of 2026-12-01 in CLAUDE.md; user's choice instead of the IP figure of the notes): figure |chi_(1,1)| on
   kx8/kx12/kx16, possibly chi_0.
 - (C. Correction of the integrator: now a paragraph of Appendix B.)
