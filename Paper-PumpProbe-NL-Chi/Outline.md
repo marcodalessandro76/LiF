@@ -69,6 +69,10 @@ Sec. 2 holds the theoretical frame of the article only (the motivation is in the
     included by extending the chi_0 result, tested against the RT in Sec. 3. Same motivation for the second order
     terms (+-wP, field envelope f) at the start of their paragraph at the end of Appendix A (W_1 = mean of f,
     `eq:W1`, `eq:dchi2_accumulated`, marked as not tested).
+    2026-12-01 (user): Fig. `envelope_weight` in 2.4.2 (one column, `fig_envelope_weight` of make_figures.py,
+    analytical, sigma and delays from the npz files): W(tau,t) at the three delays of Fig. dchi_cuts for t = 0-4 fs,
+    f^2(tau) dashed (envelope at the probe time), e^{-eta t} shaded (eta 0.6 eV); the last paragraph of 2.4.2 leans on
+    it (W grows from f^2(tau) before the maximum, decreases after it).
 - Reduced version of Secs. 1.1-1.3 of the notes: conventions, delta probe, chi^neq and its expansion in the
   susceptibilities (Eqs. 1-11).
 - Sec. 1.4 of the notes (monochromatic pump) is not a separate part: from the general third order expression (Eq. 9,
@@ -190,6 +194,7 @@ With the outlook: Delta R/R (the experimental observable), intensities beyond th
 | 5 | DC part: exciton line fit | notes Figs. 16-17, `dc_hsex`, `line_fit_hsex` |
 | 6 | AC part: 2wP amplitude and phase, traces vs the delay | notes Figs. 14-15, `ac_hsex`, `ac_traces_hsex` |
 | ? | Setup: pump envelope and probe times | notes Fig. 1, `rt_setup` |
+| ? | W(tau,t) of the accumulated envelope at three delays (Sec. 2.4.2) | new, `envelope_weight` (2026-12-01) |
 
 Figures 4-6 will be redone on the new runs where possible (pump 6e7, even part, bands 3-6). Figure code:
 `make_figures.py` of this folder, with the data and the calculations taken from `Notes/make_figures.py`.

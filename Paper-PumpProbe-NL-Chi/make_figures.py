@@ -10,6 +10,7 @@ the PDF). The numbers and the calculations are in Notes/make_figures.py (data fu
 the style of the article and the layout of the panels.
 """
 import os
+import math
 import argparse
 import numpy as np
 import matplotlib
@@ -71,6 +72,32 @@ def fig_rt_setup(data, out):
     top.set_xticklabels(['$%.1f$' % (tp - t_P) for tp in t_p], color=C_PUMP, fontsize=6.5)
     top.tick_params(direction='in', length=2)
     fig.savefig(os.path.join(out, 'rt_setup.pdf'))
+    plt.close(fig)
+
+
+def fig_envelope_weight(data, out, eta=0.6, tmax=4.0):
+    """
+    Weight W(tau, t) of the accumulated envelope (Eq. W of the article) at the delays of Fig. dchi_cuts, for the pump of
+    the RT simulations (sigma from rt_setup); dashed: f^2(tau), the weight of the envelope at the probe time; shaded:
+    the decay exp(-eta t) of the coherences created by the probe (eta in eV, the smoothing of the RT spectra).
+    """
+    hbar = 0.6582119569                                               # eV fs
+    taus, sigma = load(data, 'dchi_cuts')['taus'], float(load(data, 'rt_setup')['sigma'])
+    erf = np.vectorize(math.erf)
+    t = np.linspace(1e-6, tmax, 400)
+    fig, ax = plt.subplots(figsize=(COLUMN, 1.9))
+    ax.fill_between(t, 0, np.exp(-eta * t / hbar), color='gray', alpha=0.15, lw=0, label=r'$e^{-\eta t}$')
+    for tau, c in zip(taus, [C_ACC, 'k', C_PT]):
+        W = np.sqrt(np.pi) * sigma / (2 * t) * (erf((tau + t) / sigma) - erf(tau / sigma))
+        ax.plot(t, W, color=c, lw=1.1, label=r'$\tau = %+.2f$ fs' % tau)
+        ax.axhline(np.exp(-tau**2 / sigma**2), color=c, lw=0.6, ls='--')
+    ax.set_xlim(0, tmax)
+    ax.set_ylim(0, 1.38)                                              # room for the legend above the curves
+    ax.set_xlabel(r'$t$ (fs)')
+    ax.set_ylabel(r'$W(\tau,t)$')
+    ax.minorticks_on()
+    ax.legend(loc='upper center', ncol=2, fontsize=6.5)
+    fig.savefig(os.path.join(out, 'envelope_weight.pdf'))
     plt.close(fig)
 
 
@@ -244,7 +271,7 @@ def fig_line_fit(data, out, erange=(11.5, 14.5)):
     plt.close(fig)
 
 
-FIGURES = {'rt_setup': fig_rt_setup, 'eq_hsex': fig_eq_hsex, 'chi3_hsex': fig_chi3_hsex, 'dchi_cuts': fig_dchi_cuts,
+FIGURES = {'envelope_weight': fig_envelope_weight, 'rt_setup': fig_rt_setup, 'eq_hsex': fig_eq_hsex, 'chi3_hsex': fig_chi3_hsex, 'dchi_cuts': fig_dchi_cuts,
            'maps': fig_maps, 'dcac_maps': fig_dcac_maps, 'line_fit': fig_line_fit}
 
 if __name__ == '__main__':
