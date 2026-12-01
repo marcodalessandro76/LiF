@@ -640,6 +640,61 @@ up to tau = 1.3 fs, up to 0.20 in the tail); probe time 0.40/0.88 (0.61/1.15 bef
 -0.89/1.73 fs, chi accumulated -0.84/1.64, probe time 0.00/1.60 fs. Even part only 2wP, odd part only wP (<= 1% other
 harmonics). Delay average of the RT even part = chi_0 (DC) term within 3%. Figure for the article: not yet (step 5).
 
+### Handoff (2026-12-01): HSEX chi on the kx8 and kx12 grids (for the CLI session on the cluster)
+Prepared by the laptop session; the user launches it from the cluster session. Goal: the convergence with the k grid at
+the HSEX level, for Appendix B of the article ("Convergence with the k grid"): the spurious key chi_(1,1) (and
+chi_(1,-1)) must decrease with the grid as in IP (Fig. 3 of the notes: factor ~2 kx8 -> kx12, ~3 kx12 -> kx16), without
+showing IP results in the article; the same runs also give chi1, chi_0, chi_+- on three grids (the pending point "k
+convergence at the HSEX level" of `Paper-PumpProbe-NL-Chi/Outline.md`). The kx16 HSEX CRANKNIC runs exist (sine and P&p,
+section "Non-linear chi with HARTREE+SEX and CRANKNIC" of `YamboNL_Analysis.ipynb`); kx8 and kx12 need the collisions
+and the same two runs.
+1. Collisions (bands 3-6) on `kx8_nb100_NoTr_E100` and `kx12_nb100_NoTr_E100`: only the kx16 ones exist (copied from
+   D. Sangalli). Compute them from scratch with Lumen (user's preference for clean runs), static screening included,
+   with the input of D. Sangalli (`kx16_nb100_NoTr_E100/coll-par-cv_3-6B_X59RL-50B_noSM_H339RL_kpar/coll_coll-par-...`):
+   runlevels `collisions` + `em1s`, `Chimod= "HARTREE"`, `FFTGvecs= 749 RL`, `BndsRnXs` 1-50, `NGsBlkXs= 59 RL`,
+   `DmRngeXs` 0, `LongDrXs` (1,1,1), `COLLBands` 3-6, `HXC_Potential= "HARTREE+SEX CVONLY"`, `EXXCut= 0`,
+   `HARRLvcs= 339 RL`, `EXXRLvcs= 59 RL`, `CORRLvcs= 59 RL`, `RT_CPU`/`RT_ROLEs` on k. Output folder with the same name,
+   `coll-par-cv_3-6B_X59RL-50B_noSM_H339RL_kpar`, so that `coll_hsex` works as the second `-J`. He used yambo 5.3
+   (branch phys-rt); find which Lumen executable has the `collisions` runlevel (`yambo_nl` of bug-fixes or `yambo_rt`
+   of master) and say which one was used. His em1s on kx8/kx12 (`/work/sangalli/.../kx{8,12}_nb100/NoTr_E100/
+   em1s_59RL_50b_noSM`, yambo 5.2-5.3) are NOT reused. Check: the header of the new collisions (bands, RL, kernel) as
+   the kx16 one; optional, if cheap (estimate from the kx8/kx12 timings): the kx16 collisions recomputed with Lumen in
+   a separate folder vs those of D. Sangalli (max relative difference), to exclude a code difference in the k trend.
+2. chi runs on kx8 and kx12, the same as the kx16 CRANKNIC ones: `build_nl_hsex_input(128, dE_eta, 40, I2,
+   folder=run_dirs_eta[grid])` with `NLintegrator='CRANKNIC'`, I2 = None (sine) and 1e6 (P&p), ids
+   `nl_hsex_id(...).replace('-sin-','-cn-')`, `jobname=[idd, coll_hsex]`, `skip=True`: 4 runs (128 frequencies
+   7.85-20.153 eV, step wP/16, damping 0.6 eV, NLtime 40 fs, NLstep 0.01 fs, NL_CPU 4.8, 1 node). New section at the end
+   of `YamboNL_Analysis.ipynb`, "HSEX chi on the kx8 and kx12 grids (k convergence)", with the collisions cells and the
+   dataset `study_hsex_chi_kgrid`. Cost: kx16 took 8.5-9.5 h per run; with 100 and 294 IBZ points expect ~1.5-2 h
+   (kx8) and ~4-5 h (kx12): `all12h` for kx8, `slownodes` for kx12 if the estimate is close to 12 h. At most 3 nodes in
+   use with the other jobs.
+3. Before launching (report to the user): `du -sh` of the kx16 CRANKNIC run folders (x 4, scaled with the k points) vs
+   the home quota (19.5 GB); dry run of `~/tmp_claude/launch_dataset.py` (it must execute the cells that define
+   `build_nl_hsex_input`, `nl_hsex_id`, `coll_hsex`, `run_dirs_eta`, `dE_eta`, `code_slow` without the old datasets).
+   Launch with the user's go.
+4. Checks: every run complete; corrupted frequencies (kx12 had them in IP): first harmonic of the sine vs key (1,0) of
+   the P&p (relative difference ~1e-4 expected at 1e6, chi_0 term) and max|P(t)| of each frequency vs the neighbours,
+   by frequency group; repair with the restart mechanism if needed. Whatever the outcome, write the note for the
+   sysadmin session (clean or corrupted runs, Lumen build of the report, BeeOND, NL_CPU), as in the rule of the
+   "Status and open points" section.
+5. Analysis: new section of `NL-Chi_Analysis.ipynb` (after the IP k convergence), "k convergence at the HSEX level",
+   with `cranknic_correction` and, for each grid, the `Transient_Response` of the CRANKNIC runs built as `chi_hsex()` of
+   `Notes/make_figures.py` (no a posteriori broadening; `centrosymmetric=False`, or the keys read from `compute_Xn`, to
+   keep chi_(1,+-1)):
+   - chi_(1,+-1) on the probe grid: |chi| on the three grids, medians in 10-20 eV and in 11-17 eV, ratios kx8/kx12 and
+     kx12/kx16, exponent p of |chi| ~ dk^p (as the IP table); also relative to the third order signal at the pump of
+     the runs (ratio R of the quadratic and cubic components, as in IP).
+   - chi1 (1 + 4 pi chi1, Im eps): exciton position and height, rel. rms kx8/kx12 vs kx16 in 10-20 eV.
+   - chi_0, chi_+, chi_- on the output grid (10.95-17.05 eV): rel. rms and ratio of the maxima kx8/kx12 vs kx16,
+     shift of the structures near the exciton; and, if cheap, the transient response (accumulated envelope, pump of
+     the RT runs, the 5 delays of Fig. dchi_cuts) kx12 vs kx16.
+   - Markdown "Outcome" cell with the numbers; report them to the user (who brings them to the laptop session).
+6. Figure: NOT on the cluster. The laptop session writes the data function in `Notes/make_figures.py`, the export in
+   `Paper-PumpProbe-NL-Chi/export_data.py` (run on the cluster as in the "Article" section) and the figure (|chi_(1,1)|
+   vs the probe energy on the three grids, possibly Im chi_0) in `Paper-PumpProbe-NL-Chi/make_figures.py`.
+7. Commit and push the two notebooks from the cluster only with the user's go; in the meantime the laptop session does
+   not edit them.
+
 ## Cluster ismhpc
 - Reached from the laptop with `ssh -o BatchMode=yes -o ClearAllForwardings=yes ismhpc '...'` (host in
   `~/.ssh/config`, jump through `narro`; ClearAllForwardings avoids the LocalForward 4444 clash). CentOS 7 /

@@ -732,6 +732,79 @@ the system of Sec.~\ref{sec:lif}.
 
 % Sec. 2 of the technical notes, shortened (Outline.md, Appendix B).
 
+The susceptibilities of Eqs.~\eqref{eq:chi_mono} are extracted from RT simulations with monochromatic fields, by a
+harmonic analysis of the polarization~\cite{Attaccalite2013}.
+
+\paragraph*{Monochromatic fields.} Each field is a sine switched on at the time $t_0$,
+\begin{align}
+E(t) &= E_0\sin[\omega(t-t_0)]\,\theta(t-t_0) , \nonumber\\
+E(\pm\omega) &= \pm\frac{iE_0}{2}\,e^{\pm i\omega t_0} ,
+\label{eq:sine_field}
+\end{align}
+where $E(\pm\omega)$ are the amplitudes of the components $e^{\mp i\omega t}$. The switch-on excites free oscillations
+of the polarization at the transition energies. A damping $\eta$ in the equations of motion makes them decay, so that
+after a dephasing time of a few $1/\eta$ the polarization is a stationary superposition of harmonics of the fields;
+$\eta$ is also the width of the resonances of the extracted susceptibilities.
+
+\paragraph*{One field.} With the probe only, at the frequency $\omega$, the stationary polarization is periodic,
+$P(t) = P_0+\sum_{n\geq1}[P(n\omega)\,e^{-in\omega t}+\mathrm{c.c.}]$. Its components are obtained by a least squares fit,
+in a window after the dephasing time, with
+\begin{align}
+P(t) &= B_0 + \sum_{n=1}^{N}A_n\sin(n\omega t+\phi_n) , \nonumber\\
+P(n\omega) &= \frac{iA_n}{2}\,e^{-i\phi_n} ,
+\label{eq:fit}
+\end{align}
+which is linear in $B_0$, $A_n\cos\phi_n$ and $A_n\sin\phi_n$. All the harmonics with a sizeable amplitude must be in
+the fit, since a missing one is projected onto the others. The linear susceptibility is
+$\chi^{(1)}(\omega) = P(\omega)/\Ep(\omega)$, up to corrections of order $E_0^2$, and one simulation is done for each
+frequency of a grid.
+
+\paragraph*{Two fields.} In the pump-probe simulations a pump at the fixed frequency $\wP$ is added to the probe. The
+stationary polarization contains the combinations $n\omega+m\wP$ of the two frequencies, with $n$ and $m$ integers of
+any sign, and we define the mixing susceptibilities
+\begin{equation}
+\chin{n}{m}(\omega) = \frac{P(n\omega+m\wP)}{\Ep(\pm\omega)^{|n|}\,\EP(\pm\wP)^{|m|}} ,
+\label{eq:chi_nm}
+\end{equation}
+with the signs of $n$ and $m$: the ratio between a component of $P$ and the product of the field amplitudes that
+produce it. They include the number of orderings of the frequencies~\cite{Boyd}, and for the terms linear in the probe,
+at the lowest order in the pump,
+\begin{align}
+\chin{1}{\pm1}(\omega) &= 2\,\chi^{(2)}(\omega\pm\wP;\omega,\pm\wP) , \nonumber\\
+\chin{1}{\pm2}(\omega) &= 3\,\chi^{(3)}(\omega\pm2\wP;\omega,\pm\wP,\pm\wP) , \nonumber\\
+\chin{1}{0}(\omega) &= \chi^{(1)}(\omega) + 6\,\chi^{(3)}(\omega;\omega,\wP,-\wP)\,|\EP(\wP)|^2 .
+\label{eq:keys}
+\end{align}
+The components are obtained with the fit of Eq.~\eqref{eq:fit} on the frequencies $n\omega+m\wP$ of all the
+components with a sizeable amplitude, including the harmonics of the pump, $(0,m)$, which do not depend on the probe
+and are much larger than the others. Since $P(t)$ is not periodic, two components at a distance $\Delta$ in frequency
+are separated only by a fit window longer than $2\pi/\Delta$.
+
+\paragraph*{Third order susceptibilities.} From Eqs.~\eqref{eq:chi_mono} and~\eqref{eq:keys},
+\begin{align}
+\chiz(\omega) &= \frac{\chin{1}{0}(\omega)-\chi^{(1)}(\omega)}{|\EP(\wP)|^2} , \nonumber\\
+\chi^{(3)}_\pm(\omega) &= \chin{1}{\pm2}(\omega\mp2\wP) , \nonumber\\
+\chi^{(2)}_\pm(\omega) &= \chin{1}{\pm1}(\omega\mp\wP) ,
+\label{eq:chi_from_keys}
+\end{align}
+with $|\EP(\wP)|^2 = \EOP^2/4$. The key $(1,m)$ computed at the probe frequency $\omega-m\wP$ gives the response at
+the frequency $\omega$: when the step of the probe grid divides $\wP$, these frequencies are on the grid. $\chiz$ is the
+difference between the first harmonics of two simulations, with and without the pump, with the same probe and the same
+parameters. The pump must be weak enough that the terms of fifth order, proportional to $|\EP(\wP)|^4$ in
+$\chin{1}{0}$, are negligible: they would make $\chiz$ change with the pump intensity.
+
+\paragraph*{Time integration.} With the Crank-Nicolson scheme and the time step $\Delta t$, a transition of energy $E$
+gets the phase $2\arctan(E\Delta t/2)$ in each step, i.e.\ it oscillates at the effective energy
+$E_{\mathrm{eff}} = (2/\Delta t)\arctan(E\Delta t/2)$, slightly lower than $E$. With $\Delta t = 0.01$~fs the
+susceptibilities are red shifted by 0.04~eV at the exciton of LiF, and the shift is removed by taking the computed
+susceptibilities at $\omega_{\mathrm{eff}} = (2/\Delta t)\arctan(\omega\Delta t/2)$ as the values at $\omega$. Without
+this correction $1+4\pi\chi^{(1)}$ differs from the RT spectrum of Fig.~\ref{fig:eq_hsex} by 4\%, against 0.5\% with
+it. In the RT simulations, with $\Delta t = 3$~as, the shift is negligible.
+
+\paragraph*{Convergence with the $k$ grid.}
+% PENDING: HSEX chi runs on the kx8 and kx12 grids (handoff of 2026-12-01 in CLAUDE.md); figure of |chi_(1,1)| on
+% kx8/kx12/kx16 (decrease of the spurious key with the grid), possibly chi_0.
+
 
 \bibliography{biblio}
 

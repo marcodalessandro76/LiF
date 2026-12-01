@@ -181,8 +181,14 @@ With the outlook: Delta R/R (the experimental observable), intensities beyond th
 
 ### Appendices
 - A. Envelope of the pump: derivation of the envelope at the probe time and of the accumulated envelope.
-- B. Non-linear susceptibilities from the real-time polarization (Sec. 2 of the notes).
-- (C. Correction of the integrator, if it does not fit in Sec. 3.)
+- B. Non-linear susceptibilities from the real-time polarization (Sec. 2 of the notes). DRAFTED 2026-12-01, short
+  (user: conventions and method, no long explanations): monochromatic fields and damping (`eq:sine_field`), one field
+  (fit `eq:fit`, chi1), two fields (keys `eq:chi_nm`, their relation with chi2/chi3 and the degeneracy factors
+  `eq:keys`), third order susceptibilities (`eq:chi_from_keys`, Eq. 41 of the notes), time integration (energy map of
+  Crank-Nicolson, moved here from Sec. III), convergence with the k grid: PENDING, HSEX chi runs on kx8 and kx12
+  (handoff of 2026-12-01 in CLAUDE.md; user's choice instead of the IP figure of the notes): figure |chi_(1,1)| on
+  kx8/kx12/kx16, possibly chi_0.
+- (C. Correction of the integrator: now a paragraph of Appendix B.)
 
 ## Figures (provisional)
 | # | Content | Source |
@@ -200,7 +206,8 @@ Figures 4-6 will be redone on the new runs where possible (pump 6e7, even part, 
 `make_figures.py` of this folder, with the data and the calculations taken from `Notes/make_figures.py`.
 
 ## Open points and decisions pending
-- k (and bands) convergence at the HSEX level: pending (user).
+- k (and bands) convergence at the HSEX level: pending (user). 2026-12-01: HSEX chi runs on kx8 and kx12 requested
+  (handoff in CLAUDE.md), for chi_(1,+-1) in Appendix B and the k convergence of chi1, chi_0, chi_+-; bands: open.
 - "literature: model + delta pump" in Sec. 4: to be clarified.
 - Envelope at the probe time: in the text for now, to be revisited while writing.
 - Authors: M. D'Alessandro, C. Attaccalite, M. Grüning, D. Sangalli (order of 2026-11-26); affiliations still placeholders in
