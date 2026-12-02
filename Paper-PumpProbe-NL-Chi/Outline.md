@@ -162,15 +162,16 @@ term is not sharp.
 2026-12-02: Eq. line_change is now the pole form (simple + double pole), the old Eq. poles removed; after it the
 imaginary parts of the shift (antisymmetric) and broadening (symmetric) terms on one line, and why Im chi_0 has the
 dip slightly below E_x and the larger band above. IV B DRAFTED (short, user): interference picture; Eq. fringes,
-Delta Im eps_AC = f^2 |a| cos(2wP tau + arg a), a = -i pi E0P^2 (chi_+^* - chi_-) (probe-time envelope; checked on
-the exported data vs the fit of the accumulated AC map: phase within 0.06 rad, amplitude within 7%, 12-16.5 eV);
-crests tau_k = (2 pi k - arg a)/2wP; below ~14 eV chi_- dominates (4x chi_+ at the exciton, max of |a| at 12.5 eV),
-above chi_+ (replica E_x + 2wP = 16.0 eV, max of the same size), minimum at E_x + wP = 14.4 eV (the two cancel);
-opposite tilts (-0.5 / +0.5 fs/eV) because chi_+ enters conjugated. Fig. dcac_maps now has four panels (DC map, AC
-map, |a| with the chi_+ and chi_- contributions, arg a; dotted lines E_x, E_x + wP, E_x + 2wP); a is computed in
-`make_figures.py` from chi3_hsex.npz (to be moved to a data function of Notes/make_figures.py). The numbers of IV B
-come from the laptop check, not from the cluster notebook. No literature on 2wP oscillations / dynamical
-Franz-Keldysh yet (user's decision pending).
+Delta Im eps_AC = f^2 |a| cos(2wP tau + arg a), a = -i pi E0P^2 (chi_+^* - chi_-) (probe-time envelope);
+crests tau_k = (2 pi k - arg a)/2wP. Numbers from `fringes_data` of Notes/make_figures.py (run on ismhpc with
+export_data.py, data file `fringes`): the formula = 2wP fit of the probe-time AC map (0.1%, 0.001 rad); accumulated
+AC map vs formula |a| ratio 0.92-1.02, phase <= 0.064 rad in 11-17 eV (text: less than 9% and 0.07 rad); maxima of
+|a| 12.50 eV (0.83e-3) and 15.89 eV (0.76e-3), minimum 14.53 eV (0.12e-3); |a_m|/|a_p| = 3.35 at E_x; |a_p| = |a_m|
+at 13.77 eV (in phase there); at the minimum the two are in antiphase (-0.98 pi) and partly cancel (NOT where they
+are equal); tilt of the crests -0.49 fs/eV (chi_- region, 12.0-13.4 eV) and +0.55 fs/eV (chi_+ region, 15.0-16.3
+eV), opposite because chi_+ enters conjugated. Fig. dcac_maps has four panels (DC map, AC map, |a| with the chi_+
+and chi_- contributions, arg a; dotted lines E_x, E_x + wP, E_x + 2wP), from `fringes.npz`. No literature on 2wP
+oscillations / dynamical Franz-Keldysh yet (user's decision pending).
 - Literature: "model + delta pump" (to be clarified by the user).
 - Proposals of Claude (to be discussed):
   - DC part first (98% of the map; it survives with a probe longer than the pump cycle), then the AC part (it needs a

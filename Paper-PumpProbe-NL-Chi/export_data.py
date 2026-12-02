@@ -112,8 +112,17 @@ def export_line_fit(pump_int=6e7):
                 S=r['S'], Ex=r['Ex'], Gamma=r['Gamma'], dS=r['dS'], dE=r['dE'], dGamma=r['dGamma'], pump_int=pump_int)
 
 
+def export_fringes():
+    """
+    Oscillation at 2wP of the AC part (HSEX, pump 6e7 kW/cm^2): complex amplitude a(w) = -i pi E0P^2 (chi_+^* - chi_-)
+    on the output grid w, the contributions of chi_+ and chi_-, the 2wP components fitted on the AC map of the chi with
+    the two envelope models, E_x, wP of the chi runs and of the phases (eV), E0P (au).
+    """
+    return notes.fringes_data()
+
+
 EXPORTS = {'rt_setup': export_rt_setup, 'eq_hsex': export_eq_hsex, 'chi3_hsex': export_chi3_hsex,
-           'dchi_cuts': export_dchi_cuts, 'maps': export_maps, 'line_fit': export_line_fit}
+           'dchi_cuts': export_dchi_cuts, 'maps': export_maps, 'line_fit': export_line_fit, 'fringes': export_fringes}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Data of the figures of the article on LiF')

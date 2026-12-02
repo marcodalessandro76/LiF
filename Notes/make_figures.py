@@ -768,6 +768,65 @@ def hsex_dense_data():
     return _hsex_dense
 
 
+def fringes_data(big=0.5):
+    """
+    Oscillation at 2wP of the AC part (HSEX, pump 6e7 kW/cm^2 of the RT runs; Sec. IV B of the article): with the
+    envelope at the probe time the AC part of Delta Im eps is f^2(tau) Re[a e^{2i wP tau}],
+    a(w) = -i pi E0P^2 (chi_+^* - chi_-), with the CRANKNIC correction on chi_+-; contributions a_p (chi_+) and a_m
+    (chi_-). Check: 2wP component fitted (demod_2wp) on the AC part of the chi on the dense delay grid with the two
+    envelope models. The printed numbers are those of the text (energies where |a| > big * max|a|).
+    """
+    d = hsex_dense_data()
+    tr = chi_hsex()
+    w, comp = tr.w, tr.components()
+    chi_p, chi_m = cranknic_correction(w, comp['chi_+']), cranknic_correction(w, comp['chi_-'])
+    chi1 = cranknic_correction(w, np.interp(w, tr.freqs, tr.chi1.real) + 1j * np.interp(w, tr.freqs, tr.chi1.imag))
+    Ex, E0P, wP, taus, sigma = w[np.argmax(chi1.imag)], d['E0P'], d['wP'], d['taus'], d['sigma']
+    a_p = -1j * np.pi * E0P**2 * np.conj(chi_p)
+    a_m = 1j * np.pi * E0P**2 * chi_m
+    a = a_p + a_m
+    a_fit = {m: demod_2wp(d['ac'][m], taus, sigma, wP) for m in ['probe time', 'accumulated']}
+
+    # printed numbers
+    s = np.abs(a) > big * np.abs(a).max()
+    print('fringes: E0P %.4e au, wP (phases) %.3f eV, E_x %.3f eV, energies with |a| > %.1f max: %s' %
+          (E0P, wP, Ex, big, ', '.join('%.2f-%.2f' % (w[i], w[j]) for i, j in _runs(s))))
+    for m, af in a_fit.items():
+        r = np.abs(af / a)
+        print('  fit of the chi AC map (%s) vs the formula: |a| ratio %.3f-%.3f, max |phase difference| %.3f rad '
+              '(all 11-17 eV: %.3f-%.3f, %.3f rad)' % (m, r[s].min(), r[s].max(), np.abs(np.angle(af / a))[s].max(),
+                                                       r.min(), r.max(), np.abs(np.angle(af / a)).max()))
+    loc = lambda y, sign: [i for i in range(1, len(y) - 1) if sign * (y[i] - y[i - 1]) > 0 and sign * (y[i + 1] - y[i]) < 0]
+    A = np.abs(a)
+    print('  |a| (1e-3): maxima %s; minima %s' % (', '.join('%.2f eV %.3f' % (w[i], 1e3 * A[i]) for i in loc(A, 1)),
+                                                 ', '.join('%.2f eV %.3f' % (w[i], 1e3 * A[i]) for i in loc(A, -1))))
+    print('  E_x + wP = %.2f eV, E_x + 2wP = %.2f eV, E_x - 2wP = %.2f eV (wP of the chi runs %.3f eV)'
+          % (Ex + tr.wP, Ex + 2 * tr.wP, Ex - 2 * tr.wP, tr.wP))
+    iE = np.argmin(np.abs(w - Ex))
+    print('  at E_x: |a_m|/|a_p| = %.2f; crossing |a_p| = |a_m| at %s eV' % (
+        np.abs(a_m[iE]) / np.abs(a_p[iE]),
+        ', '.join('%.2f' % (w[i] + (w[i + 1] - w[i]) * x) for i, x in _crossings(np.abs(a_p) - np.abs(a_m)))))
+    slope = -np.gradient(np.unwrap(np.angle(a)), w) / (2 * wP / HB)       # d tau_k / d w (fs/eV)
+    for lab, m in [('chi_- dominates (|a_m| > 2|a_p|)', np.abs(a_m) > 2 * np.abs(a_p)),
+                   ('chi_+ dominates (|a_p| > 2|a_m|)', np.abs(a_p) > 2 * np.abs(a_m))]:
+        mm = m & s
+        print('  tilt of the crests d tau_k/d w, %s and |a| > %.1f max: median %+.2f fs/eV (%+.2f..%+.2f), %.2f-%.2f eV'
+              % (lab, big, np.median(slope[mm]), slope[mm].min(), slope[mm].max(), w[mm].min(), w[mm].max()))
+    return dict(w=w, a=a, a_p=a_p, a_m=a_m, a_fit_accumulated=a_fit['accumulated'], a_fit_probe_time=a_fit['probe time'],
+                Ex=Ex, wP=tr.wP, wP_phase=wP, E0P=E0P)
+
+
+def _runs(mask):
+    # (first, last) indices of the runs of True in a boolean array
+    idx = np.flatnonzero(np.diff(np.concatenate([[0], mask.astype(int), [0]])))
+    return list(zip(idx[::2], idx[1::2] - 1))
+
+
+def _crossings(y):
+    # (i, x): zeros of y by linear interpolation between i and i + 1
+    return [(i, y[i] / (y[i] - y[i + 1])) for i in range(len(y) - 1) if y[i] * y[i + 1] < 0]
+
+
 def plot_maps(out, d, name, tau_cut=0.):
     # maps of Delta Im eps vs the delay and the probe energy, RT (d['dim_rt']) and chi (d['dim_chi']) with the same color
     # scale, and the spectra at the delay nearest to tau_cut (figures maps_hsex and maps_ip)

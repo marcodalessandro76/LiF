@@ -212,33 +212,18 @@ def fig_maps(data, out, tau_cut=0.):
     plt.close(fig)
 
 
-def pump_amplitude(intensity):
-    # field amplitude (au) of a pump of the given intensity (kW/cm^2): E0 = sqrt(4 pi I / c), I in au
-    return np.sqrt(4 * np.pi * intensity / 6.4364086e12 / 137.035999)
-
-
-def fringes(chi_p, chi_m, E0P):
-    """
-    Complex amplitude a of the oscillation at 2wP of Delta Im eps = 4 pi Im dchi at the pump maximum, for the terms
-    -(E0P^2/4) [chi_+ e^{-2i wP tau} + chi_- e^{2i wP tau}]: Delta Im eps = Re[a e^{2i wP tau}],
-    a = -i pi E0P^2 (chi_+^* - chi_-). Returns a and the two contributions (of chi_+ and of chi_-).
-    """
-    a_p = -1j * np.pi * E0P**2 * np.conj(chi_p)
-    a_m = 1j * np.pi * E0P**2 * chi_m
-    return a_p + a_m, a_p, a_m
-
-
-def fig_dcac_maps(data, out, pump_int=6e7):
+def fig_dcac_maps(data, out):
     """
     DC part (chi_0 term) and AC part (chi_+- terms) of the map of the chi with the accumulated envelope, each with its
-    own color scale; amplitude |a| and phase arg a of the oscillation at 2wP of the AC part (from chi_+-, at the pump
-    maximum), with the contributions of chi_+ and chi_- to |a|. Horizontal lines: E_x, E_x + wP, E_x + 2wP.
+    own color scale; amplitude |a| and phase arg a of the oscillation at 2wP of the AC part, a = -i pi E0P^2
+    (chi_+^* - chi_-) (data file `fringes`), with the contributions of chi_+ and chi_- to |a|. Horizontal lines: E_x,
+    E_x + wP, E_x + 2wP.
     """
     d = load(data, 'maps')
-    c = load(data, 'chi3_hsex')
+    f = load(data, 'fringes')
     taus, Em = d['taus'], d['Em']
-    w, Ex, wP = c['w'], float(c['Ex']), float(c['wP'])
-    a, a_p, a_m = fringes(c['chi_p'], c['chi_m'], pump_amplitude(pump_int))
+    w, Ex, wP = f['w'], float(f['Ex']), float(f['wP'])
+    a, a_p, a_m = f['a'], f['a_p'], f['a_m']
     fig = plt.figure(figsize=(PAGE, 2.6))
     gs = fig.add_gridspec(1, 8, width_ratios=[2, 0.08, 0.38, 2, 0.08, 0.38, 1.1, 1.1], wspace=0.08)
     ax_dc = fig.add_subplot(gs[0])
