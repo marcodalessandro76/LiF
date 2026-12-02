@@ -474,10 +474,10 @@ about 4\% of the RT response, with no shift in energy.
 % smoothing over 0.55 fs): relative difference 0.19 (accumulated) vs 0.34 (probe time); phase within 0.08 rad and
 % amplitude within 8% in 12.0-16.3 eV; centroid of the AC power -0.89 fs (RT), -0.84 fs (accumulated), 0 (probe time).
 
-\begin{figure*}[!tp]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{Figures/maps.pdf}
-\caption{$\Delta$Im~$\varepsilon$ as a function of the delay and of the probe energy: third order RT response (even part) and transient response from the susceptibilities with the accumulated envelope,
+\caption{$\Delta$Im~$\varepsilon$, in units of $10^{-3}$, as a function of the delay and of the probe energy: third order RT response (even part) and transient response from the susceptibilities with the accumulated envelope,
 same color scale. Right: the two spectra at the delay of the dashed lines.}
 \label{fig:maps}
 \end{figure*}
@@ -499,12 +499,14 @@ the bleach at the exciton, the induced absorption above it and the weaker struct
 gives the fringes, largest around the exciton and near 16~eV. The DC part is the main part of the signal: the maxima
 of the AC part are about five times smaller.
 
-\begin{figure*}[!tp]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{Figures/dcac_maps.pdf}
-\caption{DC part ($\chiz$ term, left) and AC part ($\chi^{(3)}_\pm$ terms, right) of the transient response of
+\caption{DC part ($\chiz$ term) and AC part ($\chi^{(3)}_\pm$ terms) of the transient response of
 Fig.~\ref{fig:maps}, $\Delta$Im~$\varepsilon$ from the susceptibilities with the accumulated envelope, as a function of
-the delay and of the probe energy. Note the different color scales.}
+the delay and of the probe energy, in units of $10^{-3}$ (note the different color scales). Right: amplitude $|a|$ and phase $\arg a$ of the
+oscillation at $2\wP$ of the AC part at the pump maximum, with the contributions of $\chip$ and $\chim$ to the
+amplitude (dashed). Dotted lines: $E_x$, $E_x+\wP$ and $E_x+2\wP$.}
 \label{fig:dcac_maps}
 \end{figure*}
 
@@ -521,18 +523,28 @@ population: it is a change of the exciton line induced by the pump while it is o
 with energy $E_x$, width $\Gamma$ and strength $S\propto|\mu_{gx}|^2$, the squared transition dipole between the ground
 state $g$ and the exciton $x$. A change of the three parameters changes it by
 \begin{equation}
-\dchi(\omega) = \frac{\delta S}{S}\,\chi^{(1)}(\omega) + (-\delta E+i\,\delta\Gamma)\,\frac{d\chi^{(1)}}{d\omega} ,
+\dchi(\omega) = \frac{\delta S}{E_x-i\Gamma-\omega} + \frac{S\,(-\delta E+i\,\delta\Gamma)}{(E_x-i\Gamma-\omega)^2} ,
 \label{eq:line_change}
 \end{equation}
-in which, around $E_x$, the imaginary part of the shift term is antisymmetric and that of the broadening term
-symmetric: a dip at $E_x$ with positive wings, which does not change the integrated absorption. Fig.~\ref{fig:line_fit}
+the sum of a simple pole at the exciton energy, the line rescaled, and of a double pole, from the displacement
+$\delta E-i\,\delta\Gamma$ of the complex position $E_x-i\Gamma$ of the pole. With $x = \omega-E_x$, the imaginary
+parts of the shift and broadening terms are, respectively,
+\begin{equation*}
+\delta E\,\frac{2S\Gamma x}{(x^2+\Gamma^2)^2} , \qquad \delta\Gamma\,\frac{S(x^2-\Gamma^2)}{(x^2+\Gamma^2)^2} .
+\end{equation*}
+A shift to higher energies ($\delta E>0$) gives an antisymmetric change, negative below the line and positive above
+it. A broadening ($\delta\Gamma>0$) gives a symmetric one: a dip at the center ($|x|<\Gamma$) and positive wings, since
+absorption is moved from the peak to its sides. Neither changes the integrated absorption, which changes only through
+$\delta S$, the line rescaled. Im~$\chiz$ contains both: the broadening gives the dip on the line and the positive
+bands on its two sides, the blue shift moves the dip below $E_x$ and makes the band above the line larger than the
+one below. Fig.~\ref{fig:line_fit}
 shows the fit of the equilibrium spectrum with Eq.~\eqref{eq:line} plus a linear background ($E_x = 12.86$~eV,
 $\Gamma = 0.57$~eV), and the fit of the DC change for a monochromatic pump with the peak intensity of the pump of
 Sec.~\ref{sec:lif}, $(\EOP^2/4)\,\chiz$, with Eq.~\eqref{eq:line_change} on the fitted line. The three parameters
 reproduce the shape of the DC change (relative residual 30\%) with $\delta E = 0.6$~meV, $\delta\Gamma = 2.3$~meV and
 $\delta S/S = 0.2\%$: the pump broadens the exciton line and shifts it slightly to higher energies.
 
-\begin{figure*}[!tp]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{Figures/line_fit.pdf}
 \caption{Line shape of the exciton. Left: Im~$\varepsilon$ at equilibrium and its fit with the line of
@@ -544,13 +556,7 @@ Eq.~\eqref{eq:line_change}. Dashed vertical line: $E_x$.}
 
 \paragraph*{Origin in the poles of $\chi^{(3)}$.}
 % Simple version (user, 2026-11-30): interpretation of the data, no link with the accumulated phase for now.
-With the line of Eq.~\eqref{eq:line}, the change of Eq.~\eqref{eq:line_change} is the sum of a simple and a double
-pole at the exciton energy,
-\begin{equation}
-\dchi(\omega) = \frac{\delta S}{E_x-i\Gamma-\omega} + \frac{S\,(-\delta E+i\,\delta\Gamma)}{(E_x-i\Gamma-\omega)^2} .
-\label{eq:poles}
-\end{equation}
-The two terms can be interpreted with the sum over states representation of $\chi^{(3)}(\omega;\omega,\wP,-\wP)$, in
+The simple and the double pole of Eq.~\eqref{eq:line_change} can be interpreted with the sum over states representation of $\chi^{(3)}(\omega;\omega,\wP,-\wP)$, in
 which the transitions induced by the probe and by the two pump photons appear explicitly. Each process is a sequence
 of transitions, and after each of them the system is in an intermediate configuration that contributes a denominator.
 The resonant denominator of the exciton, $1/(E_x-i\Gamma-\omega)$, comes from the configurations in which the system is
@@ -565,8 +571,8 @@ contribution is proportional to
 \frac{|\mu_{gx}|^2}{(E_x-i\Gamma-\omega)^2}\,\sum_\pm\frac{|\mu_{xa'}|^2}{E_{a'}-E_x\mp\wP-i\eta} ,
 \end{equation*}
 where $\mu_{xa'}$ is the dipole between the exciton and $a'$ and the sum is over the absorption or the emission of the
-first pump photon. The second factor is not resonant at $E_x$: it is the displacement of the pole in
-Eq.~\eqref{eq:poles}, $-\delta E+i\,\delta\Gamma$, and the contributions of the different states $a'$ reached from the
+first pump photon. The second factor is not resonant at $E_x$: it gives the displacement of the pole in
+Eq.~\eqref{eq:line_change}, $\delta E-i\,\delta\Gamma$, and the contributions of the different states $a'$ reached from the
 exciton with one pump photon add up in it.
 % Removed (user, 2026-11-30: here the discussion is on the simple and the double pole): the real part of the weight
 % gives the shift (optical Stark shift), the imaginary part the broadening, from transitions to states at E_x +- wP
@@ -637,8 +643,33 @@ and changes the effective dipole of the line (its strength).}
 \subsection{AC part: oscillations at $2\wP$}
 \label{sec:analysis_ac}
 
-% To be written: origin of the fringes (interference with the path probe at w -+ 2wP + two pump photons), poles of
-% chi_+- (replica of the exciton at E_x + 2wP), amplitude and phase a(w), tilt of the fringes.
+The terms with $\chi^{(3)}_\pm$ come from the interference between the direct absorption of the probe at $\omega$ and
+the processes in which a probe photon at $\omega-2\wP$ absorbs two pump photons ($\chip$), or a probe photon at
+$\omega+2\wP$ emits two of them ($\chim$). The relative phase of the two paths is the phase of the pump at the probe
+time, $\mp2\wP\tau$, which gives the fringes. From Eq.~\eqref{eq:dchi_probetime}, at each probe energy the AC part is
+an oscillation at $2\wP$ under the envelope $\fenv^2(\tau)$,
+\begin{align}
+\Delta\mathrm{Im}\,\varepsilon_{\mathrm{AC}}(\omega,\tau) &= \fenv^2(\tau)\,|a(\omega)|\cos[2\wP\tau+\arg a(\omega)] ,
+\nonumber\\
+a(\omega) &= -i\pi\EOP^2\,[\chip(\omega)^*-\chim(\omega)] .
+\label{eq:fringes}
+\end{align}
+The amplitude $|a|$ is that of the fringes at the pump maximum, and the phase fixes the delays of the crests,
+$\tau_k = (2\pi k-\arg a)/2\wP$: a phase that changes with $\omega$ tilts the fringes. With the accumulated envelope,
+used in the maps, the fringes move to slightly negative delays, but their amplitude and phase change by less than 7\%
+and 0.06~rad. Unlike the DC part, which in $\Delta$Im~$\varepsilon$ contains only Im~$\chiz$, the fringes depend on
+both the real and the imaginary parts of $\chi^{(3)}_\pm$.
+
+The right panels of Fig.~\ref{fig:dcac_maps} show $|a|$ and $\arg a$. Below about 14~eV the fringes come mostly from
+$\chim$, about four times the contribution of $\chip$ at the exciton: both are resonant at $\omega = E_x$, and the
+amplitude has a maximum at 12.5~eV. Above, they come from $\chip$, which is resonant also when the probe photon at
+$\omega-2\wP$ reaches the exciton: a replica of the exciton at $E_x+2\wP = 16.0$~eV, where the amplitude has a second
+maximum of the same size (the replica of $\chim$, at $E_x-2\wP = 9.8$~eV, is outside the window). At $E_x+\wP =
+14.4$~eV the two contributions have the same size and cancel: the amplitude has a minimum and the phase changes
+rapidly. Since $\chip$ enters $a$ conjugated, across a resonance its phase turns in the direction opposite to that of
+$\chim$: the phase grows with $\omega$ where $\chim$ dominates and decreases where $\chip$ dominates, and the fringes
+are tilted in opposite directions, with the crests that move by about $-0.5$ and $+0.5$~fs per eV. As for the DC
+part, each feature of the AC part corresponds to a pole of the susceptibilities.
 
 % ====================================================================================================
 \section{Conclusions}

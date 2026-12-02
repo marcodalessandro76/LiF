@@ -187,7 +187,7 @@ def fig_maps(data, out, tau_cut=0.):
     i = np.argmin(np.abs(taus - tau_cut))
     v = max(np.abs(rt).max(), np.abs(chi).max())
     fig = plt.figure(figsize=(PAGE, 2.6))
-    gs = fig.add_gridspec(1, 5, width_ratios=[2, 2, 0.08, 0.45, 1.2], wspace=0.08)
+    gs = fig.add_gridspec(1, 5, width_ratios=[2, 2, 0.08, 0.3, 1.2], wspace=0.08)
     axes = [fig.add_subplot(gs[0])]
     axes += [fig.add_subplot(gs[k], sharey=axes[0]) for k in [1, 4]]
     for ax, y, t in zip(axes[:2], [rt, chi], ['RT (even part)', r'$\chi$, accumulated envelope']):
@@ -196,7 +196,6 @@ def fig_maps(data, out, tau_cut=0.):
         ax.set_xlabel(r'delay $\tau$ (fs)')
         ax.set_title(t)
     cb = fig.colorbar(pc, cax=fig.add_subplot(gs[2]))
-    cb.set_label(LAB_DIM)
     cb.ax.tick_params(direction='in')
     axes[0].set_ylabel('probe energy (eV)')
     axes[2].plot(rt[i], Em, color=C_RT, lw=1.3, label='RT')
@@ -213,28 +212,66 @@ def fig_maps(data, out, tau_cut=0.):
     plt.close(fig)
 
 
-def fig_dcac_maps(data, out):
+def pump_amplitude(intensity):
+    # field amplitude (au) of a pump of the given intensity (kW/cm^2): E0 = sqrt(4 pi I / c), I in au
+    return np.sqrt(4 * np.pi * intensity / 6.4364086e12 / 137.035999)
+
+
+def fringes(chi_p, chi_m, E0P):
+    """
+    Complex amplitude a of the oscillation at 2wP of Delta Im eps = 4 pi Im dchi at the pump maximum, for the terms
+    -(E0P^2/4) [chi_+ e^{-2i wP tau} + chi_- e^{2i wP tau}]: Delta Im eps = Re[a e^{2i wP tau}],
+    a = -i pi E0P^2 (chi_+^* - chi_-). Returns a and the two contributions (of chi_+ and of chi_-).
+    """
+    a_p = -1j * np.pi * E0P**2 * np.conj(chi_p)
+    a_m = 1j * np.pi * E0P**2 * chi_m
+    return a_p + a_m, a_p, a_m
+
+
+def fig_dcac_maps(data, out, pump_int=6e7):
     """
     DC part (chi_0 term) and AC part (chi_+- terms) of the map of the chi with the accumulated envelope, each with its
-    own color scale.
+    own color scale; amplitude |a| and phase arg a of the oscillation at 2wP of the AC part (from chi_+-, at the pump
+    maximum), with the contributions of chi_+ and chi_- to |a|. Horizontal lines: E_x, E_x + wP, E_x + 2wP.
     """
     d = load(data, 'maps')
+    c = load(data, 'chi3_hsex')
     taus, Em = d['taus'], d['Em']
+    w, Ex, wP = c['w'], float(c['Ex']), float(c['wP'])
+    a, a_p, a_m = fringes(c['chi_p'], c['chi_m'], pump_amplitude(pump_int))
     fig = plt.figure(figsize=(PAGE, 2.6))
-    gs = fig.add_gridspec(1, 5, width_ratios=[2, 0.08, 0.5, 2, 0.08], wspace=0.08)
+    gs = fig.add_gridspec(1, 8, width_ratios=[2, 0.08, 0.38, 2, 0.08, 0.38, 1.1, 1.1], wspace=0.08)
     ax_dc = fig.add_subplot(gs[0])
-    ax_ac = fig.add_subplot(gs[3], sharey=ax_dc)
-    for ax, cax, y, t in [(ax_dc, gs[1], d['dc'], r'DC part ($\chi^{(3)}_0$ term)'),
-                          (ax_ac, gs[4], d['ac'], r'AC part ($\chi^{(3)}_\pm$ terms)')]:
+    axes = [ax_dc] + [fig.add_subplot(gs[k], sharey=ax_dc) for k in [3, 6, 7]]
+    for ax, cax, y, t in [(axes[0], gs[1], d['dc'], r'DC part ($\chi^{(3)}_0$ term)'),
+                          (axes[1], gs[4], d['ac'], r'AC part ($\chi^{(3)}_\pm$ terms)')]:
         y = 1e3 * y
         pc = map_panel(ax, taus, Em, y, np.abs(y).max())
+        ax.set_xticks([-4, -2, 0, 2, 4])
         ax.set_xlabel(r'delay $\tau$ (fs)')
         ax.set_title(t)
         cb = fig.colorbar(pc, cax=fig.add_subplot(cax))
-        cb.set_label(LAB_DIM)
         cb.ax.tick_params(direction='in')
+    ax = axes[2]
+    ax.plot(1e3 * np.abs(a), w, color='k', lw=1.2, label='total')
+    ax.plot(1e3 * np.abs(a_p), w, color=C_PT, ls='--', lw=0.9, label=r'$\chi^{(3)}_+$')
+    ax.plot(1e3 * np.abs(a_m), w, color=C_ACC, ls='--', lw=0.9, label=r'$\chi^{(3)}_-$')
+    ax.set_xlim(0, 1.2)
+    ax.set_xlabel(r'$|a|$ ($10^{-3}$)')
+    ax.set_title('amplitude')
+    ax.legend(loc='center right', bbox_to_anchor=(1.02, 0.5), handlelength=1.2, borderaxespad=0.2, labelspacing=0.3)
+    ax = axes[3]
+    ax.plot(np.unwrap(np.angle(a)) / np.pi, w, color='k', lw=1.2)
+    ax.set_xlabel(r'$\arg a$ ($\pi$)')
+    ax.set_title('phase')
+    for ax in axes:
+        for e in [Ex, Ex + wP, Ex + 2 * wP]:
+            ax.axhline(e, color='gray', lw=0.5, ls=':')
+    for ax in axes[2:]:
+        ax.minorticks_on()
+    for ax in axes[1:]:
+        ax.tick_params(labelleft=False)
     ax_dc.set_ylabel('probe energy (eV)')
-    ax_ac.tick_params(labelleft=False)
     ax_dc.set_ylim(Em[0], Em[-1])
     fig.savefig(os.path.join(out, 'dcac_maps.pdf'))
     plt.close(fig)
