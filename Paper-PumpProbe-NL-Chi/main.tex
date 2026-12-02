@@ -133,11 +133,11 @@ Eq.~\eqref{eq:delta_probe}, $\Ep(\omega-\Omega) = \Ep(\omega)\,e^{-i\Omega\tp}$.
 $\chi^{(1)}$, and the pump-induced change of Eq.~\eqref{eq:chineq_split} is $\dchi = \dchi^{(2)}+\dchi^{(3)}+\dots$, with
 \begin{align}
 \dchi^{(2)}(\omega,\tp) &= 2\int d\Omega\,e^{-i\Omega\tp}\,\chi^{(2)}(\omega;\omega-\Omega,\Omega)\,\EP(\Omega) ,
-\label{eq:dchi2}\\
+\nonumber\\
 \dchi^{(3)}(\omega,\tp) &= 3\int d\Omega\,e^{-i\Omega\tp}\int d\omega_1\,\EP(\omega_1)\,\EP(\Omega-\omega_1)
 \nonumber\\
 &\quad\times\chi^{(3)}(\omega;\omega-\Omega,\omega_1,\Omega-\omega_1) ,
-\label{eq:dchi3}
+\label{eq:dchi23}
 \end{align}
 and, in general, the term $\dchi^{(n+1)}$ describes a probe photon at $\omega-\Omega$ that leaves the system at $\omega$ after the exchange of $n$ pump photons of total
 frequency $\Omega$. 
@@ -145,7 +145,7 @@ frequency $\Omega$.
 \subsection{Pulsed pump}
 \label{sec:theory_pulse}
 
-In this subsection we specialize Eqs.~\eqref{eq:dchi2} and~\eqref{eq:dchi3} to a pulsed pump and identify the ranges
+In this subsection we specialize Eqs.~\eqref{eq:dchi23} to a pulsed pump and identify the ranges
 of the pump frequency $\Omega$ that contribute to them; the resulting expressions are evaluated in
 Sec.~\ref{sec:theory_envelope}.
 We consider a pump pulse with a Gaussian envelope and maximum at $\tP$,
@@ -162,7 +162,8 @@ E^\pm(\omega) &= \pm\frac{i\EOP}{2}\,\frac{\sigma}{\sqrt{2\pi}}\,e^{i\omega\tP}\
 \end{align}
 so the spectrum of the pulse has two Gaussian peaks of width $1/\sigma$ centered at $\pm\wP$.
 
-\paragraph{Second order.} With $\EP = E^++E^-$, Eq.~\eqref{eq:dchi2} is the sum of two terms,
+\paragraph{Second order.} With $\EP = E^++E^-$, the second order term of Eqs.~\eqref{eq:dchi23} is the sum
+of two terms,
 \begin{equation}
 \dchi^{(2)}(\omega,\tp) = 2\sum_\pm\int d\Omega\,e^{-i\Omega\tp}\,\chi^{(2)}(\omega;\omega-\Omega,\Omega)\,
 E^\pm(\Omega) ,
@@ -171,7 +172,8 @@ E^\pm(\Omega) ,
 in which $E^\pm$ restrict the pump frequency $\Omega$ to a range of width $1/\sigma$ around $\pm\wP$. No approximation
 is made.
 
-\paragraph{Third order.} The product of the two pump fields in Eq.~\eqref{eq:dchi3} gives four terms, different
+\paragraph{Third order.} The product of the two pump fields in the third order term of Eqs.~\eqref{eq:dchi23}
+gives four terms, different
 from zero for $\Omega$ close to the values in parentheses:
 \begin{align*}
 &E^+(\omega_1)\,E^-(\Omega-\omega_1) &&(\Omega\simeq0) , \\
@@ -752,14 +754,18 @@ P(t) = B_0 + \sum_{n=1}^{N}A_n\sin(n\omega t+\phi_n) , \quad P(n\omega) = \frac{
 \end{equation*}
 The coefficients of the fit are $B_0$, $A_n$ and $\phi_n$, and the fit is linear in $B_0$, $A_n\cos\phi_n$ and
 $A_n\sin\phi_n$. Since $P(t)$ is periodic, one period of the field is enough to separate the harmonics; all the
-harmonics with a sizeable amplitude must be in the fit, since a missing one is projected onto the others. For a weak
-field the harmonics give the susceptibilities $\chi^{(n)}(n\omega;\omega,\dots,\omega)$, which we write
-$\chi^{(n)}(n\omega)$,
+harmonics with a sizeable amplitude must be in the fit, since a missing one is projected onto the others. We define
+the susceptibilities of the harmonics as the ratios
 \begin{equation}
-\chi^{(n)}(n\omega) = \frac{P(n\omega)}{E(\omega)^n} = (-2i)^{n-1}\,\frac{A_n}{E_0^n}\,e^{-i(\phi_n+n\omega t_0)} ,
+\chi_{(n)}(\omega) = \frac{P(n\omega)}{E(\omega)^n} = (-2i)^{n-1}\,\frac{A_n}{E_0^n}\,e^{-i(\phi_n+n\omega t_0)} .
 \label{eq:chi_n}
 \end{equation}
-in particular $\chi^{(1)}(\omega) = (A_1/E_0)\,e^{-i(\phi_1+\omega t_0)}$.
+We keep the two notations distinct. The $\chi^{(n)}$, with the index above, defined in Eq.~\eqref{eq:Pn}, are
+properties of the system at equilibrium. The quantities with the indices below, such as Eq.~\eqref{eq:chi_n} in the
+present case, are instead built as ratios between the components of the polarization and the field amplitudes of a
+simulation, and are used to obtain the $\chi^{(n)}$ for suitably weak fields. In particular,
+$\chi_{(n)}(\omega) = \chi^{(n)}(n\omega;\omega,\dots,\omega)$ and $\chi_{(1)} = \chi^{(1)}$ is the linear
+susceptibility; the analysis of the two fields below gives the $\chin{n}{m}$ in terms of the $\chi^{(n)}$.
 
 \paragraph*{Two fields.} In the pump-probe simulations a pump at the fixed frequency $\wP$ is added to the probe. The
 stationary polarization contains the combinations $\Omega_{nm} = n\omega+m\wP$ of the two frequencies, with $n$ and
@@ -774,7 +780,7 @@ including the harmonics of the pump, $(0,m)$, which do not depend on the probe a
 Now $P(t)$ is not periodic: two components at a distance $\Delta$ in frequency are separated only over a window longer
 than $2\pi/\Delta$, so the fit window, which starts after the dephasing time, must be several times $2\pi/\Delta_{\min}$,
 where $\Delta_{\min}$ is the minimum distance between the frequencies of the fit; two combinations with the same
-frequency cannot be separated. We define the mixing susceptibilities
+frequency cannot be separated. As for one field, Eq.~\eqref{eq:chi_n}, we define the mixing susceptibilities
 \begin{equation}
 \chin{n}{m}(\omega) = \frac{P(n\omega+m\wP)}{\Ep(\pm\omega)^{|n|}\,\EP(\pm\wP)^{|m|}} ,
 \label{eq:chi_nm}
@@ -783,24 +789,24 @@ with the signs of $n$ and $m$: the ratio between a component of $P$ and the prod
 produce it. They include the number of orderings of the frequencies~\cite{Boyd}, and for the terms linear in the probe,
 at the lowest order in the pump,
 \begin{align}
-\chin{1}{\pm1}(\omega) &= 2\,\chi^{(2)}(\omega\pm\wP;\omega,\pm\wP) , \nonumber\\
+\chin{1}{0}(\omega) &= \chi^{(1)}(\omega) + 6\,\chi^{(3)}(\omega;\omega,\wP,-\wP)\,|\EP(\wP)|^2 , \nonumber\\
 \chin{1}{\pm2}(\omega) &= 3\,\chi^{(3)}(\omega\pm2\wP;\omega,\pm\wP,\pm\wP) , \nonumber\\
-\chin{1}{0}(\omega) &= \chi^{(1)}(\omega) + 6\,\chi^{(3)}(\omega;\omega,\wP,-\wP)\,|\EP(\wP)|^2 .
+\chin{1}{\pm1}(\omega) &= 2\,\chi^{(2)}(\omega\pm\wP;\omega,\pm\wP) .
 \label{eq:keys}
 \end{align}
 
-\paragraph*{Third order susceptibilities.} From Eqs.~\eqref{eq:chi_mono} and~\eqref{eq:keys},
+\paragraph*{Third order susceptibilities.} The susceptibilities of Eqs.~\eqref{eq:chi_mono} are built from the quantities 
+extracted from the simulations. Using Eqs.~\eqref{eq:chi_n} and~\eqref{eq:keys} we have
 \begin{align}
-\chiz(\omega) &= \frac{\chin{1}{0}(\omega)-\chi^{(1)}(\omega)}{|\EP(\wP)|^2} , \nonumber\\
+\chiz(\omega) &= \frac{\chin{1}{0}(\omega)-\chi_{(1)}(\omega)}{|\EP(\wP)|^2} , \nonumber\\
 \chi^{(3)}_\pm(\omega) &= \chin{1}{\pm2}(\omega\mp2\wP) , \nonumber\\
 \chi^{(2)}_\pm(\omega) &= \chin{1}{\pm1}(\omega\mp\wP) ,
 \label{eq:chi_from_keys}
 \end{align}
-with $|\EP(\wP)|^2 = \EOP^2/4$. The key $(1,m)$ computed at the probe frequency $\omega-m\wP$ gives the response at
-the frequency $\omega$: when the step of the probe grid divides $\wP$, these frequencies are on the grid. $\chiz$ is the
-difference between the first harmonics of two simulations, with and without the pump, with the same probe and the same
-parameters. The pump must be weak enough that the terms of fifth order, proportional to $|\EP(\wP)|^4$ in
-$\chin{1}{0}$, are negligible: they would make $\chiz$ change with the pump intensity.
+with $|\EP(\wP)|^2 = \EOP^2/4$. $\chiz$ is the difference between the first harmonics of two simulations, with and
+without the pump, with the same probe and the same parameters, divided by the pump intensity. The pump must be weak
+enough that the terms of fifth order, proportional to $|\EP(\wP)|^4$ in $\chin{1}{0}$, are negligible: otherwise
+$\chiz$ would change with the pump intensity.
 
 % Removed (user, 2026-12-01): paragraph on the energy map of the Crank-Nicolson integrator,
 % E_eff = (2/dt) arctan(E dt/2), red shift 0.04 eV at the exciton with dt = 0.01 fs, corrected by taking chi(w_eff);
