@@ -121,8 +121,17 @@ def export_fringes():
     return notes.fringes_data()
 
 
+def export_kgrid_hsex():
+    """
+    k convergence at the HSEX level (Appendix B), kx8, kx12, kx16: chi_(1,+-1) (au) and 1 + 4 pi chi1 (CRANKNIC
+    correction) on the probe grid freqs, chi_0, chi_+, chi_- (CRANKNIC correction, au) on the output grid w, the
+    medians of |chi_(1,+-1)| in 10-20 and 11-17 eV, dk = 1/n (see notes.hsex_kgrid_data).
+    """
+    return notes.hsex_kgrid_data()
+
 EXPORTS = {'rt_setup': export_rt_setup, 'eq_hsex': export_eq_hsex, 'chi3_hsex': export_chi3_hsex,
-           'dchi_cuts': export_dchi_cuts, 'maps': export_maps, 'line_fit': export_line_fit, 'fringes': export_fringes}
+           'dchi_cuts': export_dchi_cuts, 'maps': export_maps, 'line_fit': export_line_fit, 'fringes': export_fringes,
+           'kgrid_hsex': export_kgrid_hsex}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Data of the figures of the article on LiF')

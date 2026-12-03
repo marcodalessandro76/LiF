@@ -315,18 +315,50 @@ def cranknic_correction(freqs, chi, dt=0.01):
 
 
 HSEX_CHI = 'nlenrange_7.85-20.250-nlensteps_128-bands_3-6-damp_0.6-cn-nltime_40'   # HSEX chi runs (CRANKNIC)
-_tr_hsex = []
+_tr_hsex = {}
 
 
-def chi_hsex():
-    # Transient_Response of the HARTREE+SEX chi (kx16, bands 3-6, damping 0.6 eV in the dynamics, CRANKNIC 0.01 fs,
-    # 128 probe frequencies 7.85-20.15 eV, pump 1e6 kW/cm^2), read once
-    if not _tr_hsex:
-        sine, pp = load_nl('hsex-pulse-E1_1e3-' + HSEX_CHI), load_nl('hsex-Pp-Ep_1e3-EP_1e6-PE_1.55-' + HSEX_CHI)
-        _tr_hsex.append(O.Transient_Response.from_Xn(O.Xn_frequency_mixing(pp, X_order=(1, 2), verbose=False),
-                                                     O.Xn_single_frequency(sine, X_order=3, verbose=False),
-                                                     centrosymmetric=True, verbose=False))
-    return _tr_hsex[0]
+def chi_hsex(grid='kx16', keys=False):
+    # Transient_Response of the HARTREE+SEX chi (bands 3-6, damping 0.6 eV in the dynamics, CRANKNIC 0.01 fs, 128 probe
+    # frequencies 7.85-20.15 eV, pump 1e6 kW/cm^2) on the k grid `grid` (kx16 for all the comparisons; kx8 and kx12 for
+    # the k convergence, collisions computed on each grid), read once. With keys=True it returns also the mixing keys
+    # (compute_Xn of the P&p run, chi_(1,+-1) included) and chi1 of the sine run on the probe grid, with no correction
+    if grid not in _tr_hsex:
+        folder = os.path.join(NL_CHI, GRIDS[grid])
+        sine, pp = [P.YamboNLDBParser(os.path.join(folder, name + HSEX_CHI, 'ndb.Nonlinear'), verbose=False)
+                    for name in ['hsex-pulse-E1_1e3-', 'hsex-Pp-Ep_1e3-EP_1e6-PE_1.55-']]
+        fm, sf = O.Xn_frequency_mixing(pp, X_order=(1, 2), verbose=False), O.Xn_single_frequency(sine, X_order=3, verbose=False)
+        _tr_hsex[grid] = (O.Transient_Response.from_Xn(fm, sf, centrosymmetric=True, verbose=False),
+                          fm.compute_Xn()[0], sf.compute_Xn()[0][1])
+    return _tr_hsex[grid] if keys else _tr_hsex[grid][0]
+
+
+def hsex_kgrid_data(erange=(10, 20), window=(11, 17)):
+    """
+    k convergence at the HSEX level (Appendix B of the article; section "k convergence at the HSEX level" of
+    NL-Chi_Analysis.ipynb), kx8, kx12, kx16. On the probe grid freqs (eV): the spurious second order keys chi_(1,+-1)
+    (au, no correction: only their modulus is used), chi1 and the third order term chi_(1,0) - chi1 of the P&p run, and
+    1 + 4 pi chi1 with the CRANKNIC correction; on the output grid w of the transient response: chi_0, chi_+, chi_-
+    (CRANKNIC correction, au). Also the pump amplitude E0P of the chi runs (au), the medians of |chi_(1,+-1)| in erange
+    and window and the grid spacings dk = 1/n (n = 8, 12, 16).
+    """
+    res = {}
+    for g in GRIDS:
+        tr, mix, chi1 = chi_hsex(g, keys=True)
+        f, w, comp = tr.freqs, tr.w, tr.components()
+        res.update({g + '_chi_11': mix[(1, 1)], g + '_chi_1m1': mix[(1, -1)], g + '_chi1': chi1,
+                    g + '_chi3_10': mix[(1, 0)] - chi1, g + '_eps': 1 + 4 * np.pi * cranknic_correction(f, chi1),
+                    g + '_chi_0': cranknic_correction(w, comp['chi_0']), g + '_chi_p': cranknic_correction(w, comp['chi_+']),
+                    g + '_chi_m': cranknic_correction(w, comp['chi_-']), g + '_E0P': tr.E0P})
+        for lab, (a, b) in [('', erange), ('_window', window)]:
+            s = (f >= a) & (f <= b)
+            res[g + '_med_11' + lab] = np.median(np.abs(mix[(1, 1)][s]))
+            res[g + '_med_1m1' + lab] = np.median(np.abs(mix[(1, -1)][s]))
+        print('hsex_kgrid: %s |chi_(1,1)|, |chi_(1,-1)| medians in %g-%g eV %.3e %.3e, max of Im eps at the grid point %.3f eV' % (
+            g, *erange, res[g + '_med_11'], res[g + '_med_1m1'], f[np.argmax(res[g + '_eps'].imag)]), flush=True)
+    res.update(freqs=f, w=w, dk=np.array([1 / 8, 1 / 12, 1 / 16]), grids=np.array(list(GRIDS)), erange=np.array(erange),
+               window=np.array(window))
+    return res
 
 
 def fig_eq_hsex(out, erange=(8, 20)):
