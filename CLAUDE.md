@@ -695,6 +695,27 @@ and the same two runs.
 7. Commit and push the two notebooks from the cluster only with the user's go; in the meantime the laptop session does
    not edit them.
 
+Outcome (2026-12-02, CLI session on the cluster). Collisions with `yambo_nl -e -X s -v h+sex+cvonly` of Lumen `bug-fixes`
+(5ec7644; CVONLY must be on the command line, otherwise the regenerated input drops it: first kx8 run without it kept as
+`..._allpairs`), jobs 62776-62778, 1 node: kx8 1m16s, kx12 13m, kx16 1h06m (em1s dominates); headers as the kx16 one
+(CV only, bands 3-6, 339/59/59 RL, 3 x N_IBZ collisions). kx16 recomputed with Lumen (`coll-lumen-...`) vs D. Sangalli:
+max |difference| 2.6e-3 of the max, median relative 6e-4 (no code difference). chi runs (jobs 62814/62818 kx8 all12h
+1h44m/1h20m, 62815/62816 kx12 slownodes 4h27m/4h59m; BeeOND, NL_CPU 4.8): all clean (max|P| within 2% of the
+neighbours, |chi(1,0)-chi1|/|chi1| <= 4e-5); sysadmin note `~/tmp_claude/sysadmin_note_20261202.md`. Section "k
+convergence at the HSEX level" of `NL-Chi_Analysis.ipynb` (after the IP k convergence, with an Outcome cell), numbers
+kx8 / kx12 / kx16:
+- |chi_(1,+-1)| medians 10-20 eV: (1,1) 0.258/0.080/0.026 au, (1,-1) 0.401/0.109/0.039; ratios kx8/kx12 3.2-3.7
+  (p 2.9-3.2), kx12/kx16 2.8-3.1 (p 3.5-3.9); 11-17 eV 3.3-4.4 and 1.9-2.8 (p 3.0-3.7 and 2.3-3.5). As in IP.
+- R (quadratic/cubic, 1e6) 46/13/5.7 in 10-20 eV, 37/8.3/2.5 in 11-17 eV; I_eq 2.1e9/1.7e8/3.3e7 (10-20 eV),
+  1.4e9/6.9e7/6.2e6 kW/cm^2 (11-17 eV).
+- chi1: exciton 12.957/12.906/12.879 eV, height 2.300/2.346/2.359; Im eps rel. rms vs kx16 7.0% / 2.4%.
+- chi_0, chi_+, chi_- vs kx16 (11-17 eV, rel. rms / ratio of the maxima / shift near the exciton): kx12 0.14/0.97/-0.024,
+  0.14/1.01/-0.031, 0.44/0.93/-0.069 eV; kx8 0.40/0.89/-0.088, 0.57/1.24/-0.108, 0.74/1.16/-0.047 (chi_- differs
+  where it is small, above 13.5 eV).
+- 4 pi dchi (accumulated, 6e7, 5 delays) vs kx16: kx12 rms 0.11-0.17, maxima 0.95-0.99, shift -0.017..-0.030 eV; kx8
+  0.37-0.40, 0.88-0.92, -0.075..-0.097 eV. kx8 not adequate; kx12 -> kx16 mostly a rigid 0.02-0.03 eV shift following
+  the exciton.
+
 ## Cluster ismhpc
 - Reached from the laptop with `ssh -o BatchMode=yes -o ClearAllForwardings=yes ismhpc '...'` (host in
   `~/.ssh/config`, jump through `narro`; ClearAllForwardings avoids the LocalForward 4444 clash). CentOS 7 /
