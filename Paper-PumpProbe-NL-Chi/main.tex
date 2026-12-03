@@ -499,7 +499,8 @@ $e^{\mp2i\wP\tau}$, with the period $\pi/\wP = 1.33$~fs, half of the pump period
 even in the pump field: they form the AC part, which can be seen only with a probe shorter than the pump cycle.
 Fig.~\ref{fig:dcac_maps} shows the two parts of the map of Fig.~\ref{fig:maps}. The DC part gives the horizontal bands:
 the bleach at the exciton, the induced absorption above it and the weaker structures at 15 and 16~eV. The AC part
-gives the fringes, largest around the exciton and near 16~eV. The DC part is the main part of the signal: the maxima
+gives the fringes of the map, i.e.\ the oscillations with the delay at fixed probe energy, largest around the exciton
+and near 16~eV. The DC part is the main part of the signal: the maxima
 of the AC part are about five times smaller.
 
 \begin{figure*}[!t]
@@ -649,30 +650,40 @@ and changes the effective dipole of the line (its strength).}
 The terms with $\chi^{(3)}_\pm$ come from the interference between the direct absorption of the probe at $\omega$ and
 the processes in which a probe photon at $\omega-2\wP$ absorbs two pump photons ($\chip$), or a probe photon at
 $\omega+2\wP$ emits two of them ($\chim$). The relative phase of the two paths is the phase of the pump at the probe
-time, $\mp2\wP\tau$, which gives the fringes. From Eq.~\eqref{eq:dchi_probetime}, at each probe energy the AC part is
-an oscillation at $2\wP$ under the envelope $\fenv^2(\tau)$,
-\begin{align}
-\Delta\mathrm{Im}\,\varepsilon_{\mathrm{AC}}(\omega,\tau) &= \fenv^2(\tau)\,|a(\omega)|\cos[2\wP\tau+\arg a(\omega)] ,
-\nonumber\\
-a(\omega) &= -i\pi\EOP^2\,[\chip(\omega)^*-\chim(\omega)] .
-\label{eq:fringes}
-\end{align}
-The amplitude $|a|$ is that of the fringes at the pump maximum, and the phase fixes the delays of the crests,
-$\tau_k = (2\pi k-\arg a)/2\wP$: a phase that changes with $\omega$ tilts the fringes. With the accumulated envelope,
-used in the maps, the fringes move to slightly negative delays, but their amplitude and phase change by less than 9\%
-and 0.07~rad. Unlike the DC part, which in $\Delta$Im~$\varepsilon$ contains only Im~$\chiz$, the fringes depend on
-both the real and the imaginary parts of $\chi^{(3)}_\pm$.
+time, which gives the fringes. At each probe energy the AC part oscillates with the delay as $\cos(2\wP\tau+\arg a)$,
+under the envelope of the pump intensity. The right panels of Fig.~\ref{fig:dcac_maps} show the amplitude $|a|$ of
+this oscillation at the pump maximum, i.e.\ the strength of the fringes, and its phase $\arg a$, which fixes the delays
+of the crests: a phase that changes with $\omega$ tilts the fringes.
+% Removed (user, 2026-12-03): the formula of a(w) with the envelope at the probe time,
+% a = -i pi E0P^2 (chi_+^* - chi_-), and the effect of the accumulated envelope on |a| and arg a (< 9%, 0.07 rad).
 
-The right panels of Fig.~\ref{fig:dcac_maps} show $|a|$ and $\arg a$. Below 13.8~eV the fringes come mostly from
-$\chim$, about three times the contribution of $\chip$ at the exciton: both are resonant at $\omega = E_x$, and the
-amplitude has a maximum at 12.5~eV. Above, they come from $\chip$, which is resonant also when the probe photon at
-$\omega-2\wP$ reaches the exciton: a replica of the exciton at $E_x+2\wP = 16.0$~eV, near which the amplitude has a
-second maximum of the same size (the replica of $\chim$, at $E_x-2\wP = 9.8$~eV, is outside the window). Midway
-between the exciton and its replica, at 14.5~eV, the two contributions are in antiphase and partly cancel: the
-amplitude has a minimum and the phase changes rapidly. Since $\chip$ enters $a$ conjugated, across a resonance its phase turns in the direction opposite to that of
-$\chim$: the phase grows with $\omega$ where $\chim$ dominates and decreases where $\chip$ dominates, and the fringes
-are tilted in opposite directions, with the crests that move by about $-0.5$ and $+0.5$~fs per eV. As for the DC
-part, each feature of the AC part corresponds to a pole of the susceptibilities.
+The amplitude shows where the two processes are resonant. The probe acts first, since the pump is far below the gap,
+and the two pump photons convert the coherence it creates. In $\chim$ the probe photon at $\omega+2\wP$ is absorbed in
+the continuum and the pump brings the coherence down to $\omega$: the process is resonant when the final coherence is
+the exciton, at $\omega = E_x$. In $\chip$ the probe photon at $\omega-2\wP$ excites the exciton and the pump brings
+the coherence up into the continuum: the process is resonant at $\omega = E_x+2\wP = 16.0$~eV, a replica of the
+exciton. The two terms describe the same coupling between the exciton and the continuum at $E_x+2\wP$, through two pump
+photons, in the two directions. The fringes thus come from $\chim$ below 13.8~eV, with the maximum of the amplitude at
+12.5~eV, and from $\chip$ above, with a second maximum of the same size near the replica. $\chip$ is resonant also at
+$\omega = E_x$, but there its probe photon, at $E_x-2\wP = 9.8$~eV, falls in the gap, and its contribution is three
+times smaller than that of $\chim$. Midway between the exciton and its replica, at 14.5~eV, the two contributions are
+in antiphase and partly cancel: the amplitude has a minimum.
+
+The phase grows with $\omega$ where $\chim$ dominates and decreases where $\chip$ dominates. Its slope is a time,
+$t_d = \hbar\,|d\arg a/d\omega|$, the delay with which the polarization converted by the pump is emitted after the
+probe. On average it is 1.4~fs for $\chim$ and 1.7~fs for $\chip$, about 1~fs longer than the delay of the linear
+response, $\hbar/2\eta = 0.55$~fs: the conversion by the pump adds about 1~fs to the lifetime of the coherence created
+by the probe. The crests move by $t_d/2\hbar\wP$ per unit of probe energy, 0.45 and 0.54~fs per eV, in opposite
+directions in the two regions, since the phase of the pump enters with opposite signs when the pump photons are
+absorbed or emitted. The fringes thus form the fishbone pattern found in the dynamical Franz-Keldysh effect of free
+electron-hole pairs, in which the two branches have opposite tilts~\cite{Volkov2023}. There the tilt is fixed by the
+pump frequency in the perturbative regime, while here it depends also on the width of the exciton line: changing the
+smoothing of the RT spectra from 0.3 to 1~eV, the delays change from 2.0 to 0.9~fs ($\chim$) and from 1.9 to 1.3~fs
+($\chip$).
+% Numbers: fringes_data (|a|^2-weighted group delay of a in the two regions separated by the minimum of |a|: 1.41 and
+% 1.68 fs with the formula, 1.35 and 1.63 fs from the accumulated AC map; chi1 0.54 fs); smoothing test of 2026-12-03
+% (Outline.md, Sec. 4 notes; RT even part at 6e7, 41 delays): eta 0.3-1.0 eV, 2.00-0.87 and 1.93-1.27 fs, linear
+% response 1.11-0.35 fs = hbar/2eta. Origin of the extra ~1 fs: open (same order as pi/wP = 1.33 fs).
 
 % ====================================================================================================
 \section{Conclusions}

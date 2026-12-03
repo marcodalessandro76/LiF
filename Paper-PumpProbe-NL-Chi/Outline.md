@@ -172,6 +172,18 @@ are equal); tilt of the crests -0.49 fs/eV (chi_- region, 12.0-13.4 eV) and +0.5
 eV), opposite because chi_+ enters conjugated. Fig. dcac_maps has four panels (DC map, AC map, |a| with the chi_+
 and chi_- contributions, arg a; dotted lines E_x, E_x + wP, E_x + 2wP), from `fringes.npz`. No literature on 2wP
 oscillations / dynamical Franz-Keldysh yet (user's decision pending).
+2026-12-03, IV B to be revised (user: physical meaning of the AC part, with Sec. III of Volkov et al., PRB 107, 184304
+(2023), fishbone of the dynamical Franz-Keldysh effect). Analysis discussed with the user: chi_- resonant at E_x
+(exciton at the output, probe absorbed in the continuum at E_x + 2wP), chi_+ at E_x + 2wP (exciton at the input):
+the same exciton-continuum coupling by two pump photons, in the two directions; chi_+ small at E_x (its probe photon
+at 9.8 eV is in the gap). Slope of arg a = group delay t_d = mean emission time of the AC polarization after the probe
+(|a|^2-weighted), tilt of the crests = t_d/(2 hbar wP); opposite signs from absorbed/emitted pump photons. Test with
+the RT smoothing eta (script ~/tmp_claude/smoothing_test.py on ismhpc, 41 delays at 6e7, even part), eta 0.3/0.45/0.6/
+0.8/1.0 eV: t_d lower branch 2.00/1.60/1.32/1.06/0.87 fs, upper 1.93/1.74/1.61/1.44/1.27 fs, linear response
+1.11/0.72/0.54/0.42/0.35 (= hbar/2eta); tilt -0.64..-0.28 and +0.62..+0.41 fs/eV. chi formula at 0.6 eV: 1.35-1.41 and
+1.63-1.68 fs. So the tilt is NOT the Floquet limit of Volkov (pi hbar/(2 wP^2) = 0.425 fs/eV, independent of eta;
+close to ours at 0.6 eV only by coincidence), nor 3 hbar/2eta: t_d = hbar/2eta + about 1 fs (upper ~1.0 fs, lower
+0.9-0.5 fs), i.e. the AC polarization is emitted ~1 fs after the linear one. Origin of the extra ~1 fs: open.
 - Literature: "model + delta pump" (to be clarified by the user).
 - Proposals of Claude (to be discussed):
   - DC part first (98% of the map; it survives with a probe longer than the pump cycle), then the AC part (it needs a
