@@ -293,8 +293,53 @@ def fig_line_fit(data, out, erange=(11.5, 14.5)):
     plt.close(fig)
 
 
+def fig_kgrid_hsex(data, out, erange=(10, 20)):
+    """
+    Convergence with the k grid (HSEX, 8x8x8, 12x12x12, 16x16x16): top, modulus of the spurious second order key
+    chi_(1,1) vs the probe energy (log scale), inset: medians of |chi_(1,+-1)| in 10-20 eV vs n, with a guide ~ n^-3;
+    bottom, Im chi_0 on the output grid of the transient response.
+    """
+    d = load(data, 'kgrid_hsex')
+    f, w = d['freqs'], d['w']
+    s = (f >= erange[0]) & (f <= erange[1])
+    grids = [('kx8', 8, '#2ca02c', ':'), ('kx12', 12, C_ACC, '--'), ('kx16', 16, 'k', '-')]
+    fig, axes = plt.subplots(2, 1, figsize=(COLUMN, 3.9))
+    ax = axes[0]
+    for g, n, c, ls in grids:
+        ax.semilogy(f[s], np.abs(d[g + '_chi_11'][s]), color=c, ls=ls, lw=1.1, label=r'$%d\times%d\times%d$' % (n, n, n))
+    ax.set_xlim(*erange)
+    ax.set_ylim(1e-4, 2)                                             # room for the inset below the curves
+    ax.set_xlabel('probe energy (eV)')
+    ax.set_ylabel(r'$|\chi_{(1,1)}|$ (au)')
+    ins = ax.inset_axes([0.25, 0.1, 0.33, 0.3])                    # medians vs the number of points per direction
+    n = np.array([8, 12, 16])
+    for key, mk, lab in [('11', 'o', r'$(1,1)$'), ('1m1', 's', r'$(1,-1)$')]:
+        med = np.array([float(d[g + '_med_' + key]) for g, *_ in grids])
+        ins.loglog(n, med, mk, color='k', ms=2.5, mfc='k' if key == '11' else 'w', mew=0.6, label=lab)
+    nn = np.linspace(7, 18, 20)
+    ins.loglog(nn, float(d['kx12_med_11']) * (nn / 12)**-3, color='gray', lw=0.6, ls='--')
+    ins.set_xticks(n)
+    ins.set_xticklabels(['%d' % x for x in n])
+    ins.xaxis.set_minor_formatter(plt.NullFormatter())
+    ins.set_xlim(7, 18)
+    ins.tick_params(labelsize=5.5, pad=1.5)
+    ins.text(0.95, 0.92, r'$\propto n^{-3}$', transform=ins.transAxes, ha='right', va='top', fontsize=5.5, color='gray')
+    ax = axes[1]
+    for g, n, c, ls in grids:
+        ax.plot(w, d[g + '_chi_0'].imag / 1e2, color=c, ls=ls, lw=1.1)
+    ax.axhline(0, color='gray', lw=0.4)
+    ax.set_xlim(w[0], w[-1])
+    ax.set_xlabel('energy (eV)')
+    ax.set_ylabel(r'$\mathrm{Im}\,\chi^{(3)}_0$ ($10^2$ au)')
+    ax.minorticks_on()
+    fig.tight_layout(h_pad=0.8)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(0.55, 0.025), ncol=3)
+    fig.savefig(os.path.join(out, 'kgrid_hsex.pdf'))
+    plt.close(fig)
+
+
 FIGURES = {'envelope_weight': fig_envelope_weight, 'rt_setup': fig_rt_setup, 'eq_hsex': fig_eq_hsex, 'chi3_hsex': fig_chi3_hsex, 'dchi_cuts': fig_dchi_cuts,
-           'maps': fig_maps, 'dcac_maps': fig_dcac_maps, 'line_fit': fig_line_fit}
+           'maps': fig_maps, 'dcac_maps': fig_dcac_maps, 'line_fit': fig_line_fit, 'kgrid_hsex': fig_kgrid_hsex}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Figures of the article on LiF (from the data files)')

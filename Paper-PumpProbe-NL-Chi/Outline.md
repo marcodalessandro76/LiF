@@ -203,6 +203,15 @@ With the outlook: Delta R/R (the experimental observable), intensities beyond th
   (kept as a LaTeX comment); convergence with the k grid: PENDING, HSEX chi runs on kx8 and kx12
   (handoff of 2026-12-01 in CLAUDE.md; user's choice instead of the IP figure of the notes): figure |chi_(1,1)| on
   kx8/kx12/kx16, possibly chi_0.
+  2026-12-03: runs done (cluster session, numbers in CLAUDE.md), data `kgrid_hsex.npz` (`hsex_kgrid_data` of
+  Notes/make_figures.py). Fig. kgrid_hsex (column, `fig:kgrid`): top |chi_(1,1)| on the three grids (log scale,
+  10-20 eV) with an inset of the medians of |chi_(1,+-1)| vs n and a guide ~ n^-3; bottom Im chi_0 (10.95-17.05 eV).
+  Paragraph written (user's go): chi_(1,+-1) down by ~3 per refinement, medians ~ n^-3 (Berry phase discretization,
+  not negligible on 16^3); chi_0 12^3 -> 16^3 14% rel. rms in 11-17 eV, mostly a 0.02 eV red shift following the
+  exciton; 8^3 not adequate. Sec. III B (user): the spurious chi decrease as n^-3 (Appendix B); their contribution to
+  P is linear in E_P, the cubic one quadratic, so at the pump intensities of the third order regime it is not
+  negligible and it is removed (no "grids we can afford": compare the contributions to P, not chi2 with chi3).
+  Fig. kgrid_hsex: one legend for both panels, in a row below them.
 - (C. Correction of the integrator: now a paragraph of Appendix B.)
 
 ## Figures (provisional)

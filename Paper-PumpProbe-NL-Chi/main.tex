@@ -394,8 +394,11 @@ are not zero, and the RT response has a part odd in the pump field, as large as 
 $6\cdot10^7$~kW/cm$^2$. The $k$ grid contains $-\bm{k}$ for each $\bm{k}$, with the same energies and dipoles, and it
 does not break the inversion symmetry. The coupling with the field, however, is written in terms of the Berry phase of
 the occupied states, which is evaluated on the discrete $k$ grid, and this discretization of the Berry phase breaks the
-symmetry. The spurious terms converge to zero very slowly with the density of the $k$ grid, and they are not negligible
-on the grids we can afford. We remove them in both approaches: the second order terms are not included in the transient
+symmetry. The spurious susceptibilities decrease with the density of the $k$ grid, as $n^{-3}$ for an
+$n\times n\times n$ grid (Appendix~\ref{app:extraction}). Their contribution to the polarization, however, is linear
+in the pump field, while the third order one is quadratic, and at the pump intensities of the third order regime used
+here it is not negligible with respect to the cubic one. We remove them in both approaches: the second order terms are
+not included in the transient
 response from the susceptibilities, and each RT simulation is repeated with the pump reversed, so that the even part
 $[\deps(\EP)+\deps(-\EP)]/2$ gives the third order response.
 
@@ -608,7 +611,7 @@ are only phenomenological.
     \draw[->, blue, thick] (0.35,0) -- node[right] {$\omega$} (0.35,2.0);
     \draw[->, red, thick] (1.15,2.0) -- node[right] {$\wP$} (1.15,3.1);
     \draw[->, red, thick] (1.95,3.1) -- node[right] {$\wP$} (1.95,2.0);
-    \draw[->, blue, thick, dashed] (2.75,2.0) -- node[right] {$\omega$} (2.75,0);
+    \draw[->, blue, thick] (2.75,2.0) -- node[right] {$\omega$} (2.75,0);
     \node at (1.5,-0.45) {(a) double pole};
   \end{scope}
   % (b) simple pole: g -> x (probe, resonant), -> a' (pump, virtual), -> x' (pump, virtual: the energy reached is
@@ -623,12 +626,12 @@ are only phenomenological.
     \draw[->, blue, thick] (0.35,0) -- node[right] {$\omega$} (0.35,2.0);
     \draw[->, red, thick] (1.15,2.0) -- node[left] {$\wP$} (1.15,3.1);
     \draw[->, red, thick] (1.95,3.1) -- node[pos=0.25, right] {$\wP$} (1.95,2.0);
-    \draw[->, blue, thick, dashed] (2.75,2.0) -- node[right] {$\omega$} (2.75,0);
+    \draw[->, blue, thick] (2.75,2.0) -- node[right] {$\omega$} (2.75,0);
     \node at (1.5,-0.45) {(b) simple pole};
   \end{scope}
 \end{tikzpicture}
 \caption{Processes that give the DC change of the exciton line, in the representation of Ref.~\cite{Boyd}: the arrows
-are the photons in order of time (probe, blue; pump, red; radiation at $\omega$, dashed), and each intermediate level
+are the photons in order of time (probe and radiation at $\omega$, blue; pump, red), and each intermediate level
 is drawn at the energy reached by the photons and labelled by the state of the system, solid when it coincides with
 the energy of the state (a resonance) and dashed otherwise (a virtual level, reached with a small amplitude; the pump
 is far from the resonances, and the state $a'$ is virtual in both panels). (a) The probe reaches the exciton $x$ in
@@ -826,6 +829,17 @@ at the lowest order in the pump,
 \label{eq:keys}
 \end{align}
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{Figures/kgrid_hsex.pdf}
+\caption{Convergence with the $k$ grid of the susceptibilities extracted from the simulations with monochromatic
+fields (HSEX, damping 0.6~eV), on $n\times n\times n$ grids. Top: modulus of the spurious second order term
+$\chin{1}{1}$ as a function of the probe energy; inset: medians in 10-20~eV of $|\chin{1}{1}|$ (filled circles) and
+$|\chin{1}{-1}|$ (open squares) as functions of $n$, with a line $\propto n^{-3}$. Bottom: imaginary part of the third
+order susceptibility $\chiz$.}
+\label{fig:kgrid}
+\end{figure}
+
 \paragraph*{Third order susceptibilities.} The susceptibilities of Eqs.~\eqref{eq:chi_mono} are built from the quantities 
 extracted from the simulations. Using Eqs.~\eqref{eq:chi_n} and~\eqref{eq:keys} we have
 \begin{align}
@@ -843,10 +857,15 @@ $\chiz$ would change with the pump intensity.
 % E_eff = (2/dt) arctan(E dt/2), red shift 0.04 eV at the exciton with dt = 0.01 fs, corrected by taking chi(w_eff);
 % without the correction 1 + 4 pi chi1 differs from the RT spectrum by 4%, with it 0.5%; negligible for the RT (3 as).
 
-\paragraph*{Convergence with the $k$ grid.}
-% PENDING: HSEX chi runs on the kx8 and kx12 grids (handoff of 2026-12-01 in CLAUDE.md); figure of |chi_(1,1)| on
-% kx8/kx12/kx16 (decrease of the spurious key with the grid), possibly chi_0.
-
+\paragraph*{Convergence with the $k$ grid.} Fig.~\ref{fig:kgrid} compares the susceptibilities extracted on three
+grids, $n\times n\times n$ with $n = 8, 12, 16$, with the same parameters. The spurious second order term $\chin{1}{1}$
+decreases by a factor of about 3 at each refinement of the grid, and its median in 10-20~eV, like that of
+$\chin{1}{-1}$, decreases as $n^{-3}$: it is the error of the discretization of the Berry phase, which vanishes for
+dense grids (its contribution to the polarization and its removal are discussed in Sec.~\ref{sec:lif_odd}). The
+third order susceptibilities are instead close to convergence: from the $12\times12\times12$ to the
+$16\times16\times16$ grid, $\chiz$ changes by 14\% (relative rms in 11-17~eV), mostly by a red shift of 0.02~eV that
+follows the exciton, while the $8\times8\times8$ grid is not adequate.
+% Data: kgrid_hsex.npz (HSEX chi runs on kx8, kx12, kx16; numbers in CLAUDE.md, outcome of the handoff of 2026-12-01).
 
 \bibliography{biblio}
 
