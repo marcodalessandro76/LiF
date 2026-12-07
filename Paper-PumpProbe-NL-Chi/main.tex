@@ -647,10 +647,12 @@ and changes the effective dipole of the line (its strength).}
 \subsection{AC part: oscillations at $2\wP$}
 \label{sec:analysis_ac}
 
-The terms with $\chi^{(3)}_\pm$ come from the interference between the direct absorption of the probe at $\omega$ and
-the processes of Fig.~\ref{fig:ac_processes}, in which a probe photon at $\omega-2\wP$ absorbs two pump photons
-($\chip$), or a probe photon at $\omega+2\wP$ emits two of them ($\chim$). The relative phase of the two paths is the
-phase of the pump at the probe time, which gives the fringes. At each probe energy the AC part oscillates with the delay as $\cos(2\wP\tau+\arg a)$,
+Besides the response to the probe at $\omega$, the polarization at $\omega$ contains the response to the probe at
+$\omega\mp2\wP$, brought to $\omega$ by the absorption ($\chip$) or the emission ($\chim$) of two pump photons
+(Fig.~\ref{fig:ac_processes}). A short probe contains both frequencies with a fixed relative phase, so that this
+contribution is coherent with the probe at $\omega$. Their relative phase is that of the two pump photons at the probe
+time, $\mp2\wP\tau$, so that, depending on the delay, this contribution adds to or subtracts from the absorption: it
+gives the fringes. At each probe energy the AC part oscillates with the delay as $\cos(2\wP\tau+\arg a)$,
 under the envelope of the pump intensity. The right panels of Fig.~\ref{fig:dcac_maps} show the amplitude $|a|$ of
 this oscillation at the pump maximum, i.e.\ the strength of the fringes, and its phase $\arg a$, which fixes the delays
 of the crests: a phase that changes with $\omega$ tilts the fringes.
@@ -712,14 +714,13 @@ $\omega\simeq E_x+2\wP$. The two processes connect the same states in opposite d
 \label{fig:ac_processes}
 \end{figure}
 
-The phase grows with $\omega$ where $\chim$ dominates and decreases where $\chip$ dominates. Both terms are response
-functions: the polarization they describe is emitted after the probe, with a delay, and their phase grows with the
-frequency, as that of the linear response across the exciton line. In the oscillation with the delay, however, the
-phase of the pump enters with opposite signs in the two processes: the two pump photons are emitted in $\chim$ and
-absorbed in $\chip$ (Fig.~\ref{fig:ac_processes}). Referred to the same oscillation, $\cos(2\wP\tau+\arg a)$, $\chim$
-enters with its phase and $\chip$ with the opposite one, so that $\arg a$ grows with $\omega$ in the region of $\chim$
-and decreases in that of $\chip$. In each region the slope is nearly constant: the phase changes by about $2\pi$,
-linearly within 0.2~rad, between 11 and 13.4~eV and between 14.5 and 17~eV. The crests of the fringes are thus straight
+The phase grows with $\omega$ where $\chim$ dominates and decreases where $\chip$ dominates. The two terms carry the
+phase of the pump with opposite signs: the contribution of $\chim$ oscillates with the delay as
+$\cos(2\wP\tau+\arg\chim)$, that of $\chip$ as $\cos(2\wP\tau-\arg\chip)$, up to constant phases. The phase of $a$ thus
+follows that of $\chim$ and that of $\chip$, with the opposite sign, in the energy ranges where the two contributions
+dominate. Both phases grow with $\omega$ across the resonances, as that of $\chi^{(1)}$ across the exciton line, which
+gives the observed behavior. The phase changes almost linearly between 11 and 13.4~eV and between 14.5 and 17~eV. The
+crests of the fringes are thus straight
 lines in the plane of the delay and of the probe energy, tilted in opposite directions in the two regions: they form
 the fishbone pattern found in the dynamical Franz-Keldysh effect~\cite{Volkov2023}. There the tilt is fixed by the pump
 frequency in the perturbative regime and grows with the pump intensity beyond it. At the third order considered here

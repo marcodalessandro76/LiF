@@ -195,6 +195,11 @@ Volkov: tilt fixed by wP in the perturbative regime, grows with the intensity be
 independent of the intensity. Removed: t_d values and the comparison with hbar/2eta, the crest motion in fs/eV, the
 smoothing test (kept in LaTeX comments). Note: in Volkov the upper branch is the emission of two pump photons
 (opposite to here): no branch-by-branch comparison.
+Discussed and NOT written (user, 2026-12-07): phase growth of chi_+- vs chi1 (chi3_hsex.npz). chi1 0.5 pi in 11-14 eV
+(background keeps Re chi1 > 0), slope max 0.92 fs at 12.8 eV; chi_- 2.1 pi in 11-13.4 eV, 2.0 fs at 12.7 eV; chi_+
+1.9 pi in 14.5-17 eV, 1.9 fs at 15.8 eV: slopes ~2x (two resonant denominators, x and b, phases add). But over
+11-17 eV chi_- grows by 5.7 pi and chi_+ by 3.6 pi with nearly constant slope (not explained by two lines: many
+states b; same open point as the extra ~1 fs delay).
 - Literature: "model + delta pump" (to be clarified by the user).
 - Proposals of Claude (to be discussed):
   - DC part first (98% of the map; it survives with a probe longer than the pump cycle), then the AC part (it needs a
