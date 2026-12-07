@@ -184,6 +184,17 @@ the RT smoothing eta (script ~/tmp_claude/smoothing_test.py on ismhpc, 41 delays
 1.63-1.68 fs. So the tilt is NOT the Floquet limit of Volkov (pi hbar/(2 wP^2) = 0.425 fs/eV, independent of eta;
 close to ours at 0.6 eV only by coincidence), nor 3 hbar/2eta: t_d = hbar/2eta + about 1 fs (upper ~1.0 fs, lower
 0.9-0.5 fs), i.e. the AC polarization is emitted ~1 fs after the linear one. Origin of the extra ~1 fs: open.
+2026-12-07, IV B rewritten with the user: new Fig. ac_processes (one column, two diagrams in the style of Fig.
+processes: (a) chi_- at w ~ E_x, (b) chi_+ at w ~ E_x + 2wP; the upper level is "the excited states b at E_x + 2wP",
+NOT "the continuum": the user is not sure that there are no other excitons of the series just above E_x; shaded band
+gray!35). Resonances explained on the figure; "replica" = the exciton resonance at the input of chi_+ shifted by 2wP;
+the sentence on chi_+ at E_x (weak maximum, 3.35 times smaller) removed. Phase: sign explained by causality (phase of a
+response grows with w) + pump phase with opposite signs for emitted/absorbed photons (a ~ chi_+^* - chi_-); slope
+nearly constant in each region (+2.4 pi in 11-13.4 eV, -2.0 pi in 14.5-17 eV, linear within 0.2 rad) -> fishbone;
+Volkov: tilt fixed by wP in the perturbative regime, grows with the intensity beyond it; here third order, tilt
+independent of the intensity. Removed: t_d values and the comparison with hbar/2eta, the crest motion in fs/eV, the
+smoothing test (kept in LaTeX comments). Note: in Volkov the upper branch is the emission of two pump photons
+(opposite to here): no branch-by-branch comparison.
 - Literature: "model + delta pump" (to be clarified by the user).
 - Proposals of Claude (to be discussed):
   - DC part first (98% of the map; it survives with a probe longer than the pump cycle), then the AC part (it needs a
