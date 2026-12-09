@@ -1,0 +1,15 @@
+1) First line of Eq. chi0_double vs all the sequences with two resonant coherences (full model)
+   w = 12.00 eV   sequences -1.5198442942+5.0329314846j   Eq. -1.5198442942+5.0329314846j   rel. diff 1.7e-16
+   w = 12.90 eV   sequences 2.7513191843-15.5974764743j   Eq. 2.7513191843-15.5974764743j   rel. diff 3.8e-16
+   w = 13.60 eV   sequences 3.3414836755+1.5371807852j   Eq. 3.3414836755+1.5371807852j   rel. diff 1.8e-16
+   w = 14.50 eV   sequences 0.6995379623+0.4480565879j   Eq. 0.6995379623+0.4480565879j   rel. diff 4.2e-16
+2) Simple fraction identities, Eq. pf (random complex d, real Delta)
+   rel. errors 2.1e-16  1.7e-16
+   rel. errors 1.4e-16  2.1e-16
+   rel. errors 2.7e-16  6.9e-15
+3) Laurent coefficients of the full chi_0 at w_x = E_x - i gamma vs Eq. chi0_poles
+   double pole: numerical -9.1934199134+0.0000000000j   Eq. -9.1934199134
+   simple pole: numerical -35.952825-0.042902j
+      Eq. chi0_poles: weight term -34.086156 + mixing -0.185808 = -34.271964
+      rest (sequences not written: pump before the probe, ...) -1.680861-0.042902j (4.7% of the simple pole)
+   shares of the simple pole: weight 94.8%, mixing 0.5%
