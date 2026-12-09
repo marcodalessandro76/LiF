@@ -1,0 +1,9 @@
+1) chi_0 of bosonic excitons (3 excitons, damping 0.6 eV), max over 11-15 eV
+   no dipoles between excitons    max|chi_0| = 8.672e-16
+   interaction U = 0.2 eV         max|chi_0| = 2.901e-02
+   Pauli blocking 0.1             max|chi_0| = 1.502e-01
+   dipoles between excitons       max|chi_0| = 1.653e+01
+2) Pauli blocking 0.0: double pole numerical -9.19341991+0.00000000j  formula -9.19341991
+   simple pole numerical -35.952825-0.042902j   -C_x + one-resonance sequences -35.952825-0.042902j   (-C_x = -34.086156)
+2) Pauli blocking 0.15: double pole numerical -7.94093771+0.00000000j  formula -7.94093771
+   simple pole numerical -30.790658-0.037492j   -C_x + one-resonance sequences -30.790658-0.037492j   (-C_x = -29.170886)
