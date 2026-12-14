@@ -737,7 +737,8 @@ weak key (1,2) (5-15 au there, max 264 au at 12.6 eV) is jagged by +-20% (free o
 on the three grids and unchanged at the common frequencies. Keep the automatic window on the 128-frequency runs (the
 numbers already published do not change). The sine runs (`Xn_single_frequency`, X_order 3) need no change. The key
 (1,-2) of the new runs is not reliable at 6.203 and ~7.75 eV (pump harmonics), irrelevant: it enters only below 5 eV.
-To do on the laptop (then run on ismhpc as usual for `make_figures.py` / `export_data.py`):
+Plan (points 1-3 DONE on the cluster on 2026-12-14 at the user's request, see the Outcome below; the laptop session
+makes only the plots and the text):
 1. `Notes/make_figures.py`, `chi_hsex(grid, keys)`: read also the low runs (constant like `HSEX_CHI`, e.g.
    `HSEX_CHI_LOW = 'nlenrange_5.525-8.238-nlensteps_28-bands_3-6-damp_0.6-cn-nltime_40'`), compute chi1 (sine) and the
    keys (P&p, `Trange=[18.65, 40.]`) of both run pairs, join them dropping the 4 common frequencies (indices 24-27 of the
@@ -763,6 +764,40 @@ To do on the laptop (then run on ismhpc as usual for `make_figures.py` / `export
    decide with the user how to show it (e.g. a separate color scale or a zoom on 8.7-11 eV for the replica at ~9.8 eV).
    Note: the HSEX RT of D. Sangalli (bands 3-12, `Davide_data`, ypp `o-abs`, used only in the notes, Fig. maps_hsex)
    starts at 10.0 eV and has no polarization: it cannot go below 10 eV without new runs.
+
+Outcome (2026-12-14, CLI session on the cluster; user's request: analysis and data on the cluster, plots on the laptop,
+as for the other figures). `Notes/make_figures.py`:
+- `chi_hsex(grid, keys, low=True)`: joins the low runs (`HSEX_CHI_LOW`, fit window `HSEX_LOW_TRANGE = [18.65, 40.]`,
+  the `HSEX_LOW_COMMON = 4` common frequencies checked, max deviation 3-6e-9 of the max, and dropped) to the 128-frequency
+  runs: 152 probe frequencies 5.525-20.153 eV, output grid 8.625-17.053 eV (88 points); arrays constructor of
+  `Transient_Response` (centrosymmetric). `low=False` gives the old version exactly; it is used by `hsex_ac_data` and
+  `fig_dc_hsex` (RT of D. Sangalli from 10 eV, notes figures unchanged). Same on kx8/kx12 (`hsex_kgrid_data`).
+- `HSEX_WINDOW = (8.7, 17.)` (maps grid `Em`, 0.02 eV) and `HSEX_WINDOWS = [(11, 17), (8.7, 17), (8.7, 11)]` (the
+  printed measures of `hsex_dense_data` in each window). `fringes_data` prints the extrema of |a| on the whole grid.
+- Checks: chi_0, chi_+, chi_- and dchi (probe time) identical to the old ones on 10.95-17.05 eV; differences only at the
+  first point of the old grid (10.95 eV), where `cranknic_correction` (interpolation at w_eff < w) extrapolated before
+  (now it has the data below): up to 1.8e-2 of the max of chi_- at that point only; accumulated envelope (transform on
+  the longer probe grid) 1e-3 in 11-17 eV (5e-3 at the edges). All the printed numbers in 11-17 eV unchanged at the
+  printed precision (e.g. maps accumulated 0.04/1.00, tau > 1.5 0.09/1.10 (Delta eps) 0.09/1.09 (Im); AC 0.19/1.00; 2wP
+  |a| chi/RT 0.95-1.08, phase 0.085 rad; line fit E_x 12.859, Gamma 0.567 eV, dE 0.6, dGamma 2.3 meV).
+- New numbers, 8.7-11 eV (RT even part vs chi, Delta Im eps, rel. difference / ratio of the maxima chi/RT): accumulated
+  all 0.13/1.07, tau < -1.5 0.15/0.96, |tau| < 1.5 0.10/1.07, tau > 1.5 0.18/1.00; probe time 0.29/1.11 (0.35/0.84,
+  0.19/1.11, 0.44/1.13). There the AC part dominates (chi map: norm DC/full 0.44, AC/full 0.90, max|AC|/max|DC| 1.40):
+  2wP component where |a| > max/2 of the window (9.21-10.95 eV): |a| chi/RT 0.98-1.08 (median 1.05), phase within 0.089
+  rad; AC power centroid RT -0.87 fs, chi accumulated -0.55 fs. |a| has a maximum at 9.98 eV (0.221e-3; 0.827e-3 at
+  12.50 eV) = replica of the exciton in chi_- (E_x - 2wP = 9.79 eV), minimum at 11.34 eV. Signal: max|Delta Im eps| of
+  the maps 3.0e-4 below 11 eV vs 4.9e-3 in 11-17 eV (6%).
+- Data: `export_data.py` (unchanged) run to `~/tmp_claude/paper_data_ext` and copied to `Paper-PumpProbe-NL-Chi/Data`
+  (committed from the cluster this time). Extended: `chi3_hsex`, `dchi_cuts` (chi), `fringes`, `line_fit`, `maps`
+  (`w` 8.625-17.05, `Em` 8.7-17.0), `eq_hsex` and `kgrid_hsex` (`freqs` from 5.525 eV). The RT spectra are there in the
+  extended range: `maps['rt']` on `Em` 8.7-17 and `maps['rt_w']` on `w` (41 delays), `dchi_cuts['rt_even']` and
+  `eq_hsex['eps_rt']` on `E` 0-689 eV (unchanged files: RT side identical, `rt_setup.npz` not rewritten).
+- To do on the laptop (`Paper-PumpProbe-NL-Chi/make_figures.py`, plots only): `fig_dchi_cuts(erange=(11, 17))` ->
+  (8.7, 17); `fig_maps`/`fig_dcac_maps` follow `Em`, `fig_chi3_hsex` and the w axes follow `w[0]` (automatic): check the
+  color scales (signal below 11 eV ~6% of the maximum: decide with the user, e.g. a zoom or a separate scale on
+  8.7-11 eV for the replica at ~9.8 eV), the inset of `fig_kgrid_hsex` (`ins.set_xlim(7, 18)`), the vertical line at
+  E_x - 2wP; then the text (article, and the notes Secs. 3.4-3.5 if wanted: their figures are made on the cluster by
+  `Notes/make_figures.py`, still 11-17 eV in `fig_dchi_rt(level='hsex')`, `fig_chi3`).
 
 ## Cluster ismhpc
 - Reached from the laptop with `ssh -o BatchMode=yes -o ClearAllForwardings=yes ismhpc '...'` (host in

@@ -315,22 +315,53 @@ def cranknic_correction(freqs, chi, dt=0.01):
 
 
 HSEX_CHI = 'nlenrange_7.85-20.250-nlensteps_128-bands_3-6-damp_0.6-cn-nltime_40'   # HSEX chi runs (CRANKNIC)
+HSEX_CHI_LOW = 'nlenrange_5.525-8.238-nlensteps_28-bands_3-6-damp_0.6-cn-nltime_40'  # same, low probe frequencies
+HSEX_LOW_TRANGE = [18.65, 40.]      # fit window (fs) of the low runs: the automatic one of the 128-frequency runs
+HSEX_LOW_COMMON = 4                 # last 4 frequencies of the low runs (7.85-8.14 eV) = first 4 of the 128-frequency runs
 _tr_hsex = {}
 
 
-def chi_hsex(grid='kx16', keys=False):
-    # Transient_Response of the HARTREE+SEX chi (bands 3-6, damping 0.6 eV in the dynamics, CRANKNIC 0.01 fs, 128 probe
-    # frequencies 7.85-20.15 eV, pump 1e6 kW/cm^2) on the k grid `grid` (kx16 for all the comparisons; kx8 and kx12 for
-    # the k convergence, collisions computed on each grid), read once. With keys=True it returns also the mixing keys
-    # (compute_Xn of the P&p run, chi_(1,+-1) included) and chi1 of the sine run on the probe grid, with no correction
-    if grid not in _tr_hsex:
+def _hsex_runs(folder, name, Trange=None):
+    # mixing keys (P&p run) and chi1 (sine run) of a pair of HSEX chi runs, probe frequencies (eV), pump E0P (au) and wP (eV)
+    sine, pp = [P.YamboNLDBParser(os.path.join(folder, run + name, 'ndb.Nonlinear'), verbose=False)
+                for run in ['hsex-pulse-E1_1e3-', 'hsex-Pp-Ep_1e3-EP_1e6-PE_1.55-']]
+    kw = {} if Trange is None else dict(Trange=Trange)
+    fm = O.Xn_frequency_mixing(pp, X_order=(1, 2), verbose=False, **kw)
+    sf = O.Xn_single_frequency(sine, X_order=3, verbose=False)
+    if not np.allclose(fm.probe_freqs, sf.fields_freqs, rtol=1e-5, atol=0.):
+        raise ValueError('sine and P&p runs with different probe frequencies: %s' % name)
+    return (fm.probe_freqs * Const.HaToeV, fm.compute_Xn()[0], sf.compute_Xn()[0][1], fm.pump['amplitude'],
+            fm.pump_freq * Const.HaToeV)
+
+
+def chi_hsex(grid='kx16', keys=False, low=True):
+    # Transient_Response of the HARTREE+SEX chi (bands 3-6, damping 0.6 eV in the dynamics, CRANKNIC 0.01 fs, pump 1e6
+    # kW/cm^2) on the k grid `grid` (kx16 for all the comparisons; kx8 and kx12 for the k convergence, collisions computed
+    # on each grid), read once. Probe frequencies: the 128 of the runs 7.85-20.15 eV (automatic fit window) and, with
+    # low=True, the 24 below them of the low runs 5.525-7.75 eV (fit window HSEX_LOW_TRANGE; their 4 frequencies in common
+    # with the 128-frequency runs are a check of the join and are dropped): 152 frequencies 5.525-20.15 eV on the same
+    # lattice 7.85 + k wP/16, output grid of the transient response 8.625-17.05 eV (10.95-17.05 eV with low=False).
+    # With keys=True it returns also the mixing keys (chi_(1,+-1) included) and chi1 of the sine run on the probe grid,
+    # with no correction
+    if (grid, low) not in _tr_hsex:
         folder = os.path.join(NL_CHI, GRIDS[grid])
-        sine, pp = [P.YamboNLDBParser(os.path.join(folder, name + HSEX_CHI, 'ndb.Nonlinear'), verbose=False)
-                    for name in ['hsex-pulse-E1_1e3-', 'hsex-Pp-Ep_1e3-EP_1e6-PE_1.55-']]
-        fm, sf = O.Xn_frequency_mixing(pp, X_order=(1, 2), verbose=False), O.Xn_single_frequency(sine, X_order=3, verbose=False)
-        _tr_hsex[grid] = (O.Transient_Response.from_Xn(fm, sf, centrosymmetric=True, verbose=False),
-                          fm.compute_Xn()[0], sf.compute_Xn()[0][1])
-    return _tr_hsex[grid] if keys else _tr_hsex[grid][0]
+        f, mix, chi1, E0P, wP = _hsex_runs(folder, HSEX_CHI)
+        if low:
+            fl, mixl, chi1l, E0Pl, wPl = _hsex_runs(folder, HSEX_CHI_LOW, Trange=HSEX_LOW_TRANGE)
+            n = HSEX_LOW_COMMON
+            if not (np.allclose(fl[-n:], f[:n], rtol=1e-6, atol=0.) and np.isclose(E0Pl, E0P) and np.isclose(wPl, wP)):
+                raise ValueError('the low HSEX chi runs do not match the 128-frequency runs on %s' % grid)
+            dev = max([np.abs(chi1l[-n:] - chi1[:n]).max() / np.abs(chi1).max()] +
+                      [np.abs(mixl[k][-n:] - mix[k][:n]).max() / np.abs(mix[k]).max() for k in mix if k[0] == 1])
+            print('chi_hsex %s: low runs joined, max deviation at the %d common frequencies %.1e of the max' % (grid, n, dev),
+                  flush=True)
+            f = np.r_[fl[:-n], f]
+            chi1 = np.r_[chi1l[:-n], chi1]
+            mix = {k: np.r_[mixl[k][:-n], mix[k]] for k in mix if k in mixl}
+        tr = O.Transient_Response(f, chi1, {k: v for k, v in mix.items() if k[0] == 1}, E0P, wP, centrosymmetric=True,
+                                  verbose=False)
+        _tr_hsex[grid, low] = (tr, mix, chi1)
+    return _tr_hsex[grid, low] if keys else _tr_hsex[grid, low][0]
 
 
 def hsex_kgrid_data(erange=(10, 20), window=(11, 17)):
@@ -600,7 +631,7 @@ def hsex_ac_data():
         return _hsex_ac
     E, eps, taus_all = load_davide()
     taus = taus_all[1:]
-    tr = chi_hsex()
+    tr = chi_hsex(low=False)    # RT of D. Sangalli from 10 eV: 128-frequency chi only
     w = tr.w
     pump = load_nl(rt_id('3-6', 6e9, level='hsex'))                   # pump of the RT runs (our pump-only run)
     E0P, sigma, wP = pump.Efield2[0]['amplitude'], pump_center(pump)[1], pump.Efield2[0]['freq_range'][0] * Const.HaToeV
@@ -712,6 +743,8 @@ def ip_maps_data(out):
 
 
 T_PROBES_DENSE = np.round(np.arange(11.0, 21.0 + 1e-6, 0.25), 2)    # probe times of the dense delay grid (fs)
+HSEX_WINDOW = (8.7, 17.)      # energy window of the HSEX results of the article (eV; 11-17 eV before 2026-12-14)
+HSEX_WINDOWS = [(11., 17.), HSEX_WINDOW, (8.7, 11.)]    # windows of the printed measures
 _hsex_dense = {}
 
 
@@ -728,9 +761,9 @@ def hsex_dense_data():
     41 probe times 11-21 fs, tau = -4.91..+5.09 fs; section "Maps vs the delay: RT third order ..." of
     Dchi-neq_Analysis.ipynb): even part of the RT Delta eps and 4 pi dchi from the HSEX chi (CRANKNIC correction, pump of
     the RT runs) with the two envelope models, on the output grid w of the chi; Im Delta eps on a 0.02 eV grid in
-    11-17 eV for the maps (chi by cubic spline). Computed once. The printed measures are those of the article: relative
-    difference ||chi - RT|| / ||RT|| and ratio of the maxima chi/RT in 11-17 eV (the notebook divides by the chi and
-    gives RT/chi).
+    HSEX_WINDOW for the maps (chi by cubic spline). Computed once. The printed measures are those of the article: relative
+    difference ||chi - RT|| / ||RT|| and ratio of the maxima chi/RT in each window of HSEX_WINDOWS (the notebook divides
+    by the chi and gives RT/chi; 11-17 eV is the window of the article before 2026-12-14).
     """
     if _hsex_dense:
         return _hsex_dense
@@ -750,52 +783,54 @@ def hsex_dense_data():
                                  tr.wP, verbose=False)                # chi_0 term only (DC part)
     dc = {m: (4 * np.pi * cranknic_correction(w, tr_dc.dchi(taus, E0P, pump=m, sigma=sigma, wP=wP)[1])).imag
           for m in models}
-    Em = np.arange(11, 17 + 1e-9, 0.02)
+    Em = np.round(np.arange(HSEX_WINDOW[0], HSEX_WINDOW[1] + 1e-9, 0.02), 6)
     d = dict(taus=taus, w=w, rt=rt, chi=chi, ac=ac, dc=dc, Em=Em, E=E, even=even, t_P=t_P, sigma=sigma, wP=wP, E0P=E0P,
              dim_rt=np.array([np.interp(Em, E, y.imag) for y in even]),
              dim_chi={m: CubicSpline(w, chi[m].imag, axis=1)(Em) for m in models},
              dim_dc=CubicSpline(w, dc['accumulated'], axis=1)(Em), dim_ac=CubicSpline(w, ac['accumulated'], axis=1)(Em))
 
-    # printed numbers (11-17 eV on the output grid w)
-    s = (w >= 11) & (w <= 17)
-    wins = {'all': np.ones(len(taus), bool), 'tau < -1.5': taus < -1.5, '|tau| < 1.5': np.abs(taus) < 1.5,
-            'tau > 1.5': taus > 1.5}
-    rel = lambda y, ref, m: np.linalg.norm((y - ref)[m][:, s]) / np.linalg.norm(ref[m][:, s])
-    rmax = lambda y, ref, m: np.abs(y[m][:, s]).max() / np.abs(ref[m][:, s]).max()
-    print('hsex_dense: %d delays %.2f..%.2f fs, E0P %.4e au, sigma %.3f fs, wP %.3f eV, output grid %.2f-%.2f eV'
+    # printed numbers, on the output grid w, in each window of HSEX_WINDOWS
+    print('hsex_dense: %d delays %.2f..%.2f fs, E0P %.4e au, sigma %.3f fs, wP %.3f eV, output grid %.3f-%.3f eV'
           % (len(taus), taus[0], taus[-1], E0P, sigma, wP, w[0], w[-1]))
-    for lab, part in [('Delta eps (complex)', lambda x: x), ('Delta Im eps', np.imag)]:
-        print('maps, %s, chi vs RT even part: rel. difference (/RT) / ratio of the maxima chi/RT' % lab)
+    for lo, hi in HSEX_WINDOWS:
+        print('--- window %g-%g eV' % (lo, hi))
+        s = (w >= lo - 1e-9) & (w <= hi + 1e-9)
+        wins = {'all': np.ones(len(taus), bool), 'tau < -1.5': taus < -1.5, '|tau| < 1.5': np.abs(taus) < 1.5,
+                'tau > 1.5': taus > 1.5}
+        rel = lambda y, ref, m: np.linalg.norm((y - ref)[m][:, s]) / np.linalg.norm(ref[m][:, s])
+        rmax = lambda y, ref, m: np.abs(y[m][:, s]).max() / np.abs(ref[m][:, s]).max()
+        for lab, part in [('Delta eps (complex)', lambda x: x), ('Delta Im eps', np.imag)]:
+            print('maps, %s, chi vs RT even part: rel. difference (/RT) / ratio of the maxima chi/RT' % lab)
+            for m in models:
+                print('  %-11s ' % m + ' | '.join('%s %.2f / %.2f' % (k, rel(part(chi[m]), part(rt), mm),
+                                                                    rmax(part(chi[m]), part(rt), mm)) for k, mm in wins.items()))
         for m in models:
-            print('  %-11s ' % m + ' | '.join('%s %.2f / %.2f' % (k, rel(part(chi[m]), part(rt), mm),
-                                                                rmax(part(chi[m]), part(rt), mm)) for k, mm in wins.items()))
-    for m in models:
-        per = [(rel(chi[m], rt, np.arange(len(taus)) == i), rmax(chi[m], rt, np.arange(len(taus)) == i))
-               for i in range(len(taus))]
-        print('per delay (%s), rel. difference / ratio of the maxima: ' % m + ', '.join(
-              '%+.2f %.2f/%.2f' % (t, a, b) for t, (a, b) in zip(taus, per)))
-    # oscillating (AC) part: high-pass in the delay of the RT even part vs the same filter on the chi AC part
-    hp_rt = highpass(rt.imag, taus)
-    hp_ac = {m: highpass(ac[m], taus) for m in models}
-    a_rt, a_hp = demod_2wp(hp_rt, taus, sigma, wP), {m: demod_2wp(hp_ac[m], taus, sigma, wP) for m in models}
-    a_ac = demod_2wp(ac['accumulated'], taus, sigma, wP)
-    big = np.abs(a_ac) > 0.5 * np.abs(a_ac).max()
-    cent = lambda y: (taus[:, None] * y[:, s]**2).sum() / (y[:, s]**2).sum()
-    for m in models:
-        print('AC part (%s): RT high-pass vs chi AC high-pass, rel. difference (/RT) / ratio of the norms chi/RT: '
-              % m + ' | '.join('%s %.2f / %.2f' % (k, rel(hp_ac[m], hp_rt, mm), np.linalg.norm(hp_ac[m][mm][:, s])
-                                                  / np.linalg.norm(hp_rt[mm][:, s])) for k, mm in wins.items()))
-    print('AC power vs the delay, centroid: RT %+.2f fs, ' % cent(hp_rt) + ', '.join('chi %s %+.2f fs' % (m, cent(hp_ac[m]))
-                                                                              for m in models))
-    full = chi['accumulated'].imag[:, s]
-    print('DC and AC parts of the chi map (accumulated, Delta Im eps, 11-17 eV): norm DC/full %.3f, AC/full %.3f, '
-          'max|AC|/max|DC| %.3f' % (np.linalg.norm(dc['accumulated'][:, s]) / np.linalg.norm(full),
-                                    np.linalg.norm(ac['accumulated'][:, s]) / np.linalg.norm(full),
-                                    np.abs(ac['accumulated'][:, s]).max() / np.abs(dc['accumulated'][:, s]).max()))
-    print('2wP component where |a_chi| > max/2 (%.2f-%.2f eV): |a| chi/RT (same filter) %.2f-%.2f (median %.2f), '
-          'max |arg a RT - arg a chi| %.3f rad' % (w[big].min(), w[big].max(), np.abs(a_hp['accumulated'] / a_rt)[big].min(),
-          np.abs(a_hp['accumulated'] / a_rt)[big].max(), np.median(np.abs(a_hp['accumulated'] / a_rt)[big]),
-          np.abs(np.angle(a_rt / a_ac))[big].max()))
+            per = [(rel(chi[m], rt, np.arange(len(taus)) == i), rmax(chi[m], rt, np.arange(len(taus)) == i))
+                   for i in range(len(taus))]
+            print('per delay (%s), rel. difference / ratio of the maxima: ' % m + ', '.join(
+                  '%+.2f %.2f/%.2f' % (t, a, b) for t, (a, b) in zip(taus, per)))
+        # oscillating (AC) part: high-pass in the delay of the RT even part vs the same filter on the chi AC part
+        hp_rt = highpass(rt.imag, taus)
+        hp_ac = {m: highpass(ac[m], taus) for m in models}
+        a_rt, a_hp = demod_2wp(hp_rt, taus, sigma, wP), {m: demod_2wp(hp_ac[m], taus, sigma, wP) for m in models}
+        a_ac = demod_2wp(ac['accumulated'], taus, sigma, wP)
+        big = s & (np.abs(a_ac) > 0.5 * np.abs(a_ac[s]).max())
+        cent = lambda y: (taus[:, None] * y[:, s]**2).sum() / (y[:, s]**2).sum()
+        for m in models:
+            print('AC part (%s): RT high-pass vs chi AC high-pass, rel. difference (/RT) / ratio of the norms chi/RT: '
+                  % m + ' | '.join('%s %.2f / %.2f' % (k, rel(hp_ac[m], hp_rt, mm), np.linalg.norm(hp_ac[m][mm][:, s])
+                                                      / np.linalg.norm(hp_rt[mm][:, s])) for k, mm in wins.items()))
+        print('AC power vs the delay, centroid: RT %+.2f fs, ' % cent(hp_rt) + ', '.join('chi %s %+.2f fs' % (m, cent(hp_ac[m]))
+                                                                                  for m in models))
+        full = chi['accumulated'].imag[:, s]
+        print('DC and AC parts of the chi map (accumulated, Delta Im eps): norm DC/full %.3f, AC/full %.3f, '
+              'max|AC|/max|DC| %.3f' % (np.linalg.norm(dc['accumulated'][:, s]) / np.linalg.norm(full),
+                                        np.linalg.norm(ac['accumulated'][:, s]) / np.linalg.norm(full),
+                                        np.abs(ac['accumulated'][:, s]).max() / np.abs(dc['accumulated'][:, s]).max()))
+        print('2wP component where |a_chi| > max/2 (%.2f-%.2f eV): |a| chi/RT (same filter) %.2f-%.2f (median %.2f), '
+              'max |arg a RT - arg a chi| %.3f rad' % (w[big].min(), w[big].max(), np.abs(a_hp['accumulated'] / a_rt)[big].min(),
+              np.abs(a_hp['accumulated'] / a_rt)[big].max(), np.median(np.abs(a_hp['accumulated'] / a_rt)[big]),
+              np.abs(np.angle(a_rt / a_ac))[big].max()))
     _hsex_dense.update(d)
     return _hsex_dense
 
@@ -826,8 +861,8 @@ def fringes_data(big=0.5):
     for m, af in a_fit.items():
         r = np.abs(af / a)
         print('  fit of the chi AC map (%s) vs the formula: |a| ratio %.3f-%.3f, max |phase difference| %.3f rad '
-              '(all 11-17 eV: %.3f-%.3f, %.3f rad)' % (m, r[s].min(), r[s].max(), np.abs(np.angle(af / a))[s].max(),
-                                                       r.min(), r.max(), np.abs(np.angle(af / a)).max()))
+              '(whole output grid %.2f-%.2f eV: %.3f-%.3f, %.3f rad)' % (m, r[s].min(), r[s].max(),
+              np.abs(np.angle(af / a))[s].max(), w[0], w[-1], r.min(), r.max(), np.abs(np.angle(af / a)).max()))
     loc = lambda y, sign: [i for i in range(1, len(y) - 1) if sign * (y[i] - y[i - 1]) > 0 and sign * (y[i + 1] - y[i]) < 0]
     A = np.abs(a)
     print('  |a| (1e-3): maxima %s; minima %s' % (', '.join('%.2f eV %.3f' % (w[i], 1e3 * A[i]) for i in loc(A, 1)),
@@ -911,7 +946,7 @@ def fig_dc_hsex(out):
     shape of chi1: chi_0 ~ A chi1 + B dchi1/dw, B = -dE + i dGamma (shift and broadening per E0P^2/4).
     """
     d = hsex_ac_data()
-    tr = chi_hsex()
+    tr = chi_hsex(low=False)
     w, taus = d['w'], d['taus']
     pump = load_nl(rt_id('3-6', 6e9, level='hsex'))
     E0P = pump.Efield2[0]['amplitude']
