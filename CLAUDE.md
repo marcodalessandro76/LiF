@@ -716,6 +716,54 @@ kx8 / kx12 / kx16:
   0.37-0.40, 0.88-0.92, -0.075..-0.097 eV. kx8 not adequate; kx12 -> kx16 mostly a rigid 0.02-0.03 eV shift following
   the exciton.
 
+### Handoff (2026-12-14): HSEX chi at low probe frequencies, transient window from 8.6 eV (for the laptop session)
+Goal (user, 2026-12-14): show the RT and chi results from ~8.7 eV instead of 11 eV, to see the replica of the exciton in
+chi_- at E_x - 2wP ~ 9.8 eV. chi_-(w) = chi_(1,-2)(w+2wP) and chi_0(w) were already in the 128-frequency runs
+(7.85-20.153 eV); only chi_+(w) = chi_(1,2)(w-2wP) needed probe frequencies below 7.85 eV.
+DONE on the cluster (section "HSEX chi at low probe frequencies" at the end of `NL_Chi/YamboNL_Analysis.ipynb`, dataset
+`study_hsex_chi_low`, with an Outcome cell; `build_nl_hsex_input`/`nl_hsex_id` have a new argument `start`, default
+7.85, old ids unchanged): sine and P&p (pump 1e6) HSEX CRANKNIC runs on kx16, kx12, kx8 with 28 probe frequencies
+5.525-8.141 eV on the same lattice 7.85 + k wP/16 (24 new, the 4 at 7.85-8.141 eV in common with the 128-frequency
+runs). Inputs checked variable by variable against the 128-frequency runs: only `NLEnRange` (5.525-8.2375) and
+`NLEnSteps` (28) differ; same job script except the partition (`all12h`). Run folders, in each `kx{8,12,16}_nb100_NoTr_E100`:
+`hsex-pulse-E1_1e3-nlenrange_5.525-8.238-nlensteps_28-bands_3-6-damp_0.6-cn-nltime_40` and
+`hsex-Pp-Ep_1e3-EP_1e6-PE_1.55-nlenrange_5.525-8.238-nlensteps_28-bands_3-6-damp_0.6-cn-nltime_40`.
+All clean (no corrupted frequency; |chi_(1,0)-chi1|/|chi1| <= 1.3e-6); at the 4 common frequencies P(t) equals the
+128-frequency runs within 1e-12, chi1 and (1,0) within 1e-13, (1,+-2) within 3e-7.
+**Fit window (important):** on the 128-frequency runs the automatic window of `Xn_frequency_mixing` starts at 18.65 fs
+at every frequency; on the new runs, indices 0-19 (5.525-7.366 eV), it is cut at the dephasing time (13.2 fs) and the
+weak key (1,2) (5-15 au there, max 264 au at 12.6 eV) is jagged by +-20% (free oscillations still present). With
+`Xn_frequency_mixing(pp_low, X_order=(1,2), Trange=[18.65, 40.])` (= the window of the 128-frequency runs) it is smooth
+on the three grids and unchanged at the common frequencies. Keep the automatic window on the 128-frequency runs (the
+numbers already published do not change). The sine runs (`Xn_single_frequency`, X_order 3) need no change. The key
+(1,-2) of the new runs is not reliable at 6.203 and ~7.75 eV (pump harmonics), irrelevant: it enters only below 5 eV.
+To do on the laptop (then run on ismhpc as usual for `make_figures.py` / `export_data.py`):
+1. `Notes/make_figures.py`, `chi_hsex(grid, keys)`: read also the low runs (constant like `HSEX_CHI`, e.g.
+   `HSEX_CHI_LOW = 'nlenrange_5.525-8.238-nlensteps_28-bands_3-6-damp_0.6-cn-nltime_40'`), compute chi1 (sine) and the
+   keys (P&p, `Trange=[18.65, 40.]`) of both run pairs, join them dropping the 4 common frequencies (indices 24-27 of the
+   low runs), and build the arrays constructor `O.Transient_Response(freqs_eV, chi1, keys, E0P, wP, centrosymmetric=True)`
+   (MPPI `TransientResponse.py`; E0P and wP of the chi runs as `from_Xn` takes them; probe grid 152 frequencies
+   5.525-20.153 eV, output grid 8.625-17.05 eV). With keys=True return the joined keys and chi1. Check: in 10.95-17.05 eV
+   chi_0, chi_+, chi_- and dchi identical to the current version (same 128-frequency data, same window); the 4 common
+   frequencies are a check of the join.
+2. Windows of the HSEX figures and numbers (Notes Secs. 3.4-3.5 and the article): 11-17 eV -> ~8.7-17 eV for the chi
+   side. Appendix B (k convergence, `hsex_kgrid_data`): the same extension on kx8/kx12 (same `chi_hsex`).
+3. RT side: NO new RT runs are needed (checked on the cluster, 2026-12-14). The RT runs of the article (HSEX, kx16,
+   bands 3-6, pump 6e7 along +x and -x, the 41 probe times 11-21 fs of `T_PROBES_DENSE`, pump-only and probe-only
+   references) have a DELTA probe: there is no frequency range in their input, Delta eps is the Fourier transform of
+   P(t) (on disk, IO step 0.005 fs) and `rt_eps`/`rt_even` already return it on 0-689 eV (step 0.103 eV, smoothing
+   0.6 eV). Check: max|Im Delta eps| of the even part at tau -2.91/0.09/3.09 fs is 1.3e-4/2.9e-4/8.6e-5 in 8.6-11 eV
+   (4.2e-3/3.2e-3/4.8e-4 in 11-17 eV). So the extension is analysis only, with the same parameters and delays: in
+   `Notes/make_figures.py` the 11-17 eV window is hard-coded in `hsex_dense_data` (`Em = np.arange(11, 17...)`, the
+   printed measures `s = (w >= 11) & (w <= 17)`) and in the other HSEX data functions used by
+   `Paper-PumpProbe-NL-Chi/export_data.py` (`rt_setup`, `eq_hsex`, `chi3_hsex`, `dchi_cuts`, `maps`, `line_fit`,
+   `fringes`, `kgrid_hsex`): move them to ~8.7-17 eV (lower limit = 8.625 eV of the new chi output grid) together with
+   point 1, then run `export_data.py` on ismhpc as usual and redo the figures and the numbers of the text (Notes Secs.
+   3.4-3.5, article). The numbers in 11-17 eV must not change. The signal below 11 eV is small (~5-10% of the maximum):
+   decide with the user how to show it (e.g. a separate color scale or a zoom on 8.7-11 eV for the replica at ~9.8 eV).
+   Note: the HSEX RT of D. Sangalli (bands 3-12, `Davide_data`, ypp `o-abs`, used only in the notes, Fig. maps_hsex)
+   starts at 10.0 eV and has no polarization: it cannot go below 10 eV without new runs.
+
 ## Cluster ismhpc
 - Reached from the laptop with `ssh -o BatchMode=yes -o ClearAllForwardings=yes ismhpc '...'` (host in
   `~/.ssh/config`, jump through `narro`; ClearAllForwardings avoids the LocalForward 4444 clash). CentOS 7 /
@@ -957,6 +1005,9 @@ Next:
    yes/no: the statistics need them. Keep the wrong fragments (`_corrupted*`) and the job outputs as usual.
    Since 2026-10-23 the runs use the Lumen `bug-fixes` build (see "QuantumESPRESSO and Yambo"): say for every
    reported run which build ran it (the header of the report `r-*` says `Branch is master` or `Branch is bug-fixes`).
+   **CLOSED (user, 2026-12-14):** the six low-frequency HSEX chi runs of 2026-12-14 were clean, so the problem is
+   considered solved: no more notes for the sysadmin session. Keep checking every new yambo_nl run (max|P| vs the
+   neighbours, sine vs (1,0)) and tell the user only if a corruption appears again.
 4. Decide whether to move the old MPPI Analysis_Optics (LiF version) here.
 
 ## Outcome of the handoff (2026-10-10, CLI session on the cluster)
