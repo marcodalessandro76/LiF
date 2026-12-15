@@ -798,6 +798,12 @@ as for the other figures). `Notes/make_figures.py`:
   8.7-11 eV for the replica at ~9.8 eV), the inset of `fig_kgrid_hsex` (`ins.set_xlim(7, 18)`), the vertical line at
   E_x - 2wP; then the text (article, and the notes Secs. 3.4-3.5 if wanted: their figures are made on the cluster by
   `Notes/make_figures.py`, still 11-17 eV in `fig_dchi_rt(level='hsex')`, `fig_chi3`).
+DONE (2026-12-15, laptop session): article figures and text extended (Fig. chi3_hsex Re and Im, x10 below 11 eV only in
+the two maps of Fig. maps, right panel of Fig. maps = average over the delays; Fig. dcac_maps lines at E_x, E_x +- 2wP).
+Notes: `chi3_hsex`, `dchi_rt_hsex`, `dchi_rt_hsex_6e9` extended to 8.7-17 eV (`HSEX_WINDOW`; measures also in 8.7-17
+and 8.7-11 eV, those in 11-17 eV unchanged), text of Sec. 3.4 updated; Sec. 3.5 (RT 3-12 from 10 eV) stays 11-17 eV.
+New numbers in 8.7-11 eV: 6e7 accumulated rel. 0.03-0.16 / ratio 0.89-1.06, probe time 0.13-0.40; 6e9 chi vs RT rel.
+0.16-0.26 / ratio 0.95-1.17 (vs 1.26-1.58 in 11-17 eV: orders above the third weaker below the exciton).
 
 ## Cluster ismhpc
 - Reached from the laptop with `ssh -o BatchMode=yes -o ClearAllForwardings=yes ismhpc '...'` (host in

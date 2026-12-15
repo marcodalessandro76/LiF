@@ -442,10 +442,11 @@ def fig_chi3(out, level='ip'):
     lines = {}
     if level == 'hsex':
         # exciton: maximum of Im chi1 (corrected) on the output grid; dashed lines at the resonances of each term (E_x for
-        # chi_0, E_x + 2wP for chi_+; E_x - 2wP is below the window), dotted at E_x for chi_+-
+        # chi_0, E_x + 2wP for chi_+, E_x - 2wP for chi_-), dotted at E_x for chi_+-
         chi1 = correction(w, np.interp(w, tr.freqs, tr.chi1.real) + 1j * np.interp(w, tr.freqs, tr.chi1.imag))
         Ex = w[np.argmax(chi1.imag)]
-        lines = {'chi_0': [(Ex, '--')], 'chi_+': [(Ex, ':'), (Ex + 2 * tr.wP, '--')], 'chi_-': [(Ex, ':')]}
+        lines = {'chi_0': [(Ex, '--')], 'chi_+': [(Ex, ':'), (Ex + 2 * tr.wP, '--')],
+                 'chi_-': [(Ex, ':'), (Ex - 2 * tr.wP, '--')]}
         print('  exciton (maximum of Im chi1) %.2f eV, E_x + 2wP %.2f eV, E_x - 2wP %.2f eV' % (Ex, Ex + 2 * tr.wP,
                                                                                                Ex - 2 * tr.wP))
     fig, axes = plt.subplots(1, 3, figsize=(7, 2.4), sharex=True)
@@ -550,10 +551,12 @@ def fig_dchi_rt(out, pump_int=6e7, erange=(13.6, 21.3), name='dchi_rt', level='i
             print('dchi_rt: 4 pi chi1 (%s) vs eps_eq - 1 of the RT probe-only run: in 10-25 eV rel. rms %.3f, ratio of '
                   'the maxima %.3f; best shift of the edge (12-17.3 eV) %+.3f eV' % ((lab,) + compare(f, 4 * np.pi * c,
                   eq, (10, 25))[:2] + compare(f, 4 * np.pi * c, eq, (12, 17.3))[2:]))
-    print('%s: chi vs RT even part in %.1f-%.1f eV: rel. rms / ratio of the maxima / best shift (eV)' % ((name,) + erange))
-    for k, tau in enumerate(taus):
-        print('  tau %+.2f fs | ' % tau + ' | '.join('%s %.2f / %.2f / %+.2f' % ((m,) + compare(w, deps[m][k], rt[k],
-                                                                                              erange)) for m in deps))
+    for win in [erange] + (HSEX_WINDOWS[1:] if level == 'hsex' else []):
+        print('%s: chi vs RT even part in %.1f-%.1f eV: rel. rms / ratio of the maxima / best shift (eV)'
+              % ((name,) + tuple(win)))
+        for k, tau in enumerate(taus):
+            print('  tau %+.2f fs | ' % tau + ' | '.join('%s %.2f / %.2f / %+.2f' % ((m,) + compare(w, deps[m][k], rt[k],
+                                                                                                  win)) for m in deps))
     if third is not None:
         rt3 = [np.interp(w, E, y.real) + 1j * np.interp(w, E, y.imag) for y in third]
         print('%s: RT third order (6e7 x %d) vs RT %.0e and accumulated chi vs RT third order: rel. rms / ratio of '
@@ -576,7 +579,7 @@ def fig_dchi_rt(out, pump_int=6e7, erange=(13.6, 21.3), name='dchi_rt', level='i
             ax.text(0.02, 0.92, r'$\tau$ = %+.2f fs' % tau, transform=ax.transAxes, va='top', fontsize=8)
     for ax in axes[-1]:
         ax.set_xlabel('probe energy (eV)')
-        ax.set_xlim(*((11, 17) if level == 'hsex' else (13, 22)))
+        ax.set_xlim(*(HSEX_WINDOW if level == 'hsex' else (13, 22)))
     fig.tight_layout()
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(0.5, 0.005),
                ncol=len(models) + 1, frameon=False)

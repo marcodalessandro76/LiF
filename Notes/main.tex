@@ -779,8 +779,12 @@ bands, is not affected.
 The susceptibilities are extracted as in Sec.~\ref{sec:lif_chi}, with sine and pump-probe runs (pump 1.55~eV,
 $10^6$~kW/cm$^2$), with three differences:
 \begin{itemize}
-\item the probe frequencies are 128, from 7.85 to 20.15~eV with the step $\wP/16$, so that $\dchi$ is defined in
-10.95-17.05~eV, around the exciton; the comparison window is 11-17~eV;
+\item the probe frequencies are 152, from 5.53 to 20.15~eV with the step $\wP/16$, so that $\dchi$ is defined in
+8.63-17.05~eV, around the exciton and below it; the figures show 8.7-17~eV. The 24 frequencies below 7.85~eV, needed
+only by $\chip(\omega) = \chi_{(1,2)}(\omega-2\wP)$ below 11~eV, are separate runs; for them the harmonic fit starts at
+18.65~fs as for the other frequencies (the automatic choice would start at the dephasing time, 13.2~fs, and the weak
+key $\chi_{(1,2)}$, 5-15~au there, would keep $\pm20\%$ of free oscillations). At the 4 frequencies in common the two
+sets of runs give the same keys within $10^{-8}$ of their maximum;
 \item the whole width is in the dynamics, a damping of 0.6~eV, with no a posteriori broadening; the simulations last
 40~fs;
 \item the equations of motion are integrated with the Crank-Nicolson scheme (Hamiltonian at the middle of the step),
@@ -806,21 +810,23 @@ energy map removed, red, dashed). The IP spectrum of the RT simulations is shown
 \label{fig:eq_hsex}
 \end{figure}
 
-Fig.~\ref{fig:chi3_hsex} shows the imaginary part of the three third order terms with HSEX, in 10.95-17.05~eV and with
+Fig.~\ref{fig:chi3_hsex} shows the imaginary part of the three third order terms with HSEX, in 8.63-17.05~eV and with
 the energy map removed. Im~$\chiz$ has a minimum at the exciton, 12.8~eV ($-1.8\cdot10^3$~au), and a maximum just
 above it, at 13.4~eV ($1.3\cdot10^3$~au): they give the bleach and the induced absorption around the exciton in the
 transient spectra (Sec.~\ref{sec:lif_delay_maps}). Its extrema are four times larger than the IP ones
 (Fig.~\ref{fig:chi3_ip}), those of $\chi^{(3)}_\pm$ about twice ($\sim\pm2\cdot10^2$~au). Im~$\chim$ is largest around
 the exciton (12.3 and 13.2~eV), Im~$\chip$ in 15.4-16.3~eV, near the replica of the exciton at $E_x+2\hbar\wP$
-(Sec.~\ref{sec:lif_delay_2wp}).
+(Sec.~\ref{sec:lif_delay_2wp}). Im~$\chim$ has also a smaller maximum (about a third of the largest one) at the replica
+below the exciton, $E_x-2\hbar\wP = 9.8$~eV, where the probe photon at $\omega+2\wP$ is absorbed by the exciton. Below
+11~eV Im~$\chiz$ and Im~$\chip$ are small.
 
 \begin{figure}[h!]
 \centering
 \includegraphics[width=\textwidth]{Figures/chi3_hsex.jpeg}
 \caption{Imaginary part of the third order terms $\chiz$, $\chip$ and $\chim$ with HSEX (kx16, bands 3-6, pump
 $10^6$~kW/cm$^2$, damping 0.6~eV, energy map removed), in atomic units. Vertical lines: the exciton, $E_x = 12.89$~eV
-(dashed for $\chiz$, dotted for $\chi^{(3)}_\pm$), and $E_x+2\hbar\wP$ for $\chip$ (dashed); $E_x-2\hbar\wP$ is below the
-window.}
+(dashed for $\chiz$, dotted for $\chi^{(3)}_\pm$), $E_x+2\hbar\wP$ for $\chip$ and $E_x-2\hbar\wP$ for $\chim$
+(dashed).}
 \label{fig:chi3_hsex}
 \end{figure}
 
@@ -829,7 +835,9 @@ window.}
 
 As in IP, at $6\cdot10^7$~kW/cm$^2$ the spurious odd part of the RT response is comparable with the even one (ratio of
 the maxima 0.44-1.29 in 11-17~eV), while at $6\cdot10^9$~kW/cm$^2$ it is 4-9\% of it; the comparison is made with the
-even part, with the measures of Sec.~\ref{sec:lif_dchi_third} in 11-17~eV.
+even part, with the measures of Sec.~\ref{sec:lif_dchi_third} in 11-17~eV. The figures extend down to 8.7~eV, where
+the response is a few percent of the one around the exciton: the measures in 8.7-17~eV are those in 11-17~eV, and
+those in 8.7-11~eV are given separately.
 
 At $6\cdot10^7$~kW/cm$^2$ (Fig.~\ref{fig:dchi_rt_hsex}) the envelope at the probe time fails as in IP, even more: the
 ratio of the maxima is 0.59 at $\tau = -2.91$~fs, 0.94 at $-1.41$~fs, and 1.42, 2.22 and 3.56 at $+0.09$, $+1.59$ and
@@ -837,7 +845,8 @@ $+3.09$~fs (relative difference 0.11-1.58). With the accumulated envelope the $\
 response up to the pump maximum within 2-3\% (relative difference 0.02-0.03, ratio of the maxima 1.00-1.03, no shift);
 after the maximum they overestimate it, by 10\% at $+1.59$~fs and 21\% at $+3.09$~fs (relative difference 0.08 and
 0.16, shift $\le0.02$~eV). Without the correction of the energy map the relative difference would be 0.18-0.27, with
-a rigid shift of 0.05~eV. Up to the pump maximum the agreement is much better than in IP (relative difference
+a rigid shift of 0.05~eV. In 8.7-11~eV the accumulated envelope gives a relative difference of 0.03-0.16 (ratio of the
+maxima 0.89-1.06), the envelope at the probe time 0.13-0.40. Up to the pump maximum the agreement is much better than in IP (relative difference
 0.17-0.26 in 13.6-21.3~eV). Two differences may contribute: in 11-17~eV the response is dominated by a single
 excitonic line, close to the picture of transitions shifted by the pump behind the accumulated envelope, and the HSEX
 $\chi$ are more accurate (equilibrium within 0.5\%, against 4\% for the IP $\chi$, and the whole width in the
@@ -850,7 +859,8 @@ third order (relative difference 0.17 and 0.06 at $+1.59$ and $+3.09$~fs). The $
 (Fig.~\ref{fig:dchi_rt_hsex_6e9}) are therefore larger than the RT response by 26-58\% (ratio of the maxima
 1.26-1.58, relative difference 0.22-0.58) and lower in energy by 0.02-0.06~eV. The picture is the one of IP, with a
 somewhat larger reduction of the amplitude by the higher orders (26-36\% against 20-25\%) and a smaller shift
-(0.06-0.09 against 0.14~eV).
+(0.06-0.09 against 0.14~eV). Below the exciton the orders above the third are weaker: in 8.7-11~eV the $\chi$ are
+larger than the RT response by at most 17\% (ratio of the maxima 0.95-1.17, relative difference 0.16-0.26).
 
 \begin{figure}[h!]
 \centering
@@ -880,7 +890,8 @@ kernel and pump as the HSEX simulations of Sec.~\ref{sec:lif_hsex} ($6\cdot10^9$
 pump along $+x$ only: they give the total response, which contains the spurious odd part (4-9\% of the even one at this
 intensity, Sec.~\ref{sec:lif_hsex_dchi}), and the reference is the earliest delay, $-10.66$~fs. We compare them with
 the transient response from the HSEX $\chi$ of Sec.~\ref{sec:lif_hsex_chi} (bands 3-6, accumulated envelope, the same
-pump, delays and reference), for $\Delta$Im~$\varepsilon$ in 11-17~eV. The RT simulations are beyond the third order at
+pump, delays and reference), for $\Delta$Im~$\varepsilon$ in 11-17~eV (the spectra of these RT simulations start at
+10~eV, so the region below 11~eV of Sec.~\ref{sec:lif_hsex} is not shown). The RT simulations are beyond the third order at
 this intensity (Sec.~\ref{sec:lif_hsex_dchi}).
 
 \subsubsection{Maps vs the delay}
@@ -1014,8 +1025,8 @@ and the average of the AC part (Fig.~\ref{fig:ac_hsex}) is $6\cdot10^{-4}$ of th
 given by $\chiz$ alone. The average of the RT map is reproduced by the DC part with a relative difference of 0.15
 (ratio of the maxima 0.90). The terms $\chi^{(3)}_\pm$ have their structures at the resonances of the probe photon
 (vertical lines in Fig.~\ref{fig:chi3_hsex}): $\chip$ at the exciton and at $E_x+2\hbar\wP$, where the photon at
-$\omega-2\wP$ is absorbed by the exciton, and $\chim$ at the exciton (its replica at $E_x-2\hbar\wP = 9.8$~eV is below
-the window).
+$\omega-2\wP$ is absorbed by the exciton, and $\chim$ at the exciton and at $E_x-2\hbar\wP = 9.8$~eV, below the window
+of the maps.
 
 \begin{figure}[h!]
 \centering
