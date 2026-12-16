@@ -38,6 +38,7 @@ plt.rcParams.update({
 C_RT, C_ACC, C_PT, C_PROBE, C_PUMP = 'k', '#1f5fbf', '#d62728', '#1f5fbf', '#d62728'
 CMAP = 'RdBu_r'
 LAB_DIM = r'$\Delta\mathrm{Im}\,\varepsilon$ ($10^{-3}$)'
+ZOOM_E, ZOOM = 11.0, 10                     # maps of Fig. maps below ZOOM_E (eV) multiplied by ZOOM
 
 
 def load(data, name):
@@ -124,29 +125,37 @@ def fig_eq_hsex(data, out, erange=(8, 20)):
 
 def fig_chi3_hsex(data, out):
     """
-    Im chi_0, chi_+, chi_- with HSEX vs the frequency of the spectrum, with the exciton E_x and E_x + 2wP.
+    Re and Im chi_0, chi_+, chi_- with HSEX vs the frequency of the spectrum, with the exciton E_x and its replicas
+    E_x + 2wP (chi_+) and E_x - 2wP (chi_-).
     """
     d = load(data, 'chi3_hsex')
     w, Ex, wP = d['w'], float(d['Ex']), float(d['wP'])
     keys = [('chi_0', r'$\chi^{(3)}_0$', [(Ex, '--')]), ('chi_p', r'$\chi^{(3)}_+$', [(Ex, ':'), (Ex + 2 * wP, '--')]),
-            ('chi_m', r'$\chi^{(3)}_-$', [(Ex, ':')])]
+            ('chi_m', r'$\chi^{(3)}_-$', [(Ex, ':'), (Ex - 2 * wP, '--')])]
     fig, axes = plt.subplots(1, 3, figsize=(PAGE, 1.9), sharex=True)
     for ax, (key, lab, lines) in zip(axes, keys):
         for x, ls in lines:
             ax.axvline(x, color='gray', lw=0.6, ls=ls)
-        ax.plot(w, d[key].imag / 1e2, color=C_PT, lw=1)
+        ax.plot(w, d[key].real / 1e2, color=C_ACC, ls='--', lw=1, label='Re')
+        ax.plot(w, d[key].imag / 1e2, color=C_PT, lw=1, label='Im')
         ax.axhline(0, color='gray', lw=0.4)
         ax.text(0.05, 0.92, lab, transform=ax.transAxes, va='top', fontsize=9)
         ax.set_xlabel('energy (eV)')
         ax.set_xlim(w[0], w[-1])
         ax.minorticks_on()
-    axes[0].set_ylabel(r'$\mathrm{Im}\,\chi$ ($10^2$ au)')
+    axes[0].set_ylabel(r'$\chi$ ($10^2$ au)')
+    axes[2].legend(loc='upper right')
     fig.tight_layout(w_pad=0.8)
     fig.savefig(os.path.join(out, 'chi3_hsex.pdf'))
     plt.close(fig)
 
 
-def fig_dchi_cuts(data, out, erange=(11, 17)):
+def zoom(E, y):
+    # signal below ZOOM_E multiplied by ZOOM (small signal at the replica of the exciton in chi_-)
+    return y * np.where(E < ZOOM_E, ZOOM, 1.)
+
+
+def fig_dchi_cuts(data, out, erange=(8.7, 17)):
     """
     Im Delta eps at three delays: RT even part vs 4 pi dchi with the envelope at the probe time and accumulated.
     """
@@ -161,7 +170,7 @@ def fig_dchi_cuts(data, out, erange=(11, 17)):
         ax.plot(w, 1e3 * d['chi_accumulated'][k].imag, color=C_ACC, lw=1, label=r'from the $\chi$, accumulated envelope')
         ax.axhline(0, color='gray', lw=0.4)
         ax.set_ylabel(LAB_DIM)
-        ax.text(0.03, 0.9, r'$\tau = %+.2f$ fs' % taus[k], transform=ax.transAxes, va='top', fontsize=7.5)
+        ax.text(0.97, 0.9, r'$\tau = %+.2f$ fs' % taus[k], transform=ax.transAxes, va='top', ha='right', fontsize=7.5)
         ax.minorticks_on()
     axes[-1].set_xlabel('probe energy (eV)')
     axes[-1].set_xlim(*erange)
@@ -176,37 +185,40 @@ def map_panel(ax, taus, Em, y, v):
     return ax.pcolormesh(taus, Em, y.T, cmap=CMAP, norm=TwoSlopeNorm(0, -v, v), shading='gouraud', rasterized=True)
 
 
-def fig_maps(data, out, tau_cut=0.):
+def fig_maps(data, out):
     """
     Delta Im eps vs the delay and the probe energy: RT even part and chi with the accumulated envelope (same color
-    scale), and the two spectra at the delay nearest to tau_cut.
+    scale), and the two spectra averaged over the delays of the maps.
     """
     d = load(data, 'maps')
     taus, Em = d['taus'], d['Em']
     rt, chi = 1e3 * d['rt'], 1e3 * d['chi_accumulated']
-    i = np.argmin(np.abs(taus - tau_cut))
     v = max(np.abs(rt).max(), np.abs(chi).max())
+    rt_z, chi_z = zoom(Em, rt), zoom(Em, chi)                       # maps only: x ZOOM below ZOOM_E
     fig = plt.figure(figsize=(PAGE, 2.6))
     gs = fig.add_gridspec(1, 5, width_ratios=[2, 2, 0.08, 0.3, 1.2], wspace=0.08)
     axes = [fig.add_subplot(gs[0])]
     axes += [fig.add_subplot(gs[k], sharey=axes[0]) for k in [1, 4]]
-    for ax, y, t in zip(axes[:2], [rt, chi], ['RT (even part)', r'$\chi$, accumulated envelope']):
+    for ax, y, t in zip(axes[:2], [rt_z, chi_z], ['RT (even part)', r'$\chi$, accumulated envelope']):
         pc = map_panel(ax, taus, Em, y, v)
-        ax.axvline(taus[i], color='k', lw=0.6, ls='--')
         ax.set_xlabel(r'delay $\tau$ (fs)')
         ax.set_title(t)
     cb = fig.colorbar(pc, cax=fig.add_subplot(gs[2]))
     cb.ax.tick_params(direction='in')
     axes[0].set_ylabel('probe energy (eV)')
-    axes[2].plot(rt[i], Em, color=C_RT, lw=1.3, label='RT')
-    axes[2].plot(chi[i], Em, color=C_ACC, ls='--', lw=1, label=r'$\chi$')
+    axes[2].plot(rt.mean(axis=0), Em, color=C_RT, lw=1.3, label='RT')
+    axes[2].plot(chi.mean(axis=0), Em, color=C_ACC, ls='--', lw=1, label=r'$\chi$')
     axes[2].axvline(0, color='gray', lw=0.4)
     axes[2].set_xlabel(LAB_DIM)
-    axes[2].set_title(r'$\tau = %+.2f$ fs' % taus[i])
+    axes[2].set_title(r'average over $\tau$')
     axes[2].legend(loc='lower right')
     axes[2].minorticks_on()
     for ax in axes[1:]:
         ax.tick_params(labelleft=False)
+    for ax in axes[:2]:
+        ax.axhline(ZOOM_E, color='k', lw=0.5, ls=':')
+        ax.text(0.97, (ZOOM_E - 0.15 - Em[0]) / (Em[-1] - Em[0]), r'$\times%d$' % ZOOM, transform=ax.transAxes,
+                ha='right', va='top', fontsize=7)
     axes[0].set_ylim(Em[0], Em[-1])
     fig.savefig(os.path.join(out, 'maps.pdf'))
     plt.close(fig)
@@ -216,8 +228,8 @@ def fig_dcac_maps(data, out):
     """
     DC part (chi_0 term) and AC part (chi_+- terms) of the map of the chi with the accumulated envelope, each with its
     own color scale; amplitude |a| and phase arg a of the oscillation at 2wP of the AC part, a = -i pi E0P^2
-    (chi_+^* - chi_-) (data file `fringes`), with the contributions of chi_+ and chi_- to |a|. Horizontal lines: E_x,
-    E_x + wP, E_x + 2wP.
+    (chi_+^* - chi_-) (data file `fringes`), with the contributions of chi_+ and chi_- to |a|. Horizontal lines:
+    E_x and E_x +- 2wP.
     """
     d = load(data, 'maps')
     f = load(data, 'fringes')
@@ -244,13 +256,13 @@ def fig_dcac_maps(data, out):
     ax.set_xlim(0, 1.2)
     ax.set_xlabel(r'$|a|$ ($10^{-3}$)')
     ax.set_title('amplitude')
-    ax.legend(loc='center right', bbox_to_anchor=(1.02, 0.5), handlelength=1.2, borderaxespad=0.2, labelspacing=0.3)
+    ax.legend(loc='lower right', handlelength=1.2, borderaxespad=0.2, labelspacing=0.3)  # below 11 eV |a| is small
     ax = axes[3]
     ax.plot(np.unwrap(np.angle(a)) / np.pi, w, color='k', lw=1.2)
     ax.set_xlabel(r'$\arg a$ ($\pi$)')
     ax.set_title('phase')
     for ax in axes:
-        for e in [Ex, Ex + wP, Ex + 2 * wP]:
+        for e in [Ex - 2 * wP, Ex, Ex + 2 * wP]:
             ax.axhline(e, color='gray', lw=0.5, ls=':')
     for ax in axes[2:]:
         ax.minorticks_on()

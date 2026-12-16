@@ -371,8 +371,8 @@ fields (Appendix~\ref{app:extraction}), using the same computational scheme of t
 give $\chi^{(1)}(\omega)$; simulations with the same probe and a sine pump at $\wP = 1.55$~eV
 ($10^6$~kW/cm$^2$) give the components of the polarization at $\omega$ and $\omega\pm2\wP$, from which $\chiz(\omega)$
 (the change of the component at $\omega$, divided by $\EOP^2/4$) and $\chi^{(3)}_\pm(\omega\pm2\wP)$. The probe
-frequencies are 128, from 7.85 to 20.15~eV with a step of $\wP/16$, so that the shift $2\wP$ is an integer number of
-steps and the transient response is obtained in 10.95-17.05~eV. The width is introduced in the dynamics as a damping of
+frequencies are 152, from 5.53 to 20.15~eV with a step of $\wP/16$, so that the shift $2\wP$ is an integer number of
+steps and the transient response is obtained in 8.63-17.05~eV. The width is introduced in the dynamics as a damping of
 0.6~eV, equivalent to the smoothing of the RT spectra. The simulations last 40~fs and are integrated with the
 Crank-Nicolson scheme with a time step of 0.01~fs. We checked that the pump intensity of $10^6$~kW/cm$^2$ is in the
 third order regime: terms of higher order in the pump field would make the extracted susceptibilities depend on the
@@ -425,7 +425,8 @@ red, dashed). Dotted: RT spectrum with independent particles.}
 
 The third order susceptibilities are shown in Fig.~\ref{fig:chi3_hsex}. Im~$\chiz$ has a minimum at the exciton,
 12.8~eV, and a maximum just above it, at 13.4~eV. Instead Im~$\chip$ is largest around the energy $E_x+2\wP = 16.0$~eV 
-at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$.
+at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$, and similarly $\chim$ has a smaller
+maximum at $E_x-2\wP = 9.8$~eV.
 % Removed (user): in the transient response chi_0 follows the envelope of the pump intensity, chi_+- oscillate with the
 % delay as e^{-+2i wP tau} (period pi/wP = 1.33 fs), seen only with a probe shorter than the pump cycle: comment for
 % Sec. IV (DC and AC parts).
@@ -433,10 +434,10 @@ at which its probe argument $\omega-2\wP$ is resonant with the exciton $E_x$.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{Figures/chi3_hsex.pdf}
-\caption{Imaginary part of the third order susceptibilities $\chiz$, $\chip$ and $\chim$ of LiF with the HSEX kernel
-(damping 0.6~eV), as functions of the frequency $\omega$ of the transient
-response. Vertical lines: the exciton, $E_x = 12.89$~eV (dashed for $\chiz$, dotted for $\chi^{(3)}_\pm$), and
-$E_x+2\wP$ for $\chip$ (dashed).}
+\caption{Real (blue, dashed) and imaginary (red) parts of the third order susceptibilities $\chiz$, $\chip$ and
+$\chim$ of LiF with the HSEX kernel (damping 0.6~eV), as functions of the frequency $\omega$ of the transient
+response. Vertical lines: the exciton, $E_x = 12.89$~eV (dashed for $\chiz$, dotted for $\chi^{(3)}_\pm$), $E_x+2\wP$
+for $\chip$ and $E_x-2\wP$ for $\chim$ (dashed).}
 \label{fig:chi3_hsex}
 \end{figure*}
 
@@ -468,7 +469,7 @@ Fig.~\ref{fig:maps} shows $\Delta$Im~$\varepsilon$ as a function of the delay an
 duration of the pump. The map from the susceptibilities reproduces the RT one: the bleach at the exciton and the
 induced absorption above it, which follow the pump envelope, the structures at 15-16~eV, and the fringes with the
 period of half a pump cycle, with the same tilt in the delay-energy plane. The two maps can hardly be distinguished,
-and the spectra at the pump maximum (right panel) coincide: over all the delays the difference between the two maps is
+and so do their averages over the delays (right panel): over all the delays the difference between the two maps is
 about 4\% of the RT response, with no shift in energy. 
 % Numbers removed from the text (user, 2026-11-29), for Sec. IV or an appendix (11-17 eV, chi with the accumulated
 % envelope): relative difference (norm of the difference / norm of the RT map) 0.04, ratio of the maxima chi/RT 1.00,
@@ -481,7 +482,8 @@ about 4\% of the RT response, with no shift in energy.
 \centering
 \includegraphics[width=\textwidth]{Figures/maps.pdf}
 \caption{$\Delta$Im~$\varepsilon$, in units of $10^{-3}$, as a function of the delay and of the probe energy: third order RT response (even part) and transient response from the susceptibilities with the accumulated envelope,
-same color scale. Right: the two spectra at the delay of the dashed lines.}
+same color scale. Right: the two maps averaged over the delays. Below 11~eV (dotted lines) the maps are
+multiplied by 10.}
 \label{fig:maps}
 \end{figure*}
 
@@ -510,7 +512,7 @@ of the AC part are about five times smaller.
 Fig.~\ref{fig:maps}, $\Delta$Im~$\varepsilon$ from the susceptibilities with the accumulated envelope, as a function of
 the delay and of the probe energy, in units of $10^{-3}$ (note the different color scales). Right: amplitude $|a|$ and phase $\arg a$ of the
 oscillation at $2\wP$ of the AC part at the pump maximum, with the contributions of $\chip$ and $\chim$ to the
-amplitude (dashed). Dotted lines: $E_x$, $E_x+\wP$ and $E_x+2\wP$.}
+amplitude (dashed). Dotted lines: $E_x$ and $E_x\pm2\wP$.}
 \label{fig:dcac_maps}
 \end{figure*}
 
@@ -770,7 +772,9 @@ $x$ and the excited states $b$ at $E_x+2\wP$, through two pump photons, in oppos
 to the exciton, which radiates: the process is resonant at $\omega = E_x$. In $\chip$ (b) the probe excites the
 exciton and the pump brings the coherence up to the states $b$, which radiate: the process is resonant when the probe
 photon at $\omega-2\wP$ excites the exciton, at $\omega = E_x+2\wP = 16.0$~eV. The exciton thus appears in the AC part
-also shifted by $2\wP$, as a replica. The fringes come from $\chim$ below 13.8~eV, with the maximum of the amplitude at
+also shifted by $2\wP$, as a replica. In the same way $\chim$ gives a replica below the exciton, at
+$E_x-2\wP = 9.8$~eV, when its probe photon at $\omega+2\wP$ excites the exciton: the amplitude has there a maximum
+about four times smaller than at the exciton, since the radiation, in the gap, is not resonant. The fringes come from $\chim$ below 13.8~eV, with the maximum of the amplitude at
 12.5~eV, and from $\chip$ above, with a second maximum of the same size near the replica. Midway between the exciton
 and its replica, at 14.5~eV, the two contributions are in antiphase and partly cancel: the amplitude has a minimum.
 % Removed (user, 2026-12-07): chi_+ at w = E_x (probe photon at 9.8 eV in the gap), weak maximum of its contribution
