@@ -144,8 +144,8 @@ def fig_chi3_hsex(data, out):
         ax.set_xlim(w[0], w[-1])
         ax.minorticks_on()
     axes[0].set_ylabel(r'$\chi$ ($10^2$ au)')
-    axes[2].legend(loc='upper right')
-    fig.tight_layout(w_pad=0.8)
+    fig.tight_layout(w_pad=0.8, rect=(0, 0.08, 1, 1))
+    fig.legend(*axes[0].get_legend_handles_labels(), loc='lower center', bbox_to_anchor=(0.5, 0.0), ncol=2)
     fig.savefig(os.path.join(out, 'chi3_hsex.pdf'))
     plt.close(fig)
 
@@ -211,7 +211,7 @@ def fig_maps(data, out):
     axes[2].axvline(0, color='gray', lw=0.4)
     axes[2].set_xlabel(LAB_DIM)
     axes[2].set_title(r'average over $\tau$')
-    axes[2].legend(loc='lower right')
+    axes[2].legend(loc='lower left')
     axes[2].minorticks_on()
     for ax in axes[1:]:
         ax.tick_params(labelleft=False)

@@ -742,11 +742,13 @@ in the transient signal alone are only phenomenological.
   % Representation of Boyd (Fig. 3.2.3 of the 4th edition): arrows = photons in order of time; each intermediate level
   % is drawn at the energy reached by the photons and labelled by the state, solid if it coincides with the energy of
   % the state (resonance), dashed if not (virtual level).
-  % (a) double pole: g -> x (probe, resonant), -> a (pump, virtual), -> x (pump, resonant), -> g (radiation)
+  % (a) double pole: g -> x (probe, resonant), -> a (pump), -> x (pump, resonant), -> g (radiation). Shaded band: the
+  % states a around E_x + wP (in LiF the continuum above the exciton; user 2026-12-17).
   \begin{scope}
+    \fill[gray!35] (0,2.8) rectangle (3.0,3.4);
     \draw[thick] (0,0) -- (3.0,0) node[right] {$g$};
     \draw[thick] (0.1,2.0) -- (3.0,2.0) node[right] {$x$};
-    \draw[dashed] (0.9,3.1) -- (2.3,3.1) node[right] {$a$};
+    \draw[thick] (0,3.1) -- (3.0,3.1) node[right] {$a$};
     \draw[->, blue, thick] (0.35,0) -- node[right] {$\omega$} (0.35,2.0);
     \draw[->, red, thick] (1.15,2.0) -- node[right] {$\wP$} (1.15,3.1);
     \draw[->, red, thick] (1.95,3.1) -- node[right] {$\wP$} (1.95,2.0);
@@ -756,10 +758,11 @@ in the transient signal alone are only phenomenological.
   % (b) simple pole: g -> x (probe, resonant), -> a (pump, virtual), -> x' (pump, virtual: the energy reached is
   % again ~E_x, but the state is another exciton), -> g (radiation)
   \begin{scope}[xshift=4.2cm]
+    \fill[gray!35] (0,2.8) rectangle (3.0,3.4);
     \draw[thick] (0,0) -- (3.0,0) node[right] {$g$};
     \draw[thick] (0.1,2.0) -- (1.45,2.0);
     \node[left] at (0.1,2.0) {$x$};
-    \draw[dashed] (0.9,3.1) -- (2.3,3.1) node[right] {$a$};
+    \draw[thick] (0,3.1) -- (3.0,3.1) node[right] {$a$};
     \draw[thick] (1.7,2.55) -- (3.0,2.55) node[right] {$x'$};
     \draw[dashed] (1.7,2.0) -- (3.0,2.0) node[right] {\scriptsize non-resonant};
     \draw[->, blue, thick] (0.35,0) -- node[right] {$\omega$} (0.35,2.0);
@@ -772,11 +775,13 @@ in the transient signal alone are only phenomenological.
 \caption{Processes that give the DC change of the exciton line, in the representation of Ref.~\cite{Boyd}: the arrows
 are the photons in order of time (probe and radiation at $\omega$, blue; pump, red), and each intermediate level
 is drawn at the energy reached by the photons and labelled by the state of the system, solid when it coincides with
-the energy of the state (a resonance) and dashed otherwise (a virtual level, reached with a small amplitude; the pump
-is far from the resonances, and the intermediate exciton is virtual in both panels). (a) The probe reaches the exciton $x$ in
-resonance, the pump takes it virtually to another exciton $a$ and back to the same exciton: two resonances, a double pole at $E_x$
-(shift of the line) and, through the weight moved to the sidebands, a change of its strength; if $a$ is within
-$\approx\gamma$ of $E_x\mp\wP$ the transition is real and the line is broadened. (b) The pump takes the exciton through $a$ to a different exciton $x'$ (solid
+the energy of the state (a resonance) and dashed otherwise (a virtual level, reached with a small amplitude); the
+shaded band marks the states $a$ around $E_x+\wP$, in LiF in the continuum above the exciton. (a) The probe reaches the
+exciton $x$ in resonance, and one pump photon takes it to the states $a$ and the second one back to the same exciton:
+two resonances at the exciton, a double pole at $E_x$. The transitions to the states $a$ within $\approx\gamma$ of $E_x\mp\wP$ are
+real and broaden the line, those to the states $a$ far from it are virtual and shift it. Through the weight moved to
+the sidebands, the same sequences change the strength of the line.
+(b) The pump takes the exciton through $a$ to a different exciton $x'$ (solid
 line: its energy): the energy reached by the photons is again $\simeq E_x$ (dashed), not the energy of $x'$, so that
 $x'$ is reached off resonance and there is only one resonance, a simple pole at $E_x$. The pump mixes $x$ with $x'$
 and changes the effective dipole of the line (its strength).}
@@ -800,7 +805,8 @@ of the crests: a phase that changes with $\omega$ tilts the fringes.
 
 The amplitude shows where the two processes are resonant. In both the probe acts first, since the pump is far below
 the gap and only converts the coherence created by the probe. The two processes connect the same states, the exciton
-$x$ and the excited states $b$ at $E_x+2\wP$, through two pump photons, in opposite directions
+$x$ and the excited states $b$ at $E_x+2\wP$, through two pump photons and the states $a$ in between, in opposite
+directions
 (Fig.~\ref{fig:ac_processes}). In $\chim$ (a) the probe excites the states $b$ and the pump brings the coherence down
 to the exciton, which radiates: the process is resonant at $\omega = E_x$. In $\chip$ (b) the probe excites the
 exciton and the pump brings the coherence up to the states $b$, which radiate: the process is resonant when the probe
@@ -817,14 +823,16 @@ and its replica, at 14.5~eV, the two contributions are in antiphase and partly c
 \centering
 \begin{tikzpicture}[>=stealth, x=0.88cm, every node/.style={font=\footnotesize}]
   % Same representation as Fig. processes (Boyd): arrows = photons in order of time, solid levels = resonances,
-  % dashed = virtual level. Shaded band: the excited states b around E_x + 2 wP (other excitons or the continuum: not
+  % dashed = virtual level. Shaded bands: the states a of Fig. processes, one pump photon from the exciton, and the
+  % excited states b around E_x + 2 wP, two pump photons from the exciton (other excitons or the continuum: not
   % specified, user 2026-12-07).
   % (a) chi_- at w ~ E_x: probe at w + 2wP to the states b, two pump photons emitted, radiation from the exciton
   \begin{scope}
     \fill[gray!35] (0,3.3) rectangle (3.0,3.9);
+    \fill[gray!35] (0,2.55) rectangle (3.0,3.05);
     \draw[thick] (0,0) -- (3.0,0) node[right] {$g$};
     \draw[thick] (0,2.0) -- (3.0,2.0) node[right] {$x$};
-    \draw[dashed] (0.9,2.8) -- (2.3,2.8);
+    \draw[thick] (0,2.8) -- (3.0,2.8) node[right] {$a$};
     \draw[thick] (0,3.6) -- (3.0,3.6) node[right] {$b$};
     \draw[->, blue, thick] (0.35,0) -- node[pos=0.3, right] {$\omega+2\wP$} (0.35,3.6);
     \draw[->, red, thick] (1.15,3.6) -- node[right] {$\wP$} (1.15,2.8);
@@ -835,9 +843,10 @@ and its replica, at 14.5~eV, the two contributions are in antiphase and partly c
   % (b) chi_+ at w ~ E_x + 2wP: probe at w - 2wP to the exciton, two pump photons absorbed, radiation from the states b
   \begin{scope}[xshift=4.4cm]
     \fill[gray!35] (0,3.3) rectangle (3.0,3.9);
+    \fill[gray!35] (0,2.55) rectangle (3.0,3.05);
     \draw[thick] (0,0) -- (3.0,0) node[right] {$g$};
     \draw[thick] (0,2.0) -- (3.0,2.0) node[right] {$x$};
-    \draw[dashed] (0.9,2.8) -- (2.3,2.8);
+    \draw[thick] (0,2.8) -- (3.0,2.8) node[right] {$a$};
     \draw[thick] (0,3.6) -- (3.0,3.6) node[right] {$b$};
     \draw[->, blue, thick] (0.35,0) -- node[pos=0.5, right] {$\omega-2\wP$} (0.35,2.0);
     \draw[->, red, thick] (1.15,2.0) -- node[right] {$\wP$} (1.15,2.8);
@@ -847,8 +856,8 @@ and its replica, at 14.5~eV, the two contributions are in antiphase and partly c
   \end{scope}
 \end{tikzpicture}
 \caption{Processes that give the AC part, in the representation of Fig.~\ref{fig:processes} (probe and radiation at
-$\omega$, blue; pump, red; solid levels: resonances, dashed: virtual level). The shaded band marks the excited states
-$b$ at $E_x+2\wP$. (a) In $\chim$ the probe photon at $\omega+2\wP$ excites the states $b$, two pump photons bring the
+$\omega$, blue; pump, red; solid levels: resonances). The shaded bands mark the states $a$, reached from the exciton
+with one pump photon as in Fig.~\ref{fig:processes}, and the excited states $b$ at $E_x+2\wP$, reached with two. (a) In $\chim$ the probe photon at $\omega+2\wP$ excites the states $b$, two pump photons bring the
 coherence down to the exciton $x$, which radiates at $\omega\simeq E_x$. (b) In $\chip$ the probe photon at
 $\omega-2\wP$ excites the exciton, two pump photons bring the coherence up to the states $b$, which radiate at
 $\omega\simeq E_x+2\wP$. The two processes connect the same states in opposite directions.}
