@@ -280,7 +280,7 @@ LINE_TERMS = [('strength', r'$\delta S$ term', '#2ca02c', '-.'), ('shift', r'$\d
 
 def fig_line_fit(data, out, erange=(11.5, 14.5), layout='inset'):
     """
-    Line shape of the exciton. The DC change 4 pi |E_P|^2 Im chi_0 and its fit with the change of the line, Eq.
+    Line shape of the exciton. The DC change 4 pi |E_P|^2 Im chi_0 and its fit with the differential line shape, Eq.
     line_change, with the three terms of the fit (strength, shift, broadening); Im eps = 4 pi Im chi1 at equilibrium
     and its fit with a line plus background. layout='inset': left the DC change and its fit, with the equilibrium in an
     inset, right the three terms and their sum; layout='two': left the equilibrium, right the DC change, its fit and
@@ -304,7 +304,7 @@ def fig_line_fit(data, out, erange=(11.5, 14.5), layout='inset'):
         ax.plot(w[e], 4e3 * np.pi * d['dchi'].imag[e], color=C_RT, lw=1.3,
                 label=r'$4\pi|E_\mathrm{P}|^2\,\mathrm{Im}\,\chi^{(3)}_0$')
         if fit:
-            ax.plot(w[e], 4e3 * np.pi * d['fit'].imag[e], color=C_PT, ls='--', lw=1, label='change of the line')
+            ax.plot(w[e], 4e3 * np.pi * d['fit'].imag[e], color=C_PT, ls='--', lw=1, label='differential line shape')
 
     def terms(ax):
         for key, lab, c, ls in LINE_TERMS:
@@ -320,7 +320,7 @@ def fig_line_fit(data, out, erange=(11.5, 14.5), layout='inset'):
     else:
         transient(axes[0])
         axes[0].set_ylabel(LAB_DIM)
-        axes[0].legend(loc='upper left')
+        axes[0].legend(loc='upper left', frameon=True, framealpha=1, edgecolor='none', borderpad=0.2)
         ins = axes[0].inset_axes([0.69, 0.08, 0.28, 0.36])
         equilibrium(ins, small=True)
         ins.set_xticks([12, 13, 14])

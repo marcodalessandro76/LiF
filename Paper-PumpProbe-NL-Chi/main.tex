@@ -527,12 +527,13 @@ population: it is a change of the exciton line induced by the pump while it is o
 \label{eq:line}
 \end{equation}
 with energy $E_x$, width $\Gamma$ and strength $S\propto|\mu_{gx}|^2$, the squared transition dipole between the ground
-state $g$ and the exciton $x$. A change of the three parameters changes it by
+state $g$ and the exciton $x$. To first order in the changes of the three parameters the line changes by
 \begin{equation}
 \dchi(\omega) = \frac{\delta S}{E_x-i\Gamma-\omega} + \frac{S\,(-\delta E+i\,\delta\Gamma)}{(E_x-i\Gamma-\omega)^2} ,
 \label{eq:line_change}
 \end{equation}
-the sum of a simple pole at the exciton energy, the line rescaled, and of a double pole, from the displacement
+the differential line shape of the exciton: the sum of a simple pole at the exciton energy, the line rescaled, and of
+a double pole, from the displacement
 $\delta E-i\,\delta\Gamma$ of the complex position $E_x-i\Gamma$ of the pole. With $x = \omega-E_x$, the imaginary
 parts of the shift and broadening terms are, respectively,
 \begin{equation*}
@@ -550,23 +551,23 @@ one below.
 \includegraphics[width=\textwidth]{Figures/line_fit.pdf}
 \caption{Change of the exciton line. Left: DC change for a monochromatic pump with the peak amplitude $\EOP$ of
 Sec.~\ref{sec:lif}, $\Delta\mathrm{Im}\,\varepsilon = 4\pi|\EP|^2\,\mathrm{Im}\,\chiz$ with $|\EP|^2 = \EOP^2/4$, and
-its fit with the change of the line, Eq.~\eqref{eq:line_change}; inset: equilibrium absorption,
+its fit with the differential line shape, Eq.~\eqref{eq:line_change}; inset: equilibrium absorption,
 $\mathrm{Im}\,\varepsilon = 4\pi\,\mathrm{Im}\,\chi^{(1)}$, and its fit with the line of Eq.~\eqref{eq:line} plus a
 linear background. Right: the strength ($\delta S$), shift ($\delta E$) and broadening ($\delta\Gamma$) terms of the
 fit and their sum. Dashed vertical lines: $E_x$.}
 \label{fig:line_fit}
 \end{figure*}
 
-We fit with Eq.~\eqref{eq:line_change} the DC change for a monochromatic pump with the peak amplitude of the pump of
-Sec.~\ref{sec:lif}, $\Delta\mathrm{Im}\,\varepsilon = 4\pi|\EP|^2\,\mathrm{Im}\,\chiz$ with $|\EP|^2 = \EOP^2/4$, on
-the line of the equilibrium absorption, $\mathrm{Im}\,\varepsilon = 4\pi\,\mathrm{Im}\,\chi^{(1)}$. The line is fitted
-first: Eq.~\eqref{eq:line} plus a linear background, which accounts for the rest of the spectrum, reproduces the
-equilibrium absorption in 12.0-13.8~eV with $E_x = 12.86$~eV and $\Gamma = 0.57$~eV, close to the damping
-$\eta = 0.6$~eV of the simulations (inset of Fig.~\ref{fig:line_fit}). With $S$, $E_x$ and $\Gamma$ fixed, the change of the line has three
-real parameters, fitted to the DC change in 12.2-13.8~eV (left panel of Fig.~\ref{fig:line_fit}). It reproduces the
-shape of the DC change, with a relative residual of 30\% (the dip is less deep), and departs from it on the sides of
-the line, where the rest of the spectrum contributes. The fit gives $\delta E = 0.6$~meV, $\delta\Gamma = 2.3$~meV
-and $\delta S/S = 0.2\%$.
+The left panel of Fig.~\ref{fig:line_fit} shows the equilibrium absorption,
+$\mathrm{Im}\,\varepsilon = 4\pi\,\mathrm{Im}\,\chi^{(1)}$ (inset), and the DC change for a monochromatic pump with
+the peak amplitude of the pump of Sec.~\ref{sec:lif},
+$\Delta\mathrm{Im}\,\varepsilon = 4\pi|\EP|^2\,\mathrm{Im}\,\chiz$ with $|\EP|^2 = \EOP^2/4$. We fit the equilibrium
+absorption in 12.0-13.8~eV with the exciton line, Eq.~\eqref{eq:line}, plus a linear background that accounts for the
+rest of the spectrum, and obtain $E_x = 12.86$~eV and $\Gamma = 0.57$~eV, close to the damping $\eta = 0.6$~eV of the
+simulations. With $S$, $E_x$ and $\Gamma$ fixed, we fit the DC change in 12.2-13.8~eV with the differential line
+shape, Eq.~\eqref{eq:line_change}, which has three real parameters. It reproduces the shape of the DC change, with a
+relative residual of 30\% (its dip is less deep), and departs from it on the sides of the line, where the rest of the
+spectrum contributes. The fit gives $\delta E = 0.6$~meV, $\delta\Gamma = 2.3$~meV and $\delta S/S = 0.2\%$.
 
 The right panel of Fig.~\ref{fig:line_fit} shows the three terms of the fit. The broadening term is the largest: it
 gives the dip at the exciton and the positive wings, and alone it is deeper than the DC change. The strength term, a
@@ -627,7 +628,7 @@ contains the sequences in which the pump takes the exciton $x$ to another excito
 which are resonant at $E_x$ only once. The sequences with only one resonant denominator in which the pump acts before
 the probe are not written.
 
-Near the exciton, Eq.~\eqref{eq:chi0_double} has the form of the change of the line, Eq.~\eqref{eq:line_change}, a
+Near the exciton, Eq.~\eqref{eq:chi0_double} has the form of the differential line shape, Eq.~\eqref{eq:line_change}, a
 double and a simple pole at $E_x$, with coefficients that depend on $\omega$:
 \begin{equation}
 \chiz(\omega) \simeq \frac{1}{V}\bigg[\frac{|\mu_{xg}|^2\,G(\omega)}{f_x^2} + \frac{2\mu_{xg}\,K(\omega)}{f_x}\bigg] ,
@@ -658,7 +659,7 @@ G'(E_x) = \sum_\pm\sum_a|\mu_{ax}|^2/(\Delta^{\pm1}_{ax}-i\gamma)^2\, .
 \end{eqnarray}
 The first term gives the double pole, the second one a simple pole, $-G'(E_x)/f_x$, plus a correction
 $-i\gamma G'(E_x)$ to the double pole, which we neglect (it is small for $|\Delta^{\pm1}_{ax}|\gg\gamma$, and
-otherwise it only changes the shape of the change of the line). for the $K$ term the
+otherwise it only changes the differential line shape). for the $K$ term the
 leading order $K(\omega)\approx K(E_x)$ is enough. Comparing with Eq.~\eqref{eq:line_change} for a monochromatic pump,
 $\dchi = |\EP|^2\chiz$, with $S = |\mu_{xg}|^2/V$, the double pole gives the displacement of the pole of the exciton,
 \begin{equation}
