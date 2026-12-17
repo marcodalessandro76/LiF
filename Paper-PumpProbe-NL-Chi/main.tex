@@ -300,7 +300,7 @@ for a probe before the pump maximum and decreases for a probe after it, which co
 overestimate of Eq.~\eqref{eq:dchi_probetime}. The derivation, with a model of independent two-level transitions, is
 given in Appendix~\ref{app:envelope}.
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{Figures/envelope_weight.pdf}
 \caption{Weight $W(\tau,t)$ of the accumulated envelope, Eq.~\eqref{eq:W}, at three delays $\tau$ (solid lines), for
@@ -356,7 +356,7 @@ $e^{-\eta(t-\tp)}$, $\eta = 0.6$~eV, minus the equilibrium spectrum. Since the d
 gives the width $\eta$ of Sec.~\ref{sec:theory_envelope}: the polarization created by the probe lives
 $1/\eta\simeq1.1$~fs, shorter but not much shorter than $\sigma$.
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{Figures/rt_setup.pdf}
 \caption{Pump field of the RT simulations, $\EP(t)/\EOP$ (black), its envelope $\pm\fenv(t-\tP)$ (blue, dashed) and its
@@ -414,7 +414,7 @@ $1+4\pi\chi^{(1)}$ coincides with the RT spectrum with the probe only within 0.5
 % with dt = 0.01 fs; without its correction 4% and a shift of 0.04 eV) was removed from Sec. III, and also from
 % Appendix B (user, 2026-12-01).
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{Figures/eq_hsex.pdf}
 \caption{Imaginary part of the equilibrium dielectric function of LiF with the HSEX kernel: RT simulation with the
@@ -431,7 +431,7 @@ maximum at $E_x-2\wP = 9.8$~eV.
 % delay as e^{-+2i wP tau} (period pi/wP = 1.33 fs), seen only with a probe shorter than the pump cycle: comment for
 % Sec. IV (DC and AC parts).
 
-\begin{figure*}[!tp]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{Figures/chi3_hsex.pdf}
 \caption{Real (blue, dashed) and imaginary (red) parts of the third order susceptibilities $\chiz$, $\chip$ and
@@ -456,7 +456,7 @@ response is reproduced before and at the pump maximum, and it is only moderately
 tail of the pump. The pump must therefore be accounted for during the whole life of the polarization, as in the
 accumulated envelope, which we use in the following.
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{Figures/dchi_cuts.pdf}
 \caption{Imaginary part of the transient spectrum $\deps$ at three delays, before, at and after the pump maximum: third
@@ -505,7 +505,7 @@ gives the fringes of the map, i.e.\ the oscillations with the delay at fixed pro
 and near 16~eV. The DC part is the main part of the signal: the maxima
 of the AC part are about five times smaller.
 
-\begin{figure*}[!t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{Figures/dcac_maps.pdf}
 \caption{DC part ($\chiz$ term) and AC part ($\chi^{(3)}_\pm$ terms) of the transient response of
@@ -545,7 +545,7 @@ $\delta S$, the line rescaled. Im~$\chiz$ contains both: the broadening gives th
 bands on its two sides, the blue shift moves the dip below $E_x$ and makes the band above the line larger than the
 one below.
 
-\begin{figure*}[!t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{Figures/line_fit.pdf}
 \caption{Change of the exciton line. Left: DC change for a monochromatic pump with the peak amplitude $\EOP$ of
@@ -627,9 +627,20 @@ contains the sequences in which the pump takes the exciton $x$ to another excito
 which are resonant at $E_x$ only once. The sequences with only one resonant denominator in which the pump acts before
 the probe are not written.
 
-Near the exciton, the coefficients of $1/f(\omega,E_x)^2$ and $1/f(\omega,E_x)$ in Eq.~\eqref{eq:chi0_double} still
-depend on $\omega$, through the denominators of the intermediate coherence $|a\rangle\langle g|$ and of the other
-exciton. Since all the coherences have the same damping, these differ from $f_x\equiv f(\omega,E_x)$ by real energies,
+Near the exciton, Eq.~\eqref{eq:chi0_double} has the form of the change of the line, Eq.~\eqref{eq:line_change}, a
+double and a simple pole at $E_x$, with coefficients that depend on $\omega$:
+\begin{equation}
+\chiz(\omega) \simeq \frac{1}{V}\bigg[\frac{|\mu_{xg}|^2\,G(\omega)}{f_x^2} + \frac{2\mu_{xg}\,K(\omega)}{f_x}\bigg] ,
+\label{eq:chi0_GK}
+\end{equation}
+with $f_x\equiv f(\omega,E_x)$. However, itcontains frequency dependent terms
+\begin{align}
+G(\omega) &= \sum_\pm\sum_a\frac{|\mu_{ax}|^2}{f(\omega,E_a\pm\wP)} , \\
+K(\omega) &= \sum_{x'\neq x}\frac{\mu_{gx'}}{f(\omega,E_{x'})}\sum_\pm\sum_a\frac{\mu_{x'a}\,\mu_{ax}}{f(\omega,E_a\pm\wP)} 
+\label{eq:GK}
+\end{align}
+which needs to be expanded.
+Since all the coherences have the same damping, the denominators of $G$ and $K$ differ from $f_x$ by real energies,
 \begin{subequations}
 \label{eq:Delta}
 \begin{align}
@@ -638,68 +649,67 @@ f(\omega,E_a+n\wP) &= f_x+\Delta^n_{ax} , \label{eq:Delta_f}\\
 \label{eq:Delta_def}
 \end{align}
 \end{subequations}
-with $n = \pm1$ for $|a\rangle\langle g|$ and $n = 0$ for the other exciton, $a = x'$. The products of denominators
-then separate exactly into simple fractions by using,
-\begin{equation}	
-\frac{1}{f^2(f+\Delta)} = \frac{1}{\Delta\,f^2}
-- \frac{1}{\Delta^2\,f} + \frac{1}{\Delta^2(f+\Delta)} ,
-\label{eq:pf_double}
-\end{equation}
-and
-\begin{multline}
-\frac{1}{f(f+\Delta_1)(f+\Delta_2)} =
-\frac{1}{\Delta_1\Delta_2\,f} \\
- - \frac{1}{\Delta_1\Delta_{21}(f+\Delta_1)}
-+ \frac{1}{\Delta_2\Delta_{21}(f+\Delta_2)} ,
-\label{eq:pf}
-\end{multline}
-where $\Delta_{21}=\Delta_2-\Delta_1$.
-Besides the poles at the exciton, they contain simple poles at $\omega = E_a\pm\wP-i\gamma$, sidebands of the excitons
-$a$ reached with one pump photon, and at the other exciton, which are regular at $E_x$. Keeping only the poles at
-$E_x$,
-\begin{align}
-\chiz(\omega) &\simeq \frac{1}{V}\sum_\pm\sum_a \nonumber \\
-& \bigg[\frac{|\mu_{xg}|^2}{f(\omega,E_x)^2}\frac{|\mu_{ax}|^2}{\Delta^{\pm1}_{ax}}
- - \frac{|\mu_{xg}|^2}{f(\omega,E_x)}\frac{|\mu_{ax}|^2}{(\Delta^{\pm1}_{ax})^2} \nonumber\\
-&\qquad + 2\sum_{x'\neq x}\frac{\mu_{xg}\mu_{gx'}}{f(\omega,E_x)}
-\frac{\mu_{x'a}\,\mu_{ax}}{\Delta^0_{x'x}\Delta^{\pm1}_{ax}}\bigg] ,
-\label{eq:chi0_poles}
-\end{align}
-which has the form of Eq.~\eqref{eq:line_change}. For a monochromatic pump, $\dchi = |\EP|^2\chiz$, and with
-$S = |\mu_{xg}|^2/V$ the double pole gives the displacement of the pole of the exciton,
+with $n = \pm1$ for the intermediate exciton $a$ and $n = 0$ for the other exciton $x'$. For real $\omega$, $G$ and
+$K$ vary on the scale $|\Delta^n_{ax}-i\gamma|\geq\gamma$, i.e.\ at most as fast as the line itself, and we expand them
+around the center of the line, $\omega = E_x$, where $f(\omega,E_a+n\wP) = \Delta^n_{ax}-i\gamma$. The $G$ term is expanded to first order,
+\begin{eqnarray}
+G(\omega)\simeq G(E_x)-(f_x+i\gamma)\,G'(E_x)\, , \\
+G'(E_x) = \sum_\pm\sum_a|\mu_{ax}|^2/(\Delta^{\pm1}_{ax}-i\gamma)^2\, .
+\end{eqnarray}
+The first term gives the double pole, the second one a simple pole, $-G'(E_x)/f_x$, plus a correction
+$-i\gamma G'(E_x)$ to the double pole, which we neglect (it is small for $|\Delta^{\pm1}_{ax}|\gg\gamma$, and
+otherwise it only changes the shape of the change of the line). for the $K$ term the
+leading order $K(\omega)\approx K(E_x)$ is enough. Comparing with Eq.~\eqref{eq:line_change} for a monochromatic pump,
+$\dchi = |\EP|^2\chiz$, with $S = |\mu_{xg}|^2/V$, the double pole gives the displacement of the pole of the exciton,
 \begin{equation}
-\delta E-i\,\delta\Gamma = -|\EP|^2\sum_\pm\sum_{a}\frac{|\mu_{ax}|^2}{E_a-E_x\pm\wP} ,
+\delta E-i\,\delta\Gamma \simeq -|\EP|^2\sum_\pm\sum_{a}\frac{|\mu_{ax}|^2}{E_a-E_x\pm\wP-i\gamma} ,
 \label{eq:dE}
 \end{equation}
+that is
+\begin{align}
+\delta E &\simeq -|\EP|^2\sum_\pm\sum_a\frac{|\mu_{ax}|^2\,(E_a-E_x\pm\wP)}{(E_a-E_x\pm\wP)^2+\gamma^2} ,
+\\
+\delta\Gamma &\simeq \gamma\, |\EP|^2\sum_\pm\sum_a\frac{|\mu_{ax}|^2}{(E_a-E_x\pm\wP)^2+\gamma^2} ,
+\label{eq:dE_dG}
+\end{align}
 and the simple pole the change of its strength,
 \begin{align}
-\delta S &= -\frac{|\EP|^2}{V}\sum_\pm\sum_a\bigg[\frac{|\mu_{xg}|^2\,|\mu_{ax}|^2}{(E_a-E_x\pm\wP)^2} \nonumber\\
-&\quad - \sum_{x'\neq x}\frac{2\mu_{xg}\,\mu_{gx'}\,\mu_{x'a}\,\mu_{ax}}{(E_{x'}-E_x)(E_a-E_x\pm\wP)}\bigg] .
+\delta S &\simeq -\frac{|\EP|^2}{V}\sum_\pm\sum_a\bigg[\frac{|\mu_{xg}|^2\,|\mu_{ax}|^2}{(E_a-E_x\pm\wP-i\gamma)^2}
+\nonumber\\
+&\quad - \sum_{x'\neq x}\frac{2\mu_{xg}\,\mu_{gx'}\,\mu_{x'a}\,\mu_{ax}}
+{(E_{x'}-E_x-i\gamma)(E_a-E_x\pm\wP-i\gamma)}\bigg] .
 \label{eq:dS}
 \end{align}
 
 The double pole comes from the sequences in which the pump acts on the superposition of the ground state and the
 exciton created by the probe while it oscillates, taking its exciton component to another exciton $a$ and back
-(Fig.~\ref{fig:processes}a; virtual transitions, since the pump is far from the resonances), and the superposition then
-radiates at $\omega$. Its weight, Eq.~\eqref{eq:dE}, is real: the pump shifts the exciton line but does not broaden it,
-$\delta\Gamma = 0$, since the damping cancels in $\Delta^{\pm1}_{ax}$, Eq.~\eqref{eq:Delta} (a broadening requires different dampings for the
-coherence created by the probe and for the intermediate one). This is the optical Stark shift of the exciton from the
-excitons $a$ coupled to it by the pump: each term repels the exciton from the energy $E_a\pm\wP$, downwards when it is
-above $E_x$ and upwards when it is below, and the contributions of the different excitons $a$ add up.
+(Fig.~\ref{fig:processes}a), and the superposition then radiates at $\omega$. When the exciton $a$ is far from
+$E_x\mp\wP$, $|E_a-E_x\pm\wP|\gg\gamma$, the transitions are virtual: $\delta\Gamma$ is negligible and $\delta E$ is
+the optical Stark shift of the exciton, in which each term repels the exciton from the energy $E_a\pm\wP$, downwards
+when it is above $E_x$ and upwards when it is below, and the contributions of the different excitons $a$ add up. The
+excitons $a$ with $E_a$ within $\approx\gamma$ of $E_x\mp\wP$, instead, are reached in resonance by one pump photon,
+and they broaden the line, $\delta\Gamma>0$: the pump makes real transitions from the exciton to these states, which
+shorten its lifetime. For a continuum of states $a$ and $\gamma\to 0$, $\delta\Gamma$ becomes the golden rule rate of
+these transitions, a field induced dissociation of the exciton. The broadening thus does not require different
+dampings for the coherences: with one damping $\gamma$, it is the weight of the states $a$ within $\gamma$ of the
+resonance. In LiF, $E_x+\wP\approx 14.4$~eV lies in the continuum of the excitonic states above the exciton, while
+$E_x-\wP\approx 11.3$~eV is below the absorption edge: the absorption of one pump photon gives the broadening that
+dominates the change of the line in Fig.~\ref{fig:line_fit}. We checked on the model of Appendix~\ref{app:sos} (three
+excitons, one of them at $0.35$~eV from the resonance, $\gamma = 0.6$~eV) that the fit of Im~$\chiz$ with
+Eq.~\eqref{eq:line_change} gives a $\delta\Gamma$ much larger than $\delta E$, as Eq.~\eqref{eq:dE_dG}.
 
 The change of the strength, Eq.~\eqref{eq:dS}, has two origins. The first term comes from the same sequences as the
-double pole: in the states dressed by the pump the exciton has a smaller weight,
-$1-|\EP|^2\sum_\pm\sum_a|\mu_{ax}|^2/(\Delta^{\pm1}_{ax})^2$, and the absorption it loses goes to the sidebands at
-$E_a\pm\wP$,
-with the same weight and the opposite sign in Eq.~\eqref{eq:pf_double}; the double pole carries no absorption, since the
-integral of Im~$1/f(\omega,E_x)^2$ vanishes. The second term comes from the second line of Eq.~\eqref{eq:chi0_double}, with only
-one resonant denominator: the probe reaches the exciton in resonance, but the superposition radiates in part through
-the dipole $\mu_{gx'}$ of the exciton mixed with it by the pump through the excitons $a$ (Fig.~\ref{fig:processes}b),
-i.e.\ the dipole of the line changes (the factor 2 accounts for the sequences in the reverse
-order, with $x'$ reached first). Beyond independent excitons, the Pauli exclusion between their electrons and holes and
-the interaction between them make the cancellation of the sequences with the ground state and the pairs incomplete,
-and add to the shift and to the strength. The susceptibilities thus give a microscopic meaning to the parameters of
-the line, which in the transient signal alone are only phenomenological.
+double pole: in the states dressed by the pump the exciton has a smaller weight, and the absorption it loses goes to the
+sidebands of the excitons $a$ at $E_a\pm\wP$; the double pole carries no absorption, since the integral of
+Im~$1/f_x^2$ vanishes. The second term comes from the second line of Eq.~\eqref{eq:chi0_double}, with only one
+resonant denominator: the probe reaches the exciton in resonance, but the superposition radiates in part through the
+dipole $\mu_{gx'}$ of the exciton mixed with it by the pump through the excitons $a$ (Fig.~\ref{fig:processes}b),
+i.e.\ the dipole of the line changes (the factor 2 accounts for the sequences in the reverse order, with $x'$ reached
+first). Near the resonances $\delta S$ is complex: its imaginary part gives an antisymmetric change of Im~$\chiz$,
+like a shift. Beyond independent excitons, the Pauli exclusion between their electrons and holes and the interaction
+between them make the cancellation of the sequences with the ground state and the pairs incomplete, and add to the
+shift and to the strength. The susceptibilities thus give a microscopic meaning to the parameters of the line, which
+in the transient signal alone are only phenomenological.
 % Notes on the draft of 2026-12-09 (not text):
 % - Assumptions (user): independent excitons (pairs E_x + E_x', bosonic dipoles to the pairs), one damping gamma for
 %   all the elements of the density matrix. The expansion of the coefficient of 1/d_x^2 and the general version
@@ -710,9 +720,12 @@ the line, which in the transient signal alone are only phenomenological.
 %   chi0_double = all the sequences with two resonant denominators, at every w (1e-15); its double pole weight =
 %   Laurent coefficient of chi_0 (exact, Im = 0); simple pole at E_x: -C (second term of Eq. pf) 95%, mixing (second
 %   line) 0.5%, other sequences (pump before the probe, etc.) 4.7%, with a small imaginary part.
-% - Consequence for the fit of Fig. line_fit: with a uniform damping there is no dGamma from the exciton pole; the
-%   fitted dGamma must come from other poles within gamma of E_x (other excitons, continuum, sidebands), from an
-%   imaginary dS, or from different dampings.
+% - Fit of Fig. line_fit (2026-12-16): the residue at the complex pole is real (old Eq. dE_pole, removed), but the
+%   line on the real axis is broadened by the states a within gamma of E_x -+ wP (Eqs. dE, dE_dG: G and K at w = E_x;
+%   the first-order correction -i gamma G'(E_x) to the double pole is neglected; with it the model gives dE 4.9,
+%   dGamma 7.7, Re dS 3.5). Model of
+%   Numerical_checks/check_line_fit.py: one Delta = -0.35 eV, gamma 0.6 eV; fit of Im chi_0 (first line of Eq.
+%   chi0_double) dE 0.33, dGamma 8.1 (G(-i gamma): 0.99, 5.6; pole: 9.19, 0), residual 0.24.
 % - The HSEX dynamics is mean field (time-dependent Hartree plus screened exchange), not a many-body Hamiltonian: Eq.
 %   chi0_sos is a model for the interpretation; the non-linearity of the kernel (terms [Sigma^SEX[rho^(1)], rho^(2)],
 %   notes of M. Gruning, 2026-11-27) plays the role of the exciton-exciton interaction.
@@ -760,7 +773,8 @@ is drawn at the energy reached by the photons and labelled by the state of the s
 the energy of the state (a resonance) and dashed otherwise (a virtual level, reached with a small amplitude; the pump
 is far from the resonances, and the intermediate exciton is virtual in both panels). (a) The probe reaches the exciton $x$ in
 resonance, the pump takes it virtually to another exciton $a$ and back to the same exciton: two resonances, a double pole at $E_x$
-(shift of the line) and, through the weight moved to the sidebands, a change of its strength. (b) The pump takes the exciton through $a$ to a different exciton $x'$ (solid
+(shift of the line) and, through the weight moved to the sidebands, a change of its strength; if $a$ is within
+$\approx\gamma$ of $E_x\mp\wP$ the transition is real and the line is broadened. (b) The pump takes the exciton through $a$ to a different exciton $x'$ (solid
 line: its energy): the energy reached by the photons is again $\simeq E_x$ (dashed), not the energy of $x'$, so that
 $x'$ is reached off resonance and there is only one resonance, a simple pole at $E_x$. The pump mixes $x$ with $x'$
 and changes the effective dipole of the line (its strength).}
@@ -1129,7 +1143,7 @@ the double pole at the exciton gets the additional weight
 &\Pi_{xx'} = |\mu_{xx',x}|^2-(1+\delta_{xx'})|\mu_{x'g}|^2 ,
 \label{eq:Pi}
 \end{align}
-with $\Pi_{xx'}<0$, which shifts the exciton upwards, Eq.~\eqref{eq:dE}, and similar terms in the simple pole. If the
+with $\Pi_{xx'}<0$, which shifts the exciton upwards, Eq.~\eqref{eq:dE_dG}, and similar terms in the simple pole. If the
 excitons interact, $E_B\neq E_x+E_{x'}$, the last group of Eq.~\eqref{eq:chi0_general} radiates at $E_B-E_{x'}$ instead
 of $E_x$: the pump induces an absorption at the transition from the exciton to the two-exciton states, and the
 remainder of the cancellation adds to the change of the exciton line. We checked Eqs.~\eqref{eq:chi0_double},
