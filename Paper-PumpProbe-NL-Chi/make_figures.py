@@ -274,28 +274,66 @@ def fig_dcac_maps(data, out):
     plt.close(fig)
 
 
-def fig_line_fit(data, out, erange=(11.5, 14.5)):
+LINE_TERMS = [('strength', r'$\delta S$ term', '#2ca02c', '-.'), ('shift', r'$\delta E$ term', '#9467bd', ':'),
+              ('broadening', r'$\delta\Gamma$ term', C_ACC, '-')]     # the three terms of Eq. line_change
+
+
+def fig_line_fit(data, out, erange=(11.5, 14.5), layout='inset'):
     """
-    Line shape of the exciton: Im eps at equilibrium and its fit with a line plus background; the DC change
-    4 pi |E_P|^2 Im chi_0 and its fit with the change of the line.
+    Line shape of the exciton. The DC change 4 pi |E_P|^2 Im chi_0 and its fit with the change of the line, Eq.
+    line_change, with the three terms of the fit (strength, shift, broadening); Im eps = 4 pi Im chi1 at equilibrium
+    and its fit with a line plus background. layout='inset': left the DC change and its fit, with the equilibrium in an
+    inset, right the three terms and their sum; layout='two': left the equilibrium, right the DC change, its fit and
+    the three terms.
     """
     d = load(data, 'line_fit')
     w, Ex = d['w'], float(d['Ex'])
     e = (w >= erange[0]) & (w <= erange[1])
-    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 2.2))
-    ax = axes[0]
-    ax.plot(w[e], 4 * np.pi * d['chi1'].imag[e], color=C_RT, lw=1.3, label=r'$1+4\pi\chi^{(1)}$')
-    ax.plot(w[e], 4 * np.pi * d['fit_eq'].imag[e], color=C_PT, ls='--', lw=1, label='line + background')
-    ax.set_ylabel(r'$\mathrm{Im}\,\varepsilon$')
-    ax.legend(loc='upper right')
-    ax = axes[1]
-    ax.plot(w[e], 4e3 * np.pi * d['dchi'].imag[e], color=C_RT, lw=1.3,
-            label=r'$4\pi|E_\mathrm{P}|^2\,\mathrm{Im}\,\chi^{(3)}_0$')
-    ax.plot(w[e], 4e3 * np.pi * d['fit'].imag[e], color=C_PT, ls='--', lw=1, label='change of the line')
-    ax.axhline(0, color='gray', lw=0.4)
-    ax.set_ylabel(LAB_DIM)
-    ax.legend(loc='lower right')
+    fig, axes = plt.subplots(1, 2, figsize=(PAGE, 2.3))
+
+    def equilibrium(ax, small=False):
+        ax.plot(w[e], 4 * np.pi * d['chi1'].imag[e], color=C_RT, lw=1.0 if small else 1.3,
+                label=r'$4\pi\,\mathrm{Im}\,\chi^{(1)}$')
+        ax.plot(w[e], 4 * np.pi * d['fit_eq'].imag[e], color=C_PT, ls='--', lw=0.8 if small else 1,
+                label='line + background')
+        ax.axvline(Ex, color='gray', lw=0.5, ls='--')
+        ax.set_xlim(*erange)
+        ax.set_ylabel(r'$\mathrm{Im}\,\varepsilon$')
+
+    def transient(ax, fit=True):
+        ax.plot(w[e], 4e3 * np.pi * d['dchi'].imag[e], color=C_RT, lw=1.3,
+                label=r'$4\pi|E_\mathrm{P}|^2\,\mathrm{Im}\,\chi^{(3)}_0$')
+        if fit:
+            ax.plot(w[e], 4e3 * np.pi * d['fit'].imag[e], color=C_PT, ls='--', lw=1, label='change of the line')
+
+    def terms(ax):
+        for key, lab, c, ls in LINE_TERMS:
+            ax.plot(w[e], 4e3 * np.pi * d[key].imag[e], color=c, ls=ls, lw=1, label=lab)
+
+    if layout == 'two':
+        equilibrium(axes[0])
+        axes[0].legend(loc='upper right')
+        transient(axes[1])
+        terms(axes[1])
+        axes[1].legend(loc='lower right', fontsize=6, ncol=2)
+        axes[1].set_ylabel(LAB_DIM)
+    else:
+        transient(axes[0])
+        axes[0].set_ylabel(LAB_DIM)
+        axes[0].legend(loc='upper left')
+        ins = axes[0].inset_axes([0.69, 0.08, 0.28, 0.36])
+        equilibrium(ins, small=True)
+        ins.set_xticks([12, 13, 14])
+        ins.tick_params(labelsize=5.5, pad=1.5)
+        ins.set_ylabel(r'$\mathrm{Im}\,\varepsilon$', fontsize=6, labelpad=1)
+        ins.set_title('equilibrium', fontsize=6, pad=2)
+        terms(axes[1])
+        axes[1].plot(w[e], 4e3 * np.pi * d['fit'].imag[e], color=C_PT, ls='--', lw=1, label='sum')
+        axes[1].set_ylabel(LAB_DIM)
+        axes[1].legend(loc='lower right')
     for ax in axes:
+        if ax.get_ylabel() == LAB_DIM:
+            ax.axhline(0, color='gray', lw=0.4)
         ax.axvline(Ex, color='gray', lw=0.6, ls='--')
         ax.set_xlabel('energy (eV)')
         ax.set_xlim(*erange)
