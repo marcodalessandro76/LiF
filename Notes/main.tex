@@ -1109,6 +1109,218 @@ The negative band at the exciton energy is therefore not a bleaching due to a po
 excitations, but mainly the broadening of the line, and the positive bands on its sides are the weight it loses.
 Both effects follow the pump envelope, so they give bands that do not oscillate with the delay.
 
+\FloatBarrier
+\section{Susceptibilities in the sum over states representation}
+\label{sec:sos}
+
+The change of the exciton line of Sec.~\ref{sec:lif_delay_bands} can be interpreted with the sum over states
+representation of the susceptibilities, in which the transitions induced by the probe and by the pump photons appear
+explicitly. This section gives the perturbative expansion of the density matrix behind it~\cite{Boyd} and applies it
+to $\chi^{(1)}$ and to $\chiz$ near the exciton.
+
+\subsection{Perturbative expansion of the density matrix}
+\label{sec:sos_rho}
+
+We use the eigenstates $|n\rangle$ of the unperturbed Hamiltonian $H_0$, with energies $E_n$: the ground state
+$|g\rangle$ ($E_g = 0$), the excitons
+$|x\rangle = \sum_{vc\bm{k}}A^x_{vc\bm{k}}\,c^\dagger_{c\bm{k}}c_{v\bm{k}}|g\rangle$ with energies $E_x$, bound and in
+the continuum, and the two-exciton states. The field along $x$ couples them through the dipole $\mu$ along $x$,
+$H(t) = H_0-\mu E(t)$, with the matrix elements $\mu_{nm} = \langle n|\mu|m\rangle$, e.g.\
+$\mu_{xg} = \sum_{vc\bm{k}}A^x_{vc\bm{k}}\,\mu_{cv\bm{k}}$. The state of the system is the density matrix $\rho$, with
+$\rho^{(0)} = |g\rangle\langle g|$ before the fields, and the polarization is $P = \mathrm{Tr}(\mu\rho)/V$, with $V$
+the volume of the crystal. The element $\rho_{nm}$, $n\neq m$, is the coherence $|n\rangle\langle m|$: without fields
+it oscillates as $e^{-i(E_n-E_m)t}$ and decays with a damping $\gamma$, which we take the same for all the elements of
+$\rho$, as the damping of the simulations. The equation of motion is
+\begin{equation}
+i\,\frac{\partial\rho_{nm}}{\partial t} = (E_n-E_m-i\gamma)\,\rho_{nm}-E(t)\,[\mu,\rho]_{nm} ,
+\end{equation}
+and, expanding $\rho = \rho^{(0)}+\rho^{(1)}+\rho^{(2)}+\dots$ in powers of the field, the term of order $k$ is driven
+by the one of order $k-1$,
+\begin{equation}
+i\,\frac{\partial\rho^{(k)}_{nm}}{\partial t} = (E_n-E_m-i\gamma)\,\rho^{(k)}_{nm}-E(t)\,[\mu,\rho^{(k-1)}]_{nm} .
+\label{eq:sos_eom}
+\end{equation}
+We take a monochromatic probe at the frequency $\omega$ and the monochromatic pump of Eq.~\eqref{eq:sine_pump}, at
+$\wP$. A real monochromatic field has two Fourier components, at plus and minus its frequency, and the total field has
+four,
+\begin{equation}
+E(t) = \Ep(\omega)e^{-i\omega t}+\Ep(-\omega)e^{i\omega t}+\EP(\wP)e^{-i\wP t}+\EP(-\wP)e^{i\wP t} .
+\label{eq:sos_fields}
+\end{equation}
+This is enough for the transient response: the delta probe of Eq.~\eqref{eq:delta_probe} contains all the frequencies,
+but in the terms linear in the probe each of them acts independently. Since $E(t)$ enters Eq.~\eqref{eq:sos_eom}
+linearly, each interaction brings one of the four components, $\pm\omega$ or $\pm\wP$, and the term of order $k$ is a
+sum over the sequences of components $\omega_1,\dots,\omega_k$ of terms that oscillate at the accumulated frequency
+$s_k = \omega_1+\dots+\omega_k$,
+\begin{equation}
+\rho^{(k)}_{nm}(t) = \tilde\rho^{(k)}_{nm}\,e^{-is_kt} , \qquad s_k = s_{k-1}+\omega_k ,
+\label{eq:sos_amp}
+\end{equation}
+with $\tilde\rho^{(0)} = |g\rangle\langle g|$ and $s_0 = 0$. With the component $E(\omega_k)e^{-i\omega_kt}$ the source
+term of Eq.~\eqref{eq:sos_eom} is $-E(\omega_k)[\mu,\tilde\rho^{(k-1)}]_{nm}\,e^{-is_kt}$, and Eq.~\eqref{eq:sos_amp}
+inserted in Eq.~\eqref{eq:sos_eom} gives, after dividing by $e^{-is_kt}$,
+$s_k\tilde\rho^{(k)}_{nm} = (E_n-E_m-i\gamma)\tilde\rho^{(k)}_{nm}-E(\omega_k)[\mu,\tilde\rho^{(k-1)}]_{nm}$, i.e.\ the
+recursion for the amplitudes
+\begin{equation}
+\tilde\rho^{(k)}_{nm} = \frac{E(\omega_k)\,[\mu,\tilde\rho^{(k-1)}]_{nm}}{f(s_k,E_n-E_m)} , \qquad f(s,E) = E-i\gamma-s .
+\label{eq:sos_rhok}
+\end{equation}
+The amplitude $\tilde\rho^{(k)}$ does not depend on time, but on the whole sequence $\omega_1,\dots,\omega_k$: through
+$\tilde\rho^{(k-1)}$ it contains all the previous denominators, $f(s_1,\cdot),\dots,f(s_{k-1},\cdot)$. The full
+$\rho^{(k)}(t)$ is the sum of the terms~\eqref{eq:sos_amp} over all the sequences of $k$ components of the field. The
+harmonics of the response are these sums, not components of the field: $\rho^{(1)}$ has the components $\pm\omega$ and
+$\pm\wP$, and the part of $\rho^{(3)}$ linear in the probe and quadratic in the pump has the components at $\omega$, from
+the sequences of $\omega$, $\wP$ and $-\wP$ (the DC term $\chiz$), and at $\omega\pm2\wP$, from those of $\omega$,
+$\pm\wP$ and $\pm\wP$ (the terms $\chi^{(3)}_\pm$, which with the delta probe bring the probe at $\omega\mp2\wP$ to
+$\omega$, Sec.~\ref{sec:theory_mono}). The free solution of the homogeneous equation, the transient after the switch-on of the fields, decays with $\gamma$ and is
+dropped. Eq.~\eqref{eq:sos_rhok} has a simple meaning:
+\begin{itemize}
+\item $\tilde\rho^{(k)}_{nm}$ is the amplitude of the coherence $|n\rangle\langle m|$ created by the $k$-th
+interaction. The coherence oscillates at the frequency $s_k$ accumulated from the fields, not at its own frequency $E_n-E_m$, and it is large when
+the two are close: the denominator $f(s_k,E_n-E_m)$ is the detuning of the accumulated frequency from the energy of
+the coherence, plus the damping, and a resonance has the width $\gamma$.
+\item The commutator $[\mu,X] = \mu X-X\mu$ makes one transition, on the ket of $X$ ($\mu X$, sign $+$) or on its bra
+($X\mu$, sign $-$), with the dipole between the two states.
+\item Each interaction therefore brings a field amplitude $E(\omega_k)$, a transition on the ket or on the bra with its
+dipole, and the denominator of the coherence it creates.
+\item At the order $n$ the component of the polarization at $\omega = s_n$ is
+$P^{(n)}(\omega) = \mathrm{Tr}(\mu\tilde\rho^{(n)})/V = V^{-1}\sum_{nm}\mu_{mn}\,\tilde\rho^{(n)}_{nm}$: the radiation closes the last coherence $|n\rangle\langle m|$ with the
+dipole $\mu_{mn}$, and brings no denominator, since it is not an interaction with a field.
+\end{itemize}
+The denominators depend on the partial sums $s_k$, so that the order in which the field components act matters:
+$\chi^{(n)}$ is the sum over the orderings and over the choices ket or bra at each step. With the intrinsic
+permutation symmetry of Eqs.~\eqref{eq:P1}-\eqref{eq:P3}, $n$ different input frequencies give $n!$ orderings and the
+sum is $n!\,\chi^{(n)}$: for the DC term the six orderings of $\omega$, $\wP$, $-\wP$ give directly
+$\chiz = 6\chi^{(3)}(\omega;\omega,\wP,-\wP)$, the coefficient of $\Ep(\omega)|\EP(\wP)|^2$ in $P^{(3)}(\omega)$.
+
+\subsection{Linear susceptibility}
+\label{sec:sos_chi1}
+
+There is one interaction, with $s_1 = \omega$. On the ground state
+\begin{equation}
+[\mu,|g\rangle\langle g|] = \sum_x\mu_{xg}\,|x\rangle\langle g|-\sum_x\mu_{gx}\,|g\rangle\langle x| :
+\end{equation}
+the transition on the ket creates the coherence $|x\rangle\langle g|$, with the denominator $f(\omega,E_x)$, resonant
+at $\omega\simeq E_x$; the one on the bra creates $|g\rangle\langle x|$, with the sign $-$ and the denominator
+$f(\omega,-E_x) = -E_x-i\gamma-\omega$, never resonant for $\omega>0$. The radiation gives $\mu_{gx}$ and $\mu_{xg}$,
+respectively, and
+\begin{equation}
+\chi^{(1)}(\omega) = \frac{1}{V}\sum_x\bigg[\frac{|\mu_{xg}|^2}{f(\omega,E_x)}-\frac{|\mu_{xg}|^2}{f(\omega,-E_x)}\bigg]
+= \frac{1}{V}\sum_x|\mu_{xg}|^2\bigg[\frac{1}{E_x-i\gamma-\omega}+\frac{1}{E_x+i\gamma+\omega}\bigg] .
+\label{eq:sos_chi1}
+\end{equation}
+The resonant and the antiresonant terms are two alternative sequences, which add: each has one denominator, that of
+the coherence, and not one for the absorption and one for the emission. The minus sign of the bra disappears in the
+explicit form, the standard one. Checks: the poles $\omega = \pm E_x-i\gamma$ are in the lower half plane, as for a
+causal response with the convention of Eq.~\eqref{eq:fourier}; $\chi^{(1)}(-\omega) = \chi^{(1)}(\omega)^*$, since
+$P(t)$ is real; the static limit $2V^{-1}\sum_x|\mu_{xg}|^2/E_x$ (for $\gamma\to0$) is positive. Near $E_x$ the
+antiresonant term, with a denominator $\simeq 2E_x$, is a small real background, and the first term is the line of
+Eq.~\eqref{eq:line_shape_eq} with $S = |\mu_{xg}|^2/V$ and $\Gamma = \gamma$: at equilibrium the width of the line is
+the damping of the coherence (in the HSEX $\chi$ runs $\Gamma = 0.57$~eV, close to their damping of 0.6~eV). The pump
+changes the width $\Gamma$ of the line, $\delta\Gamma$, but not the damping $\gamma$.
+
+\subsection{Cubic susceptibility near the exciton: the double pole}
+\label{sec:sos_chi3}
+
+For the DC term there are three interactions, one with the probe at $\omega$ and two with the pump, one at $+\wP$ and
+one at $-\wP$: in each sequence $\omega_1,\omega_2,\omega_3$ is one of the six orderings of $\omega$, $\wP$, $-\wP$,
+with the accumulated frequencies $s_1 = \omega_1$, $s_2 = \omega_1+\omega_2$ and $s_3 = \omega$, since the two pump
+photons cancel. Each sequence gives the product of four dipoles (three transitions and the radiation) divided by three denominators. Near the line of a
+given exciton $x$ we keep the sequences resonant at $E_x$ (those of the other lines give a smooth background). The one
+resonant twice is shown in Tab.~\ref{tab:sos_path}: the probe acts first, on the ket, and the two pump photons take
+the exciton to a state $a$ and back.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lllll}
+\toprule
+step & transition & coherence & $s_k$ & factor \\
+\midrule
+probe, $\omega$ & $g\to x$ & $|x\rangle\langle g|$ & $\omega$ & $\mu_{xg}/f(\omega,E_x)$ \\
+pump, $+\wP$ & $x\to a$ & $|a\rangle\langle g|$ & $\omega+\wP$ & $\mu_{ax}/f(\omega+\wP,E_a) = \mu_{ax}/f(\omega,E_a-\wP)$ \\
+pump, $-\wP$ & $a\to x$ & $|x\rangle\langle g|$ & $\omega$ & $\mu_{xa}/f(\omega,E_x)$ \\
+radiation & $x\to g$ & -- & -- & $\mu_{gx}$ (no denominator) \\
+\bottomrule
+\end{tabular}
+\caption{Sequence of $\chiz$ resonant twice at the exciton $x$, with all the transitions on the ket (field
+amplitudes not written). The order with $-\wP$ first gives $f(\omega,E_a+\wP)$.}
+\label{tab:sos_path}
+\end{table}
+
+The product of the factors is $|\mu_{xg}|^2|\mu_{ax}|^2/[f(\omega,E_x)^2f(\omega,E_a-\wP)]$, and summing over the
+states $a$ and over the two orders of the pump photons
+\begin{equation}
+\chiz(\omega) \supset \frac{|\mu_{xg}|^2}{V\,f(\omega,E_x)^2}\,G(\omega) , \qquad
+G(\omega) = \sum_\pm\sum_a\frac{|\mu_{ax}|^2}{f(\omega,E_a\pm\wP)} .
+\label{eq:sos_double}
+\end{equation}
+
+The denominator of a coherence depends only on its states and on the accumulated frequency. The coherence
+$|x\rangle\langle g|$ appears twice, after the probe and after the second pump photon, at the same frequency $\omega$,
+since the two pump photons have opposite frequencies: the same denominator appears twice, and $\chiz$ has a double
+pole at $E_x$. In the energy level diagram of Ref.~\cite{Boyd} these are the two levels $x$ reached by the photons
+(the end of the probe arrow and the end of the second pump arrow), while the downward arrow of the radiation brings no
+denominator. A product $f(\omega,E_x)f(\omega,-E_x)$ would need a transition on the bra (the coherence
+$|g\rangle\langle x|$), i.e.\ an antiresonant sequence, which is not resonant twice. The double pole exists only in the
+DC term: in $\chip = 3\chi^{(3)}(\omega;\omega-2\wP,\wP,\wP)$ the probe enters at $\omega-2\wP$, the first coherence
+$|x\rangle\langle g|$ has $f(\omega-2\wP,E_x) = f(\omega,E_x+2\wP)$, resonant at $\omega = E_x+2\wP$, and the last one,
+$|b\rangle\langle g|$, has $f(\omega,E_b)$, resonant at $\omega = E_b$: two resonances at different frequencies, which
+give the replicas of the exciton in the AC part, not a double pole (and similarly for $\chim$).
+
+The other sequences have at most one resonant denominator at $E_x$, or cancel:
+\begin{itemize}
+\item the pump takes the exciton through $a$ to another exciton $x'\neq x$, which radiates (or the reverse, with $x'$
+reached by the probe): one resonance, a simple pole at $E_x$, i.e.\ a change of the dipole, and so of the strength,
+of the line;
+\item the pump acts before the probe: the first coherence has $s_1 = \pm\wP$, far below all the excitations, and at
+most one resonance at $E_x$ is left;
+\item the sequences through the ground state ($a = g$), with transitions on the bra, or through the two-exciton states
+are also resonant twice, but for independent excitons, whose dipoles to the two-exciton states follow from the single
+ones as for bosons, they cancel two by two, and only the transitions to the other excitonic states, $a = x'$, are
+left. Beyond independent excitons (Pauli exclusion, interaction between the excitons) the cancellation is incomplete.
+\end{itemize}
+
+\subsection{The double pole as a shifted and broadened line}
+\label{sec:sos_dressed}
+
+For a monochromatic pump the DC part is $\langle\dchi\rangle = |\EP(\wP)|^2\chiz$. With $S = |\mu_{xg}|^2/V$ and
+\begin{equation}
+\Sigma(\omega) = |\EP(\wP)|^2\,G(\omega) = |\EP(\wP)|^2\sum_\pm\sum_a\frac{|\mu_{ax}|^2}{f(\omega,E_a\pm\wP)} ,
+\end{equation}
+the double pole~\eqref{eq:sos_double} contributes $S\,\Sigma(\omega)/f(\omega,E_x)^2$, the first order term of the
+expansion of a line whose pole is displaced by $\Sigma$,
+\begin{equation}
+\frac{S}{f(\omega,E_x)-\Sigma(\omega)} = \frac{S}{f(\omega,E_x)}+\frac{S\,\Sigma(\omega)}{f(\omega,E_x)^2}+O(\Sigma^2) :
+\end{equation}
+$\Sigma$ plays the role of a self-energy of the exciton dressed by the pump, through its coupling to the states $a$.
+Since $d\chi^{(1)}/d\omega = S/f(\omega,E_x)^2$, comparison with Eq.~\eqref{eq:line_shape} at $\omega = E_x$, where
+$f(E_x,E_a\pm\wP) = E_a-E_x\pm\wP-i\gamma$, gives
+\begin{align}
+\delta E-i\,\delta\Gamma &= -\Sigma(E_x) = -|\EP(\wP)|^2\sum_\pm\sum_a\frac{|\mu_{ax}|^2}{E_a-E_x\pm\wP-i\gamma} ,
+\label{eq:sos_dEdG}\\
+\delta E &= -|\EP(\wP)|^2\sum_\pm\sum_a\frac{|\mu_{ax}|^2\,(E_a-E_x\pm\wP)}{(E_a-E_x\pm\wP)^2+\gamma^2} ,
+\label{eq:sos_dE}\\
+\delta\Gamma &= \gamma\,|\EP(\wP)|^2\sum_\pm\sum_a\frac{|\mu_{ax}|^2}{(E_a-E_x\pm\wP)^2+\gamma^2} .
+\label{eq:sos_dG}
+\end{align}
+\begin{itemize}
+\item The states $a$ far from $E_x\mp\wP$, $|E_a-E_x\pm\wP|\gg\gamma$, are reached virtually: they give a negligible
+$\delta\Gamma$, and $\delta E$ is the optical Stark shift, in which each sideband $E_a\pm\wP$ repels the exciton,
+downwards when it is above $E_x$ and upwards when it is below.
+\item The states $a$ within $\approx\gamma$ of $E_x\mp\wP$ are reached in resonance by one pump photon: the pump makes
+real transitions from the exciton to them, which shorten its lifetime and broaden the line, $\delta\Gamma>0$, at fixed
+damping $\gamma$. For a continuum of states $a$ and $\gamma\to0$, $\delta\Gamma$ tends to the golden rule rate of
+these transitions, a field induced dissociation of the exciton, which does not vanish with the damping.
+\item In LiF, $E_x+\wP\simeq 14.4$~eV lies in the continuum of the excitonic states above the exciton, while
+$E_x-\wP\simeq 11.3$~eV is below the absorption edge: the absorption of one pump photon gives the dominant broadening
+found in Sec.~\ref{sec:lif_delay_bands} ($\delta\Gamma\simeq4\,\delta E$).
+\end{itemize}
+The dependence of $\Sigma$ on $\omega$ near the line, $\Sigma(\omega)\simeq\Sigma(E_x)+(\omega-E_x)\Sigma'(E_x)$ with
+$\omega-E_x = -f(\omega,E_x)-i\gamma$, adds to Eq.~\eqref{eq:sos_double} a simple pole $-S\,\Sigma'(E_x)/f(\omega,E_x)$,
+i.e.\ a change of the strength $\delta S = -S\,\Sigma'(E_x)$ (the exciton shares its absorption with the sidebands of
+the states $a$), and a correction $-i\gamma\,\Sigma'(E_x)$ to $\Sigma(E_x)$ in Eq.~\eqref{eq:sos_dEdG}, small for
+$|E_a-E_x\pm\wP|\gg\gamma$. The mixing with the other excitons $x'$ adds a second contribution to $\delta S$.
+
 % Notes for the following sections (their structure is to be defined with the user):
 % - a posteriori broadening (for the details of the computation of the chi with MPPI): the terms linear in the probe can
 %   be further broadened by a Lorentzian convolution of width Delta on the grid of the probe frequencies, which gives
